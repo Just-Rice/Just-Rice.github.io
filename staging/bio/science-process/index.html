@@ -606,7 +606,7 @@ const R2=v=>Math.round(v*10)/10;
  const [x6,y6]=P(90),[x3,y3]=P(-58);
  const rev=`M${x6+30} ${y6-26} C${x6+150} ${y6-110} ${x3+40} ${y3+150} ${x3+8} ${y3+40}`;
  s+=`<path d="${rev}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="8 6" class="wflow" marker-end="url(#spR)"/>
-<g text-anchor="middle" style="fill:var(--coral)"><text x="470" y="292" font-size="14" font-weight="700">Not supported?</text><text x="470" y="310" font-size="13">Revise the hypothesis and test again</text></g>
+<g text-anchor="middle" style="fill:var(--coral)"><text x="450" y="292" font-size="14" font-weight="700">Not supported?</text><text x="450" y="310" font-size="13">Revise the hypothesis and test again</text></g>
 <g text-anchor="middle"><text x="${cx-90}" y="${cy-8}" font-size="20" font-weight="800">The process of science</text><text x="${cx-90}" y="${cy+16}" font-size="14" style="fill:var(--mut)">a loop, not a straight line:</text><text x="${cx-90}" y="${cy+34}" font-size="14" style="fill:var(--mut)">every answer raises new questions</text></g>`;
  N.forEach(([t,lab,sub,k])=>{const[x,y]=P(t);const ux=Math.cos(t*deg),uy=Math.sin(t*deg);
   const lx=x+ux*62,ly=y+uy*(uy<0?50:46)+(uy<0?-10:14);const anc=Math.abs(ux)<.35?'middle':(ux>0?'start':'end');
