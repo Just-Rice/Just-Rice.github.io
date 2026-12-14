@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology unit reviews</title>
+<meta name="description" content="Visual review sheets and self-checking practice tests for a high school honors biology class, one per unit: science as a process, ecology, obtaining nutrients, and cell transport.">
+<script>try{var t=localStorage.getItem('bioTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fa,#091219);--surface:light-dark(#ffffff,#111d26);--ink:light-dark(#0e1b24,#e6f0f5);--mut:light-dark(#4a5d6a,#9db3c0);
+--line:light-dark(#d9e3ea,#22384a);--gold:light-dark(#d99a12,#f4c04f);
+--fx-a:light-dark(rgb(11 93 143),rgb(88 180 234));--fx-b:light-dark(rgb(79 70 229),rgb(139 147 248));--fx-c:light-dark(rgb(29 122 69),rgb(98 211 148));--fx-d:light-dark(rgb(180 80 15),rgb(245 158 87))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 20px 90px}
+header{margin:0 0 30px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:none;width:52px;height:52px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:8px 0 0;max-width:62ch}
+h2{font-size:20px;margin:34px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hint{color:var(--mut);margin:0 0 16px;font-size:15px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--gold);color:#1d1400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+ background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 1px 2px rgb(0 0 0/.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgb(0 0 0/.16);border-color:var(--acc)}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.thumb svg{display:block;width:100%;height:100%;transition:transform .35s ease}
+.card:hover .thumb svg{transform:scale(1.04)}
+.tag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgb(0 0 0/.35);padding:3px 9px;border-radius:6px}
+.len{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:700;color:#fff;background:rgb(0 0 0/.72);padding:2px 7px;border-radius:5px}
+.meta{display:flex;gap:12px;padding:13px 15px 16px}
+.dot{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.meta b{display:block;font-size:17px;line-height:1.3}
+.meta span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:3px}
+.meta .when{color:var(--ink);font-weight:500}
+.foot{margin-top:40px;color:var(--mut);font-size:14px}
+.thm{position:fixed;right:14px;bottom:14px;z-index:60;font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.16)}
+@media (prefers-reduced-motion:reduce){.card,.thumb svg{transition:none}.card:hover{transform:none}.card:hover .thumb svg{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#0b5d8f"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M18 10c0 10 16 10 16 20s-16 10-16 20"/><path d="M34 10c0 10-16 10-16 20s16 10 16 20"/></g><g stroke="#f4c04f" stroke-width="2.2" stroke-linecap="round"><path d="M20.5 16h11M22 24h8M22 36h8M20.5 44h11"/></g></svg>
+  <div><h1>Biology unit reviews</h1></div>
+ </div>
+ <p class="sub">Period 5, honors biology. Pick a unit to open its visual review sheet, a practice test that checks itself, and unlimited practice questions.</p>
+</header>
+
+<h2 id="nextH">Up next: the test on Wed, Dec 16 <span class="chip" id="cd"></span></h2>
+<p class="hint" id="nextHint">This test covers both of these: cell transport plus obtaining nutrients.</p>
+<div class="grid">
+ <a class="card" href="/cell-transport/" style="--acc:#0b5d8f">
+  <div class="thumb">
+   <svg viewBox="0 0 320 180" role="img" aria-label="A cell membrane with a protein channel letting water through">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1477b5"/><stop offset="1" stop-color="#062f4a"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#g1)"/>
+    <rect y="0" width="320" height="70" fill="#7cc6f0" opacity=".12"/>
+    <g fill="#ff8a72"><circle cx="20" cy="78" r="7"/><circle cx="40" cy="78" r="7"/><circle cx="60" cy="78" r="7"/><circle cx="80" cy="78" r="7"/><circle cx="100" cy="78" r="7"/><circle cx="120" cy="78" r="7"/><circle cx="200" cy="78" r="7"/><circle cx="220" cy="78" r="7"/><circle cx="240" cy="78" r="7"/><circle cx="260" cy="78" r="7"/><circle cx="280" cy="78" r="7"/><circle cx="300" cy="78" r="7"/>
+     <circle cx="20" cy="122" r="7"/><circle cx="40" cy="122" r="7"/><circle cx="60" cy="122" r="7"/><circle cx="80" cy="122" r="7"/><circle cx="100" cy="122" r="7"/><circle cx="120" cy="122" r="7"/><circle cx="200" cy="122" r="7"/><circle cx="220" cy="122" r="7"/><circle cx="240" cy="122" r="7"/><circle cx="260" cy="122" r="7"/><circle cx="280" cy="122" r="7"/><circle cx="300" cy="122" r="7"/></g>
+    <g stroke="#f4c04f" stroke-width="2.4" stroke-linecap="round"><path d="M17 86v10M23 86v10M37 86v10M43 86v10M57 86v10M63 86v10M77 86v10M83 86v10M97 86v10M103 86v10M117 86v10M123 86v10M197 86v10M203 86v10M217 86v10M223 86v10M237 86v10M243 86v10M257 86v10M263 86v10M277 86v10M283 86v10M297 86v10M303 86v10"/>
+     <path d="M17 104v10M23 104v10M37 104v10M43 104v10M57 104v10M63 104v10M77 104v10M83 104v10M97 104v10M103 104v10M117 104v10M123 104v10M197 104v10M203 104v10M217 104v10M223 104v10M237 104v10M243 104v10M257 104v10M263 104v10M277 104v10M283 104v10M297 104v10M303 104v10"/></g>
+    <rect x="136" y="66" width="20" height="68" rx="9" fill="#a991ff"/><rect x="164" y="66" width="20" height="68" rx="9" fill="#a991ff"/>
+    <g fill="#bfe6ff"><circle cx="70" cy="30" r="4"/><circle cx="110" cy="46" r="4"/><circle cx="210" cy="28" r="4"/><circle cx="260" cy="48" r="4"/><circle cx="160" cy="22" r="4"/><circle cx="40" cy="150" r="4"/><circle cx="250" cy="158" r="4"/></g>
+    <circle cx="160" cy="40" r="5" fill="#fff"><animate attributeName="cy" values="40;160" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3s" repeatCount="indefinite"/></circle>
+   </svg>
+   <span class="tag">Test review</span><span class="len">55 questions</span>
+  </div>
+  <div class="meta"><div class="dot" aria-hidden="true">CT</div><div><b>Cell Transport and Osmosis</b><span>Membrane, diffusion, osmosis, active transport, organelles</span><span class="when">Test Wed, Dec 16</span></div></div>
+ </a>
+
+ <a class="card" href="/nutrients/" style="--acc:#b4500f">
+  <div class="thumb">
+   <svg viewBox="0 0 320 180" role="img" aria-label="A chain of sugar rings with one ring splitting off as water is added">
+    <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4681c"/><stop offset="1" stop-color="#5e2806"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#g3)"/>
+    <g fill="#fff1e4" fill-opacity=".14" stroke="#fff1e4" stroke-width="3" stroke-linejoin="round">
+     <path d="M40 72l20-12 20 12v24l-20 12-20-12z"/><path d="M104 72l20-12 20 12v24l-20 12-20-12z"/><path d="M168 72l20-12 20 12v24l-20 12-20-12z"/></g>
+    <g stroke="#fff1e4" stroke-width="3"><path d="M80 84h24M144 84h24"/></g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;14 6;0 0" dur="3.2s" repeatCount="indefinite"/>
+     <path d="M248 78l20-12 20 12v24l-20 12-20-12z" fill="#f4c04f" fill-opacity=".3" stroke="#f4c04f" stroke-width="3" stroke-linejoin="round"/></g>
+    <path d="M208 84h14" stroke="#fff1e4" stroke-width="3" stroke-dasharray="4 4"/>
+    <path d="M229 52c-6 9-9 14-9 18a9 9 0 0 0 18 0c0-4-3-9-9-18z" fill="#7cc6f0"/>
+    <text x="229" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Lexend,sans-serif">+ H₂O</text>
+    <g fill="#fff1e4" font-family="Lexend,sans-serif" font-weight="700" font-size="15" opacity=".8"><text x="40" y="150">C H N O P S</text></g>
+   </svg>
+   <span class="tag">Unit 3</span><span class="len">32 questions</span>
+  </div>
+  <div class="meta"><div class="dot" aria-hidden="true">3</div><div><b>Unit 3: Obtaining Nutrients</b><span>Autotrophs, CHNOPS, macromolecules, digestion</span><span class="when">On the Wed, Dec 16 test</span></div></div>
+ </a>
+</div>
+
+<h2>Earlier units</h2>
+<p class="hint">Keep these for the midterm.</p>
+<div class="grid">
+ <a class="card" href="/ecology/" style="--acc:#1d7a45">
+  <div class="thumb">
+   <svg viewBox="0 0 320 180" role="img" aria-label="An energy pyramid under the sun, on green hills">
+    <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9a5c"/><stop offset="1" stop-color="#0d3a22"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#g2)"/>
+    <g><animateTransform attributeName="transform" type="rotate" values="0 54 46;360 54 46" dur="24s" repeatCount="indefinite"/>
+     <g stroke="#f4c04f" stroke-width="3" stroke-linecap="round"><path d="M54 14v8M54 70v8M22 46h8M78 46h8M31 23l6 6M71 63l6 6M31 69l6-6M71 29l6-6"/></g></g>
+    <circle cx="54" cy="46" r="16" fill="#f4c04f"/>
+    <path d="M0 150q60-28 120-6t110-4 90 2v38H0z" fill="#0d3a22" opacity=".7"/>
+    <g stroke="#0d3a22" stroke-width="2"><rect x="150" y="128" width="140" height="24" rx="3" fill="#62d394"/><rect x="170" y="100" width="100" height="24" rx="3" fill="#9fe6bd"/><rect x="190" y="72" width="60" height="24" rx="3" fill="#f4c04f"/><rect x="207" y="44" width="26" height="24" rx="3" fill="#ff8a72"/></g>
+    <g fill="#0d3a22" font-family="Lexend,sans-serif" font-weight="700" font-size="11" text-anchor="middle"><text x="220" y="144">10,000</text><text x="220" y="116">1,000</text><text x="220" y="88">100</text><text x="220" y="60">10</text></g>
+   </svg>
+   <span class="tag">Unit 2</span><span class="len">32 questions</span>
+  </div>
+  <div class="meta"><div class="dot" aria-hidden="true">2</div><div><b>Unit 2: Ecology</b><span>Food webs, the 10% rule, keystone species, populations</span><span class="when">Assessment was Tue, Oct 27</span></div></div>
+ </a>
+
+ <a class="card" href="/science-process/" style="--acc:#4f46e5">
+  <div class="thumb">
+   <svg viewBox="0 0 320 180" role="img" aria-label="The process of science as a loop around a flask">
+    <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b54f0"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#g4)"/>
+    <ellipse cx="160" cy="92" rx="110" ry="56" fill="none" stroke="#c7c9ff" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>
+    <g fill="#1e1b4b" stroke="#c7c9ff" stroke-width="3"><circle cx="50" cy="92" r="15"/><circle cx="160" cy="36" r="15"/><circle cx="270" cy="92" r="15"/><circle cx="160" cy="148" r="15"/></g>
+    <g fill="#fff" font-family="Lexend,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="160" y="41">?</text></g>
+    <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M44 92h12M50 86v12"/><path d="M263 99v-6M268 99v-10M273 99v-4M278 99v-8" stroke-width="2.6"/><path d="M153 148l5 5 9-10"/></g>
+    <circle r="5" fill="#f4c04f"><animateMotion dur="6s" repeatCount="indefinite" path="M50 92a110 56 0 1 1 220 0a110 56 0 1 1-220 0"/></circle>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M152 70v18l-14 26a5 5 0 0 0 4 7h36a5 5 0 0 0 4-7l-14-26V70"/><path d="M148 70h24"/></g>
+    <path d="M143 106h34l4 8a5 5 0 0 1-4 7h-34a5 5 0 0 1-4-7z" fill="#ff8a72"/>
+   </svg>
+   <span class="tag">Unit 1</span><span class="len">32 questions</span>
+  </div>
+  <div class="meta"><div class="dot" aria-hidden="true">1</div><div><b>Unit 1: Science as a Process</b><span>Hypotheses, variables, graphing, experimental error</span><span class="when">Assessment was Fri, Sep 25</span></div></div>
+ </a>
+</div>
+
+<p class="foot">Each review has a picture-based review sheet, a practice test that grades itself, and unlimited practice that tracks your weak topics in this browser. Practice answers and scores stay on this device.</p>
+</div>
+
+<script>
+(() => {
+/* ---------- countdown chip for the Dec 16 test ---------- */
+const test = new Date(2026, 11, 16), now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const days = Math.round((test - today) / 864e5), cd = document.getElementById('cd');
+if (days > 1) cd.textContent = 'in ' + days + ' days';
+else if (days === 1) cd.textContent = 'tomorrow';
+else if (days === 0) cd.textContent = 'today';
+else { document.getElementById('nextH').firstChild.textContent = 'Latest test: Wed, Dec 16 '; cd.remove();
+  document.getElementById('nextHint').textContent = 'These two units were on the Wed, Dec 16 test.'; }
+
+/* ---------- theme switch, shared with every unit page ---------- */
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const b = document.createElement('button'); b.type = 'button'; b.className = 'thm';
+const lab = () => { b.textContent = isDark() ? 'Light mode' : 'Dark mode'; }; lab();
+b.addEventListener('click', () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('bioTheme', n); } catch (e) {} lab(); readColors(); paint(0); });
+document.body.appendChild(b);
+
+/* ---------- background: science symbols + genetic code + cell glow + a sparse molecule web ---------- */
+const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const FRAME = 1000 / 30, TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), KEYS = ['a', 'b', 'c', 'd'];
+let W = 0, H = 0, raf = 0, last = 0, lastSy = scrollY, mouse = {x: -9999, y: -9999}, col = {};
+let syms = [], cols = [], glows = [], bubbles = [], atoms = [];
+function readColors(){
+  const p = document.createElement('i'); document.body.appendChild(p);
+  const fb = isDark() ? {a: '88,180,234', b: '139,147,248', c: '98,211,148', d: '245,158,87'} : {a: '11,93,143', b: '79,70,229', c: '29,122,69', d: '180,80,15'};
+  for (const k of KEYS){ p.style.color = `var(--fx-${k})`; const m = (getComputedStyle(p).color || '').match(/\d+(\.\d+)?/g); col[k] = m && m.length >= 3 ? m.slice(0, 3).join(',') : fb[k]; }
+  p.remove();
+}
+const rgba = (k, a) => `rgba(${col[k]},${a.toFixed(3)})`;
+const SYM = {
+  dna(c){ c.beginPath(); for (let i = 0; i <= 20; i++){ const y = -12 + i * 1.2, x = Math.sin(i / 20 * TAU) * 6; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    for (let i = 0; i <= 20; i++){ const y = -12 + i * 1.2, x = -Math.sin(i / 20 * TAU) * 6; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    for (let i = 2; i < 20; i += 3){ const y = -12 + i * 1.2, x = Math.sin(i / 20 * TAU) * 6; c.moveTo(x, y); c.lineTo(-x, y); } c.stroke(); },
+  atom(c){ c.beginPath(); c.arc(0, 0, 1.8, 0, TAU); c.fill(); for (const r of [0, 1.05, 2.1]){ c.beginPath(); c.ellipse(0, 0, 11, 4, r, 0, TAU); c.stroke(); } },
+  flask(c){ c.beginPath(); c.moveTo(-3, -11); c.lineTo(-3, -4); c.lineTo(-9, 9); c.quadraticCurveTo(-9.5, 11, -7, 11); c.lineTo(7, 11); c.quadraticCurveTo(9.5, 11, 9, 9);
+    c.lineTo(3, -4); c.lineTo(3, -11); c.moveTo(-4.5, -11); c.lineTo(4.5, -11); c.moveTo(-6.2, 4); c.lineTo(6.2, 4); c.stroke(); },
+  cell(c){ c.beginPath(); c.ellipse(0, 0, 11, 9, 0, 0, TAU); c.stroke(); c.beginPath(); c.arc(1.5, -1, 3.5, 0, TAU); c.stroke(); c.beginPath(); c.arc(1.5, -1, 1.2, 0, TAU); c.fill();
+    c.beginPath(); c.ellipse(-5, 4, 2.5, 1.2, .5, 0, TAU); c.stroke(); },
+  leaf(c){ c.beginPath(); c.moveTo(0, 11); c.quadraticCurveTo(-11, 0, 0, -11); c.quadraticCurveTo(11, 0, 0, 11); c.moveTo(0, 12); c.lineTo(0, -8);
+    for (const y of [-4, 0, 4]){ c.moveTo(0, y + 2); c.lineTo(-4, y - 1); c.moveTo(0, y + 2); c.lineTo(4, y - 1); } c.stroke(); },
+  ring(c){ c.beginPath(); for (let i = 0; i <= 6; i++){ const a = i / 6 * TAU + Math.PI / 6, x = Math.cos(a) * 8, y = Math.sin(a) * 8; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke(); c.beginPath(); c.arc(0, 0, 4.5, 0, TAU); c.stroke(); c.beginPath(); c.moveTo(0, -8); c.lineTo(0, -12); c.stroke(); },
+  scope(c){ c.beginPath(); c.moveTo(-8, 11); c.lineTo(8, 11); c.moveTo(-2, 11); c.lineTo(-2, 7); c.moveTo(-6, 7); c.lineTo(4, 7); c.moveTo(4, 7); c.quadraticCurveTo(9, 2, 4, -3);
+    c.moveTo(-1, -11); c.lineTo(3, -12); c.lineTo(6, -2); c.lineTo(2, -1); c.closePath(); c.moveTo(3, -1); c.lineTo(3, 2); c.stroke(); },
+  beaker(c){ c.beginPath(); c.moveTo(-8, -10); c.lineTo(-6, -10); c.lineTo(-6, 10); c.lineTo(6, 10); c.lineTo(6, -10); c.lineTo(8, -10); c.moveTo(-6, 1); c.lineTo(6, 1);
+    c.moveTo(-6, -4); c.lineTo(-3, -4); c.moveTo(-6, -7); c.lineTo(-3, -7); c.stroke(); c.beginPath(); c.arc(-2, 5, 1.2, 0, TAU); c.arc(2.5, 7, .9, 0, TAU); c.fill(); }
+};
+const SYMS = Object.keys(SYM);
+const GENE = 'ATGCATGCATGCATGCAUGC', CHEM = ['H', 'O', 'C', 'N', 'P', 'CO₂', 'H₂O', 'ATP'];
+const ch = () => Math.random() < .88 ? GENE[Math.random() * GENE.length | 0] : CHEM[Math.random() * CHEM.length | 0];
+const STEP = 18, GAP = 4;   // a code column in every 4th slot keeps the rain light
+function column(i, scatter){ const len = 4 + (Math.random() * 10 | 0);
+  return {i, x: i * STEP * GAP + rnd(0, STEP * (GAP - 1)), y: scatter ? Math.random() * (H + len * STEP) : -Math.random() * H * .6, sp: rnd(9, 22), len, c: Array.from({length: len}, ch), k: KEYS[Math.random() * 4 | 0]}; }
+function bubble(scatter){ return {x: rnd(0, W), y: scatter ? rnd(0, H) : H + 10, r: rnd(1.5, 4), vy: rnd(10, 24), sw: rnd(0, TAU), life: scatter ? rnd(0, 1) : 0, k: KEYS[Math.random() * 4 | 0]}; }
+function build(){
+  const area = W * H;
+  syms = Array.from({length: Math.min(30, Math.round(area / 42000))}, () => ({x: rnd(0, W), y: rnd(0, H), z: rnd(.55, 1),
+    s: SYMS[Math.random() * SYMS.length | 0], k: KEYS[Math.random() * 4 | 0], a: rnd(0, TAU), va: rnd(-.25, .25), sw: rnd(0, TAU), vx: 0, vy: 0}));
+  cols = Array.from({length: Math.ceil(W / (STEP * GAP))}, (_, i) => column(i, true));
+  glows = Array.from({length: 4}, (_, i) => ({x: rnd(0, W), y: rnd(0, H), r: rnd(.2, .34) * Math.max(W, H), vx: rnd(-7, 7), vy: rnd(-5, 5), k: KEYS[i]}));
+  bubbles = Array.from({length: Math.min(22, Math.round(area / 60000))}, () => bubble(true));
+  atoms = Array.from({length: Math.min(22, Math.round(area / 55000))}, () => ({x: rnd(0, W), y: rnd(0, H), vx: rnd(-10, 10), vy: rnd(-10, 10), r: rnd(1.6, 3), k: KEYS[Math.random() * 4 | 0]}));
+}
+function wrap(p, m){ if (p.x < -m) p.x += W + 2 * m; else if (p.x > W + m) p.x -= W + 2 * m; if (p.y < -m) p.y += H + 2 * m; else if (p.y > H + m) p.y -= H + 2 * m; }
+function paint(dt){
+  const sy = scrollY, ds = sy - lastSy; lastSy = sy;
+  ctx.clearRect(0, 0, W, H);
+  const dark = isDark(), boost = dark ? 1 : 1.25;
+  // 1. cell glow, the soft base layer
+  for (const g of glows){
+    if (dt){ g.x += g.vx * dt; g.y += g.vy * dt; if (g.x < -g.r * .3 || g.x > W + g.r * .3) g.vx *= -1; if (g.y < -g.r * .3 || g.y > H + g.r * .3) g.vy *= -1; }
+    const gr = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r);
+    gr.addColorStop(0, rgba(g.k, dark ? .11 : .08)); gr.addColorStop(1, rgba(g.k, 0)); ctx.fillStyle = gr; ctx.fillRect(g.x - g.r, g.y - g.r, g.r * 2, g.r * 2);
+  }
+  // 2. genetic code rain, sparse columns
+  ctx.font = '600 12px ui-monospace,"SF Mono",Menlo,Consolas,monospace'; ctx.textBaseline = 'top';
+  const base = .085 * boost;
+  for (const c of cols){
+    c.y += c.sp * dt; if (c.y - c.len * STEP > H) Object.assign(c, column(c.i, false));
+    if (dt && Math.random() < .012) c.c[Math.random() * c.len | 0] = ch();
+    for (let k = 0; k < c.len; k++){ const y = c.y - k * STEP; if (y < -STEP || y > H) continue;
+      ctx.fillStyle = rgba(c.k, k ? base * (1 - k / c.len) : Math.min(1, base * 2.6)); ctx.fillText(c.c[k], c.x, y); }
+  }
+  // 3. bubbles rising
+  ctx.lineWidth = 1;
+  for (const p of bubbles){
+    if (dt){ p.y -= p.vy * dt; p.sw += dt; p.life += dt * .12; p.x += Math.sin(p.sw) * 6 * dt; }
+    p.y -= ds * .2; if (p.y < -10 || p.life > 1) Object.assign(p, bubble(false));
+    ctx.strokeStyle = rgba(p.k, Math.sin(Math.min(1, p.life) * Math.PI) * (dark ? .45 : .38)); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.stroke();
+  }
+  // 4. sparse molecule web
+  const L = 130, L2 = L * L;
+  for (const p of atoms){
+    if (dt){ const dx = mouse.x - p.x, dy = mouse.y - p.y, d2 = dx * dx + dy * dy;
+      if (d2 < 30000 && d2 > 400){ const d = Math.sqrt(d2); p.vx += dx / d * 12 * dt; p.vy += dy / d * 12 * dt; }
+      const sp = Math.hypot(p.vx, p.vy); if (sp > 18){ p.vx *= 18 / sp; p.vy *= 18 / sp; }
+      p.x += p.vx * dt; p.y += p.vy * dt; }
+    p.y -= ds * .15; wrap(p, 10);
+  }
+  for (let i = 0; i < atoms.length; i++) for (let j = i + 1; j < atoms.length; j++){
+    const a = atoms[i], q = atoms[j], dx = a.x - q.x, dy = a.y - q.y, d2 = dx * dx + dy * dy;
+    if (d2 < L2){ ctx.strokeStyle = rgba(a.k, (1 - d2 / L2) * .2 * boost); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+  }
+  for (const p of atoms){ ctx.fillStyle = rgba(p.k, .34 * boost); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
+  // 5. science symbols on top, drifting up and moving out of the mouse's way
+  ctx.lineWidth = 1.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const g of syms){
+    g.y -= ds * .25 * g.z;
+    if (dt){ g.y -= 12 * g.z * dt; g.sw += dt * .6; g.a += g.va * dt;
+      const dx = g.x - mouse.x, dy = g.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 16000){ const d = Math.sqrt(d2) || 1, f = (1 - d2 / 16000) * 40; g.vx += dx / d * f * dt; g.vy += dy / d * f * dt; }
+      g.x += (g.vx + Math.sin(g.sw) * 6) * dt * 4; g.y += g.vy * dt * 4; g.vx *= .94; g.vy *= .94; }
+    wrap(g, 30);
+    const a = .15 * g.z * boost; ctx.strokeStyle = rgba(g.k, a); ctx.fillStyle = rgba(g.k, a);
+    ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.a); const sc = .9 + g.z * .7; ctx.scale(sc, sc); SYM[g.s](ctx); ctx.restore();
+  }
+}
+function frame(t){
+  raf = 0; if (document.hidden || reduce.matches){ last = 0; return; }
+  if (last && t - last < FRAME){ raf = requestAnimationFrame(frame); return; }
+  const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t; paint(dt); raf = requestAnimationFrame(frame);
+}
+const run = () => { if (!raf && !reduce.matches && !document.hidden) raf = requestAnimationFrame(frame); };
+function resize(){ const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build(); paint(0); }
+// thumbnails' SVG animations hold still too for anyone who asks for less motion
+const still = () => { for (const s of document.querySelectorAll('.thumb svg')) { if (!s.pauseAnimations) continue; reduce.matches ? s.pauseAnimations() : s.unpauseAnimations(); } };
+let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, {passive: true});
+document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+addEventListener('scroll', () => { if (reduce.matches) paint(0); }, {passive: true});
+document.addEventListener('visibilitychange', run);
+reduce.addEventListener('change', () => { still(); paint(0); run(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); lab(); paint(0); });
+readColors(); resize(); still(); run();
+})();
+</script>
+</body>
+</html>
