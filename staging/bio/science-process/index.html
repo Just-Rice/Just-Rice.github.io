@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science as a Process review</title>
+<meta name="description" content="A visual review sheet and self-checking practice test for a high school honors biology unit on the process of science: qualitative and quantitative observations, inferences, testable questions, hypotheses, independent and dependent variables, constants and controls, repeated trials and sample size, graphing, types of experimental error, and writing conclusions.">
+<script>try{var t=localStorage.getItem('bioTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday study: clear, confident, friendly, no clutter
+   IDEA a textbook plate of the cell membrane: outside water above, cytoplasm below, everything else hangs off that picture
+   PICTURE the labelled membrane cross-section, full width under the title
+   COLOUR sea blue (extracellular water) leads, coral phospholipid heads support, gold tails/ATP as accent
+   TYPE Lexend 700 display + Lexend 400 text
+   LAYOUT title and tabs across the top, membrane plate beneath; sections stack as bands; phone stacks everything */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08161f);--ink:light-dark(#0e1b24,#e6f0f5);--mut:light-dark(#4a5d6a,#9db3c0);
+--sea:light-dark(#0b5d8f,#58b4ea);--seaD:light-dark(#073f62,#0c2a3d);--ecf:light-dark(#dcefff,#0f3550);--cyto:light-dark(#fff0e8,#3a2220);
+--coral:light-dark(#d9503a,#ff8a72);--gold:light-dark(#d99a12,#f4c04f);--prot:light-dark(#6d4fc2,#a991ff);--carb:light-dark(#178a6a,#55d3ad);
+--panel:light-dark(#f1f6f9,#0f2533);--line:light-dark(#d3e0e8,#24404f);--ok:light-dark(#137a43,#5fd494);--bad:light-dark(#b8321f,#ff8a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}h3{font-size:18px}
+p{margin:.3em 0 .8em;max-width:70ch}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--sea);color:#fff;padding-bottom:0}
+.top h1{color:#fff;margin-bottom:.15em}
+.sub{color:color-mix(in srgb,#fff 82%,var(--sea));font-size:17px;margin:0 0 14px}
+.date{display:inline-block;background:var(--gold);color:#1b1300;font-weight:700;border-radius:8px;padding:3px 10px;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+nav.tabs a{color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px 12px 0 0;font-weight:500;background:color-mix(in srgb,#000 18%,transparent)}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.plate{background:var(--bg);padding-top:20px}
+.memwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.memwrap svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:Lexend,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cap{color:var(--mut);font-size:14px;margin-top:8px}
+section.v{display:none}section.v.on{display:block}
+.alt{background:var(--panel)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.alt .card{background:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.el{border-radius:10px;padding:8px;background:var(--sea);color:#fff}
+.el b{display:block;font-size:30px;line-height:1}.el small{font-size:13px;line-height:1.3;display:block;margin-top:4px}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:15px}
+.quad div{padding:10px;border-radius:10px;background:var(--panel)}
+.alt .quad div{background:var(--bg)}
+.quad .h{background:none!important;font-weight:700;padding:4px 6px;align-self:end}
+.quad .hi{background:color-mix(in srgb,var(--sea) 16%,var(--bg))!important}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:color-mix(in srgb,var(--sea) 12%,var(--bg))}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:500;margin:2px 3px 2px 0;white-space:nowrap;border:1px solid var(--line)}
+.c{background:color-mix(in srgb,var(--gold) 28%,var(--bg))}.pr{background:color-mix(in srgb,var(--prot) 22%,var(--bg))}.f{background:color-mix(in srgb,var(--coral) 22%,var(--bg))}.w{background:color-mix(in srgb,var(--sea) 20%,var(--bg))}.fi{background:color-mix(in srgb,var(--carb) 20%,var(--bg))}
+.route{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.route:before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:6px;border-radius:3px;background:linear-gradient(var(--coral),var(--gold),var(--sea))}
+.route li{position:relative;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.route li:before{content:"";position:absolute;left:-26px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--sea)}
+.route b{display:block}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flow .root{grid-column:1/-1;text-align:center;font-weight:700;background:var(--sea);color:#fff;border-radius:12px;padding:12px}
+.branch{border-radius:14px;padding:14px;border:2px solid var(--line)}
+.branch.p{border-color:var(--sea)}.branch.a{border-color:var(--coral)}
+.branch h3{margin-bottom:.3em}
+.leaf{background:var(--panel);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:15px}
+.alt .leaf{background:color-mix(in srgb,var(--panel) 50%,var(--bg))}
+.pump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.pump .card{padding:10px 12px}
+.pump svg{width:100%;height:auto;display:block}
+.pump p{font-size:15px;margin:.2em 0 0}
+.osmo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.osmo svg{width:100%;height:auto;display:block}
+.osmo h3{margin:.2em 0}
+.osmo ul{margin:.3em 0 0;padding-left:1.1em;font-size:15px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.warn{border-left:0;background:color-mix(in srgb,var(--gold) 20%,var(--bg));border-radius:14px;padding:14px 18px}
+.warn li{margin-bottom:6px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.jump a{flex:none;color:var(--sea);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+@media(min-width:900px){.jump{position:sticky;top:0;z-index:5}}
+ul.tight{padding-left:1.1em;margin:.3em 0}ul.tight li{margin-bottom:4px}
+/* test */
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.meter{flex:1 1 180px;height:12px;border-radius:6px;background:var(--panel);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.score{font-weight:700;white-space:nowrap}
+button{font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.go{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:500}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.part{margin:26px 0 8px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--bg)}
+.q .n{font-weight:700;color:var(--sea);margin-right:6px}
+.q .qt{margin:0 0 10px;font-weight:500}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opts input{margin-top:5px;width:18px;height:18px;flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+select,input[type=text]{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--panel);display:none}
+.fb.show{display:block}
+.right{outline:2px solid var(--ok)}.wrong{outline:2px solid var(--bad)}
+.tag{font-weight:700}.tag.ok{color:var(--ok)}.tag.no{color:var(--bad)}
+.q .memwrap svg{min-width:680px}
+.small{font-size:14px;color:var(--mut)}
+.steps{list-style:none;counter-reset:st;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:st;display:block;position:relative;padding-left:40px;min-height:28px;font-size:15px}
+.steps li:before{content:counter(st);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps.c li:before{background:var(--coral)}.steps.c{background:none}
+.bar100{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0 6px;border:1px solid var(--line)}
+.bar100 span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pearls svg,.atp svg,.bub svg,.topv svg,.pumpbig svg{width:100%;height:auto;display:block}
+textarea.ans{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.g2,.g3,.osmo{grid-template-columns:minmax(0,1fr)}.pump{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.quad{font-size:13px}.quad div{padding:8px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700}.row{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.quad{font-size:14px}}
+.hon svg,.difbox svg{width:100%;height:auto;display:block}
+.sources ul{margin:.3em 0 1em;padding-left:1.2em}.sources li{margin:.35em 0}.sources a{color:var(--seaD)}
+.difbox .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.difbox button{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+@keyframes ionUp{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(-150px);opacity:1}65%,100%{transform:translateY(-150px);opacity:0}}
+@keyframes ionDown{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(150px);opacity:1}65%,100%{transform:translateY(150px);opacity:0}}
+@keyframes coDown{0%{transform:translateY(0);opacity:0}12%{opacity:1}70%{transform:translateY(150px);opacity:1}82%,100%{transform:translateY(150px);opacity:0}}
+.a-up{animation:ionUp 4s ease-in-out infinite}.a-k{animation:ionDown 4s ease-in-out infinite}.a-co{animation:coDown 3.2s ease-in-out infinite}
+@keyframes wflow{to{stroke-dashoffset:-12}}
+.wflow{stroke-dasharray:4 2;animation:wflow .8s linear infinite}
+@keyframes swell{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes shrink{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+.cell-hypo,.cell-hyper{transform-box:fill-box;transform-origin:center}
+.cell-hypo{animation:swell 3s ease-in-out infinite}.cell-hyper{animation:shrink 3s ease-in-out infinite}
+@keyframes lipSway{0%,100%{transform:translateX(0)}25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.lip{animation:lipSway 4s ease-in-out infinite}
+@keyframes flex{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.78)}}
+.a-flex{transform-box:fill-box;transform-origin:center;animation:flex 4s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:.35}45%,60%{opacity:1}}
+.a-flash{animation:flash 4s ease-in-out infinite}
+@keyframes pstep{0%,15%{box-shadow:0 0 0 3px var(--sea)}17%,100%{box-shadow:0 0 0 0 transparent}}
+.pump .card{animation:pstep 9s infinite}
+.pump .card:nth-child(2){animation-delay:1.5s}.pump .card:nth-child(3){animation-delay:3s}.pump .card:nth-child(4){animation-delay:4.5s}.pump .card:nth-child(5){animation-delay:6s}.pump .card:nth-child(6){animation-delay:7.5s}
+@keyframes pOff{0%,20%{transform:translateX(0)}50%,80%{transform:translateX(-110px)}100%{transform:translateX(0)}}
+@keyframes eOn{0%,35%{opacity:0}50%,80%{opacity:1}95%,100%{opacity:0}}
+.a-poff{animation:pOff 4s ease-in-out infinite}.a-eon{animation:eOn 4s ease-in-out infinite}
+@keyframes joinL{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(9px)}100%{transform:translateX(0)}}
+@keyframes joinR{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(-9px)}100%{transform:translateX(0)}}
+@keyframes h2oUp{0%,35%{opacity:0;transform:translateY(0)}55%{opacity:1}85%,100%{opacity:0;transform:translateY(-24px)}}
+@keyframes splitL{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(-10px)}100%{transform:translateX(0)}}
+@keyframes splitR{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(10px)}100%{transform:translateX(0)}}
+@keyframes h2oIn{0%,10%{opacity:0;transform:translateY(-24px)}35%{opacity:1;transform:translateY(0)}50%,100%{opacity:0;transform:translateY(0)}}
+.a-jl{animation:joinL 4s ease-in-out infinite}.a-jr{animation:joinR 4s ease-in-out infinite}.a-h2o{animation:h2oUp 4s ease-in-out infinite}
+.a-sl{animation:splitL 4s ease-in-out infinite}.a-sr{animation:splitR 4s ease-in-out infinite}.a-h2i{animation:h2oIn 4s ease-in-out infinite}
+@keyframes cv{0%{transform:scale(.35)}70%{transform:scale(1)}80%,100%{transform:scale(.15)}}
+.a-cv{transform-box:fill-box;transform-origin:center;animation:cv 2.4s ease-in infinite}
+@keyframes plSwell{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes plShrink{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
+.pl-hypo,.pl-hyper{transform-box:fill-box;transform-origin:center}.pl-hypo{animation:plSwell 3s ease-in-out infinite}.pl-hyper{animation:plShrink 3s ease-in-out infinite}
+.anim svg{width:100%;height:auto;display:block}
+@keyframes laneDown{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(165px);opacity:1}65%,100%{transform:translateY(165px);opacity:0}}
+.a-down{animation:laneDown 4s ease-in-out infinite}
+p,li,td,th,h2,h3,.el small,.quad div,.leaf,.card,.branch,.flow .root{overflow-wrap:break-word}
+.fig2{margin:8px 0 6px}.fig2 svg{width:100%;height:auto;display:block}.fig2.sm{max-width:340px;margin-inline:auto}
+.swipe{display:none;font-size:13px;color:var(--mut);margin:6px 0 0}
+@media(max-width:760px){.swipe{display:block}.chip{white-space:normal}}
+@keyframes dotIn{0%{transform:translate(0,0);opacity:0}15%{opacity:1}70%{transform:translate(var(--dx),var(--dy));opacity:1}85%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.a-in{animation:dotIn 3.6s ease-in-out infinite}
+@keyframes clUp{0%{transform:translateY(0);opacity:0}12%{opacity:1}60%{transform:translateY(-80px);opacity:1}72%,100%{transform:translateY(-80px);opacity:0}}
+.a-cl{animation:clUp 3.4s ease-in-out infinite}
+@keyframes grow{0%,15%{transform:scale(1)}55%,85%{transform:scale(var(--k))}100%{transform:scale(1)}}
+.a-grow{transform-box:fill-box;transform-origin:center bottom;animation:grow 4s ease-in-out infinite}
+@keyframes clDash{to{stroke-dashoffset:0}}
+.a-draw{stroke-dasharray:600;stroke-dashoffset:600;animation:clDash 3s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button.ai{background:color-mix(in srgb,var(--prot) 14%,var(--bg));border-color:color-mix(in srgb,var(--prot) 45%,var(--line))}
+.aiout{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--prot) 40%,var(--line));background:color-mix(in srgb,var(--prot) 7%,var(--bg))}
+.aiout.show{display:block}.aiout .who{font-size:13px;font-weight:700;color:var(--prot);display:block;margin-bottom:4px}
+.unl{margin-top:34px;border:2px solid var(--prot);border-radius:16px;padding:18px}
+.unl h2{margin-top:0}.unl .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.unl .ctl select{width:auto;flex:1 1 220px}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 90px 3.5em;gap:4px 10px;align-items:center;font-size:14px;margin-top:10px}
+.mast i{display:block;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}.mast i b{display:block;height:100%;background:var(--ok)}
+footer.band{border-top:1px solid var(--line)}
+details.aiset summary{cursor:pointer;color:var(--mut);font-size:14px}
+details.aiset .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:520px;margin-top:10px}
+.pcaph{display:none;font-weight:600;text-align:center;margin:8px 0 0;min-height:2.6em}
+@media(max-width:640px){.pumpbig .pcap{display:none}.pcaph{display:block}}
+/* ---- richer diagrams: shaded spheres, gradient proteins, moving particles ---- */
+svg circle[fill="var(--coral)"],svg g[fill="var(--coral)"]>circle:not([fill]){fill:url(#sCoral)}
+svg circle[fill="var(--prot)"],svg g[fill="var(--prot)"]>circle:not([fill]){fill:url(#sProt)}
+svg circle[fill="var(--gold)"],svg g[fill="var(--gold)"]>circle:not([fill]){fill:url(#sGold)}
+svg circle[fill="var(--carb)"],svg g[fill="var(--carb)"]>circle:not([fill]){fill:url(#sCarb)}
+svg circle[fill="var(--sea)"],svg g[fill="var(--sea)"]>circle:not([fill]){fill:url(#sSea)}
+svg rect[fill="var(--prot)"],svg ellipse[fill="var(--prot)"]{fill:url(#gProt)}
+svg [fill="color-mix(in srgb,var(--prot) 55%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 50%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 70%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 75%,var(--sea))"]{fill:url(#gPump)}
+svg rect[fill="var(--ecf)"]{fill:url(#gEcf)}
+svg rect[fill="var(--cyto)"]{fill:url(#gCyto)}
+svg rect[fill="var(--prot)"],svg [fill="color-mix(in srgb,var(--prot) 55%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 50%,var(--sea))"],.pshadow{filter:drop-shadow(0 2px 2px rgb(0 0 0/.22))}
+.svgdefs{position:absolute;width:0;height:0;overflow:hidden}
+@keyframes rockL{0%,30%{transform:rotate(-7deg)}42%,66%{transform:rotate(7deg)}80%,100%{transform:rotate(-7deg)}}
+@keyframes rockR{0%,30%{transform:rotate(7deg)}42%,66%{transform:rotate(-7deg)}80%,100%{transform:rotate(7deg)}}
+.cL,.cR{transform-box:view-box;animation:rockL 6s ease-in-out infinite}.cR{animation-name:rockR}
+.cL{transform-origin:421px 220px}.cR{transform-origin:469px 220px}
+.wL{transform-origin:363px 140px}.wR{transform-origin:387px 140px}
+@keyframes gluM{0%{transform:translateY(-130px);opacity:0}8%{opacity:1}28%,44%{transform:translateY(0)}62%{transform:translateY(118px);opacity:1}74%,100%{transform:translateY(118px);opacity:0}}
+@keyframes gluS{0%{transform:translateY(-100px);opacity:0}8%{opacity:1}28%,44%{transform:translateY(0)}62%{transform:translateY(95px);opacity:1}74%,100%{transform:translateY(95px);opacity:0}}
+.glu{animation:gluM 6s ease-in-out infinite}.gluS{animation:gluS 6s ease-in-out infinite}
+@keyframes thruDown{0%{transform:translateY(-150px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(150px);opacity:0}}
+@keyframes thruUp{0%{transform:translateY(150px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+.o2{animation:thruDown 5s linear infinite}.co2{animation:thruUp 5s linear infinite}.ionCh{animation:thruDown 4.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.mv:not(.glu){display:none}}
+.ways{overflow-x:auto}.ways svg{min-width:720px}
+.abl{position:fixed;right:14px;bottom:14px;z-index:60;font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.18);opacity:.88}
+.abl:hover,.abl:focus-visible{opacity:1}
+@media print{.abl{display:none}}
+@media print{.bar,nav.tabs,.jump,.acts{display:none}section.v{display:block!important}.fb{display:block!important}}
+/* ---- shared site additions: home link, theme switch ---- */
+.home{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:500;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#000 20%,transparent)}
+.home:hover{background:color-mix(in srgb,#000 32%,transparent)}
+.thm{position:fixed;right:14px;bottom:56px;z-index:60;font:inherit;font-size:13px;padding:7px 13px;min-height:0;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgb(0 0 0/.15)}
+@media print{.thm{display:none}}
+.top{background:linear-gradient(135deg,var(--sea),color-mix(in srgb,var(--sea) 70%,#000))}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.tool label{font-weight:500}
+.tool input[type=range]{width:100%;accent-color:var(--sea)}
+.tool .out{font-weight:700;color:var(--sea)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--sea) 16%,var(--bg));color:var(--ink)}
+.big{font-size:20px;font-weight:700}
+.sortbox{display:grid;gap:8px}
+.sortbox .item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.diag svg{width:100%;height:auto;display:block}
+.wide{overflow-x:auto}.wide svg{min-width:640px}
+.sources a{color:var(--sea)}
+.top{background:linear-gradient(135deg,light-dark(var(--sea),color-mix(in srgb,var(--sea) 45%,#000)),light-dark(color-mix(in srgb,var(--sea) 70%,#000),color-mix(in srgb,var(--sea) 28%,#000)))}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.seg button{min-height:0;padding:7px 12px;border-radius:999px;font-size:14px}.seg button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.note{font-weight:600;min-height:1.4em;margin:8px 0 0}
+:root{--sea:light-dark(#4f46e5,#8b93f8);--seaD:light-dark(#3730a3,#1e1b4b);--ecf:light-dark(#eef2ff,#1e1b3a)}
+</style>
+
+</head>
+<body>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs><radialGradient id="sCoral" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--coral) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--coral)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--coral) 72%,#000)"/></radialGradient><radialGradient id="sProt" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--prot)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 72%,#000)"/></radialGradient><radialGradient id="sGold" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 72%,#000)"/></radialGradient><radialGradient id="sCarb" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--carb) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--carb)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--carb) 72%,#000)"/></radialGradient><radialGradient id="sSea" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sea) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sea) 72%,#000)"/></radialGradient><radialGradient id="sOk" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ok) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--ok)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ok) 72%,#000)"/></radialGradient><linearGradient id="gProt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 70%,#fff)"/><stop offset=".45" style="stop-color:var(--prot)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 78%,#000)"/></linearGradient><linearGradient id="gCarrier" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--sea))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 75%,var(--sea))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 60%,#0a1030)"/></linearGradient><linearGradient id="gPump" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,color-mix(in srgb,var(--prot) 55%,var(--sea)) 70%,#fff)"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--sea))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 55%,#10183a)"/></linearGradient><linearGradient id="gPeri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--coral))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 60%,var(--coral))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 70%,#300)"/></linearGradient><linearGradient id="gChol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 55%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 80%,#000)"/></linearGradient><linearGradient id="gEcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ecf) 70%,var(--bg))"/><stop offset="1" style="stop-color:var(--ecf)"/></linearGradient><linearGradient id="gCyto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cyto)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--cyto) 70%,var(--bg))"/></linearGradient><linearGradient id="gCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 14%,var(--bg))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--gold) 28%,var(--bg))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 14%,var(--bg))"/></linearGradient><pattern id="bil" width="12" height="60" patternUnits="userSpaceOnUse" y="110"><rect width="12" height="60" fill="color-mix(in srgb,var(--gold) 22%,var(--bg))"/><path d="M4 10 v13 M8 10 v13 M4 37 v13 M8 37 v13" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="6" r="5.2" fill="var(--coral)"/><circle cx="6" cy="54" r="5.2" fill="var(--coral)"/></pattern></defs></svg>
+<header class="band top">
+<div class="in">
+<a class="home" href="/">← All units</a>
+<h1>Science as a Process review</h1>
+<p class="sub">Biology, Period 5 · Unit 1: Science as a Process · Assessment was <span class="date">Fri, Sep 25</span> · These skills come back in every lab</p>
+<nav class="tabs" aria-label="Views"><a href="#review" data-v="review">Review sheet</a><a href="#test" data-v="test">Practice test</a><a href="#sources" data-v="sources">Sources</a></nav>
+</div>
+</header>
+
+<!-- ================= REVIEW ================= -->
+<section class="v" id="v-review">
+<div class="band plate"><div class="in">
+<div class="memwrap wide" id="spHero"></div>
+<p class="swipe">Swipe the diagram sideways to see every label.</p>
+<p class="cap">The whole unit in one picture. Science starts with an <b>observation</b> that leads to a <b>testable question</b>. A <b>hypothesis</b> makes a prediction you can test with an <b>experiment</b>. You <b>analyze the data</b>, draw a <b>conclusion</b> and <b>share</b> it, which raises new questions. Watch the dot: it doesn't always go straight around. When the data don't support the hypothesis, scientists <b style="color:var(--coral)">revise it and test again</b>. Real science loops back often.</p>
+</div></div>
+<nav class="jump" aria-label="Sections"><a href="#s-obs">Observations</a><a href="#s-q">Questions</a><a href="#s-hyp">Hypotheses</a><a href="#s-var">Variables</a><a href="#s-trial">Trials</a><a href="#s-graph">Graphs</a><a href="#s-err">Error</a><a href="#s-concl">Conclusions</a><a href="#s-skill">Skills</a><a href="#s-trap">Watch out</a></nav>
+
+<div class="band" id="s-obs"><div class="in">
+<h2>Observations are what you notice. Inferences are what you think it means.</h2>
+<div class="g2">
+<div>
+<div class="diag" id="labPic"></div>
+<ul class="tight" style="margin-top:12px">
+<li><b>Observation:</b> information gathered with your senses or with tools (a ruler, a scale, a thermometer).</li>
+<li><b>Quantitative</b> observations use <b>numbers</b>: length, mass, temperature, a count. (Quantity → number.)</li>
+<li><b>Qualitative</b> observations use <b>words</b>: color, texture, smell, shape. (Quality → description.)</li>
+<li><b>Inference:</b> an explanation of an observation, using what you already know. It might be wrong, so it needs testing.</li>
+</ul>
+</div>
+<div class="tool">
+<h3 style="margin-top:0">Sort what a student wrote about the plant</h3>
+<p class="small" style="margin-top:0">Hint: if it has a number from a tool, it's quantitative. If it explains <i>why</i>, it's an inference.</p>
+<div class="sortbox" id="obsSort"></div><p class="note" id="obsScore"></p>
+</div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-q"><div class="in">
+<h2>A scientific question has to be testable: you can collect data to answer it.</h2>
+<div class="g2">
+<div class="tool">
+<h3 style="margin-top:0">Build a testable question</h3>
+<p class="small" style="margin-top:0">A strong question names what you will change and what you will measure.</p>
+<div><b>What will you change?</b><div class="seg" id="qbIV"></div></div>
+<div><b>What will you measure?</b><div class="seg" id="qbDV"></div></div>
+<p class="big" id="qbOut" style="margin:10px 0 4px"></p>
+<p class="small" id="qbNote" style="margin:0"></p>
+</div>
+<div>
+<ul class="tight">
+<li><b>Testable:</b> you could design an experiment and measure something to answer it.</li>
+<li><b>Not testable:</b> asks about opinions (best, prettiest), the supernatural, or things you can't measure.</li>
+<li>Good form: <b>"How does <span style="color:var(--sea)">[the thing you change]</span> affect <span style="color:var(--coral)">[the thing you measure]</span>?"</b></li>
+</ul>
+<h3>Testable or not?</h3>
+<div class="sortbox" id="qSort"></div><p class="note" id="qScore"></p>
+</div>
+</div>
+</div></div>
+
+<div class="band" id="s-hyp"><div class="in">
+<h2>A hypothesis is a testable prediction with a reason: If… then… because…</h2>
+<div class="g2">
+<div class="tool">
+<h3 style="margin-top:0">Write a hypothesis</h3>
+<div><b>Experiment</b><div class="seg" id="hyScn"></div></div>
+<div><b>Your prediction</b><div class="seg" id="hyDir"><button type="button" data-v="0" aria-pressed="true">Increase</button><button type="button" data-v="1" aria-pressed="false">Decrease</button><button type="button" data-v="2" aria-pressed="false">No change</button></div></div>
+<p id="hyOut" style="margin:8px 0;padding:12px 14px;border-radius:12px;background:var(--ecf);line-height:1.6"></p>
+<div class="diag" id="hyPic"></div>
+<p class="small" style="margin:6px 0 0"><span style="color:var(--sea);font-weight:700">If</span> = the independent variable (what you change). <span style="color:var(--coral);font-weight:700">Then</span> = the dependent variable (what you measure). <span style="color:var(--gold);font-weight:700">Because</span> = how one affects the other, from what you already know.</p>
+</div>
+<div>
+<ul class="tight">
+<li>A hypothesis comes from <b>observations</b> plus <b>prior knowledge</b>. It's more than a guess.</li>
+<li>It must be <b>testable</b> and <b>specific</b>: you can tell exactly what to change and what to measure.</li>
+<li>It can be <b>supported</b> or <b>not supported</b>. Either result teaches you something.</li>
+</ul>
+<h3>Good hypothesis or flawed?</h3>
+<div class="sortbox" id="hySort"></div><p class="note" id="hyScore"></p>
+</div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-var"><div class="in">
+<h2>Change one thing, measure one thing, and keep everything else the same.</h2>
+<div class="memwrap wide" id="potsPic"></div>
+<div class="g3" style="margin-top:16px">
+<div class="card"><h3 style="color:var(--sea)">Independent variable (IV)</h3><p>The one factor <b>you change on purpose</b>. Here: the amount of fertilizer. It goes on the <b>x-axis</b>.</p></div>
+<div class="card"><h3 style="color:var(--coral)">Dependent variable (DV)</h3><p>What you <b>measure</b>. It <b>depends</b> on the IV. Here: plant height after 3 weeks. It goes on the <b>y-axis</b>.</p></div>
+<div class="card"><h3 style="color:var(--gold)">Constants</h3><p>Everything you <b>keep the same</b> so the test is fair: same plant type, pot, soil, water, light and time.</p></div>
+</div>
+<div class="g2" style="margin-top:16px">
+<div>
+<ul class="tight">
+<li><b>Control group:</b> the group that does <b>not</b> get the treatment (0 mL fertilizer). It is the <b>baseline</b> you compare everything to.</li>
+<li><b>Experimental groups:</b> the groups that get the treatment at different levels (5, 10, 15 mL).</li>
+<li>Without a control, you can't tell whether the fertilizer made the difference or the plants would have grown that much anyway.</li>
+<li>Only <b>one</b> IV at a time. If you change light <i>and</i> fertilizer, you can't tell which one caused the result.</li>
+</ul>
+</div>
+<div class="tool">
+<h3 style="margin-top:0">Sort the parts of this experiment</h3>
+<p class="small" style="margin-top:0">A student times how long a sugar cube takes to dissolve in water at 10 °C, 25 °C, 40 °C and 60 °C.</p>
+<div class="sortbox" id="varSort"></div><p class="note" id="varScore"></p>
+</div>
+</div>
+</div></div>
+
+<div class="band" id="s-trial"><div class="in">
+<h2>One plant proves nothing. Repeated trials and bigger samples make results reliable.</h2>
+<div class="g2">
+<div class="tool">
+<h3 style="margin-top:0">How many plants per group?</h3>
+<label for="trN">Plants in each group: <span class="out" id="trNv"></span></label><input type="range" id="trN" min="1" max="20" step="1" value="2">
+<div class="diag" id="trPic"></div>
+<p class="small" id="trTxt" style="margin:4px 0 0"></p>
+</div>
+<div>
+<ul class="tight">
+<li>Every living thing varies a little. One tall plant might just be a tall plant.</li>
+<li><b>Repeated trials</b>: doing the same test more than once. <b>Sample size</b>: how many individuals are in each group.</li>
+<li>More trials and a bigger sample size make results <b>more reliable</b>: the average gets steadier, and a single odd result matters less.</li>
+<li>Use the <b>average (mean)</b> of each group to compare groups. Drag the slider: with 1 or 2 plants the two averages jump around; with 20, the real difference shows.</li>
+</ul>
+<p class="note">The trial dots are a made-up example: the fertilizer group really is about 3 cm taller on average, but each plant varies.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-graph"><div class="in">
+<h2>A good graph puts the IV on x, the DV on y, and labels everything.</h2>
+<div class="g2">
+<div class="tool">
+<h3 style="margin-top:0">Fix this graph</h3>
+<p class="small" style="margin-top:0">Turn on each part a good graph needs.</p>
+<div class="seg" id="gbT"><button type="button" data-k="t" aria-pressed="false">Title</button><button type="button" data-k="l" aria-pressed="false">Axis labels</button><button type="button" data-k="u" aria-pressed="false">Units</button><button type="button" data-k="s" aria-pressed="false">Even scale</button><button type="button" data-k="x" aria-pressed="false">IV on x-axis</button></div>
+<div class="diag" id="gbPic"></div>
+<p class="small" id="gbTxt" style="margin:4px 0 0"></p>
+</div>
+<div class="tool">
+<h3 style="margin-top:0">Line graph or bar graph?</h3>
+<p class="small" style="margin-top:0">Pick a data set.</p>
+<div class="seg" id="gtD"><button type="button" data-v="0" aria-pressed="true">Temperature vs enzyme activity</button><button type="button" data-v="1" aria-pressed="false">Type of light vs plant growth</button><button type="button" data-v="2" aria-pressed="false">Days vs bacteria count</button></div>
+<div class="diag" id="gtPic"></div>
+<p class="small" id="gtTxt" style="margin:4px 0 0"></p>
+</div>
+</div>
+<h3 style="margin-top:22px">Reading a trend</h3>
+<div class="diag" id="trendPic" style="max-width:760px"></div>
+<div class="g2" style="margin-top:10px">
+<ul class="tight">
+<li>Describe the <b>pattern</b> with the variable names: "As water temperature increased, the time to dissolve decreased."</li>
+<li>Use <b>specific numbers</b> from the graph as evidence: "from 52 s at 10 °C to 9 s at 60 °C."</li>
+<li>A <b>data table</b> lists the IV in the first column and the DV after it, with units in the headings.</li>
+</ul>
+<div><div class="sortbox" id="trendSort"></div><p class="note" id="trendScore"></p></div>
+</div>
+</div></div>
+
+<div class="band" id="s-err"><div class="in">
+<h2>Error isn't "I messed up". It's a specific cause you can name and fix.</h2>
+<div class="g2">
+<div class="tool">
+<h3 style="margin-top:0">Three kinds of error</h3>
+<div class="seg" id="erT"><button type="button" data-v="0" aria-pressed="true">Systematic</button><button type="button" data-v="1" aria-pressed="false">Random</button><button type="button" data-v="2" aria-pressed="false">Blunder</button></div>
+<div class="diag" id="erPic"></div>
+<p id="erTxt" style="margin:6px 0 0"></p>
+</div>
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>What it looks like</th><th>How to fix it</th></tr></thead>
+<tbody>
+<tr><td><b>Systematic</b></td><td>Has a cause you can find. Every result is off <b>in the same direction</b> (all too high or all too low).</td><td>Fix the cause: calibrate the tool, change the method. More trials won't help.</td></tr>
+<tr><td><b>Random</b></td><td>Unpredictable. About <b>half too high, half too low</b>, scattered around the true value.</td><td>More trials and use the average.</td></tr>
+<tr><td><b>Blunder</b></td><td>A one-time <b>mistake</b>: spilling, misreading once, writing the wrong number.</td><td>Throw out that trial and redo it.</td></tr>
+</tbody></table></div>
+<h3>The four kinds of systematic error</h3>
+<ul class="tight">
+<li><b>Instrumental:</b> the tool is off. A thermometer reads 102 °C in boiling water.</li>
+<li><b>Environmental:</b> the surroundings, like humidity nobody controlled.</li>
+<li><b>Observational:</b> the person reads it wrong the same way every time, like reading a scale at an angle.</li>
+<li><b>Theoretical:</b> the method leaves something out, like ignoring air friction.</li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:18px">Name the error</h3>
+<div class="sortbox" id="errSort"></div><p class="note" id="errScore"></p>
+</div></div>
+
+<div class="band alt" id="s-concl"><div class="in">
+<h2>A conclusion says whether the data support the hypothesis. Science never "proves" it.</h2>
+<div class="g2">
+<div class="tool">
+<h3 style="margin-top:0">Check a claim against the data</h3>
+<p class="small" style="margin-top:0">Hypothesis: If plants get more fertilizer, then they will grow taller, because nitrogen helps plants build proteins. 10 plants per group, 3 weeks.</p>
+<div class="diag" id="ccPic"></div>
+<div class="seg" id="ccC"></div>
+<p id="ccOut" style="margin:6px 0 0"></p>
+</div>
+<div>
+<h3 style="margin-top:0">How to write the conclusion</h3>
+<ol class="route">
+<li><b>Claim</b>Was the hypothesis supported or not supported?</li>
+<li><b>Evidence</b>Quote specific data: averages, the trend, the difference between groups.</li>
+<li><b>Reasoning</b>Explain why the data show that, using the science behind it.</li>
+<li><b>Error and limitations</b>Name specific sources of error and how they could have changed the results.</li>
+<li><b>Next steps</b>How you'd improve the experiment, or a new question to test.</li>
+</ol>
+<p class="note">A hypothesis that isn't supported is still a good experiment. Your conclusion is based on the results, not on whether you "got it right".</p>
+</div>
+</div>
+</div></div>
+
+<div class="band" id="s-skill"><div class="in">
+<h2>Skills the test checks</h2>
+<div class="g3">
+<div class="card"><h3>Pull the variables out of a story</h3><p>Ask: what did they <b>change on purpose</b>? (IV) What did they <b>measure</b>? (DV) What stayed the <b>same</b>? (constants) Which group got <b>no treatment</b>? (control)</p></div>
+<div class="card"><h3>Turn a question into a hypothesis</h3><p>"How does light affect plant growth?" becomes "<b>If</b> plants get more hours of light, <b>then</b> they will grow taller, <b>because</b> they can do more photosynthesis."</p></div>
+<div class="card"><h3>Critique an experiment</h3><p>Look for: no control group, more than one IV, only one trial, a tiny sample, constants not kept the same, a vague hypothesis. Then say how to fix each one.</p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-trap"><div class="in">
+<h2>Watch out for these mix-ups</h2>
+<ul class="tight">
+<li><b>Quantitative</b> = numbers, <b>qualitative</b> = words. "The leaf is dark green" is qualitative even though it's precise.</li>
+<li>An inference is not an observation. "The dog is hungry" is an inference; "the dog is barking at its bowl" is an observation.</li>
+<li>The <b>control group</b> is a group (no treatment). <b>Constants</b> are conditions kept the same for every group. They are not the same thing.</li>
+<li>Independent goes on the <b>x-axis</b>, dependent on the <b>y-axis</b>. Remember "DRY MIX": Dependent = Responding = Y; Manipulated = Independent = X.</li>
+<li>Never write that data "prove" a hypothesis. Write <b>supported</b> or <b>not supported</b>.</li>
+<li>Line graphs are for continuous number data (time, temperature). Bar graphs are for separate categories (types, brands, colors).</li>
+<li>"Human error" isn't an answer. Name the specific cause and whether it's systematic, random or a blunder.</li>
+</ul>
+</div></div>
+</section>
+
+<!-- ================= PRACTICE TEST ================= -->
+<section class="v" id="v-test">
+<div class="bar"><span class="score" id="score">0 / 0 points</span><div class="meter"><i id="meterI"></i></div><button type="button" id="showAll">Show all answers</button><button type="button" id="reset">Reset</button></div>
+<div class="band"><div class="in">
+<h2>Practice test</h2>
+<p>New questions built from the unit's topic list. Answer, then press <b>Check</b>. For written answers, write yours first, then reveal the model answer and mark yourself honestly.</p>
+<div id="quiz"></div>
+<section class="unl" id="unlimited" aria-labelledby="unlH">
+<h2 id="unlH">Unlimited practice mode</h2>
+<p>Gemini writes a fresh experimental design question every time. It adapts as you go: topics you miss come up more often, and questions get harder after a streak and easier after a miss.</p>
+<div class="ctl"><select id="unlTopic" aria-label="Topic"></select><button type="button" class="go" id="unlNew">New question</button><button type="button" id="unlReset">Reset progress</button></div>
+<p class="small" id="unlStat" style="margin:8px 0 0"></p>
+<div id="unlQ"></div>
+<details style="margin-top:12px"><summary class="small" style="cursor:pointer">How you're doing by topic</summary><div class="mast" id="unlMast"></div></details>
+</section>
+</div></div>
+</section>
+
+<section class="v" id="v-sources">
+<div class="band"><div class="in sources">
+<h2>Sources</h2>
+<p>The review follows the class materials first. Facts that go beyond them were checked against the references below.</p>
+<h3>From Google Classroom (Biology)</h3>
+<ul>
+<li>Unit 1: Science as a Process Topics List (the assessment's study guide)</li>
+<li>Types of Experimental Error (the handout posted for the Humboldt Squid Analysis)</li>
+</ul>
+<h3>Outside references</h3>
+<ul id="spRefs"></ul>
+</div></div>
+</section>
+
+<footer class="band"><div class="in">
+<details class="aiset" id="aiset"><summary>Gemini settings</summary>
+<div class="grid">
+<p class="small" style="margin:0">Paste a Gemini API key from Google AI Studio. It is saved only in this browser on this device, is never part of the file, and goes only to Google's Gemini service when you press a Gemini button.</p>
+<label for="gemKey">API key</label><input type="password" id="gemKey" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+<label for="gemModel">Model</label><input type="text" id="gemModel" autocomplete="off" spellcheck="false" value="gemini-3.5-flash-lite">
+<div class="acts" style="margin-top:0"><button type="button" class="go" id="gemSave">Save</button><button type="button" id="gemForget">Forget key</button></div>
+<p class="small" id="gemStat" aria-live="polite" style="margin:0"></p>
+</div></details>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+/* ===== shared picture helpers (all units) ===== */
+const C={g:'var(--carb)',o:'var(--coral)',y:'var(--gold)',b:'var(--sea)',p:'var(--prot)',ink:'var(--ink)',m:'var(--mut)'};
+/* small organism icons, drawn around (x,y) at scale s */
+function ico(k,x,y,s=1){
+  const T=`transform="translate(${x} ${y}) scale(${s})"`;
+  const brown='color-mix(in srgb,var(--gold) 45%,#5a3a1a)',fur='color-mix(in srgb,var(--mut) 70%,#8a6a4a)';
+  switch(k){
+  case 'grass':return `<g ${T}><path d="M-18 14 q2 -22 -6 -34 q10 12 10 34z M-6 14 q0 -30 4 -42 q4 16 2 42z M6 14 q2 -24 12 -32 q-6 14 -4 32z M14 14 q4 -16 14 -20 q-8 10 -6 20z" fill="var(--carb)"/></g>`;
+  case 'bush':return `<g ${T}><circle cx="-10" cy="0" r="13" fill="color-mix(in srgb,var(--carb) 80%,#063)"/><circle cx="8" cy="-4" r="15" fill="color-mix(in srgb,var(--carb) 80%,#063)"/><circle cx="0" cy="8" r="12" fill="color-mix(in srgb,var(--carb) 70%,#063)"/><g fill="var(--coral)"><circle cx="-8" cy="-2" r="3"/><circle cx="6" cy="-10" r="3"/><circle cx="12" cy="4" r="3"/><circle cx="-2" cy="10" r="3"/></g></g>`;
+  case 'tree':return `<g ${T}><rect x="-4" y="4" width="8" height="18" fill="${brown}"/><circle cx="0" cy="-8" r="18" fill="color-mix(in srgb,var(--carb) 85%,#063)"/></g>`;
+  case 'rabbit':return `<g ${T}><ellipse cx="0" cy="4" rx="16" ry="11" fill="${fur}"/><circle cx="14" cy="-6" r="8" fill="${fur}"/><ellipse cx="12" cy="-20" rx="3" ry="9" fill="${fur}"/><ellipse cx="18" cy="-19" rx="3" ry="9" fill="${fur}"/><circle cx="-16" cy="2" r="4" fill="#fff"/><circle cx="17" cy="-7" r="1.6" fill="#111"/></g>`;
+  case 'mouse':return `<g ${T}><ellipse cx="0" cy="4" rx="12" ry="8" fill="color-mix(in srgb,var(--mut) 80%,#777)"/><circle cx="11" cy="-1" r="6" fill="color-mix(in srgb,var(--mut) 80%,#777)"/><circle cx="9" cy="-7" r="4" fill="color-mix(in srgb,var(--coral) 40%,#bbb)"/><path d="M-12 6 q-12 2 -14 -8" fill="none" stroke="color-mix(in srgb,var(--mut) 80%,#777)" stroke-width="2"/><circle cx="14" cy="-2" r="1.3" fill="#111"/></g>`;
+  case 'hopper':return `<g ${T}><ellipse cx="0" cy="0" rx="15" ry="5" fill="color-mix(in srgb,var(--carb) 70%,#9c3)"/><circle cx="14" cy="-2" r="4" fill="color-mix(in srgb,var(--carb) 70%,#9c3)"/><path d="M-4 3 l-8 10 M4 3 l10 -12 l6 16" fill="none" stroke="color-mix(in srgb,var(--carb) 60%,#360)" stroke-width="2"/></g>`;
+  case 'frog':return `<g ${T}><ellipse cx="0" cy="4" rx="14" ry="10" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="-7" cy="-6" r="5" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="7" cy="-6" r="5" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="-7" cy="-7" r="2" fill="#111"/><circle cx="7" cy="-7" r="2" fill="#111"/></g>`;
+  case 'snake':return `<g ${T}><path d="M-22 8 q8 -16 16 0 t16 0 t14 -6" fill="none" stroke="color-mix(in srgb,var(--gold) 70%,#463)" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="2" r="1.5" fill="#111"/></g>`;
+  case 'fox':return `<g ${T}><ellipse cx="-2" cy="4" rx="16" ry="9" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><path d="M-16 4 q-16 -2 -18 12 q12 2 18 -6z" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><circle cx="-31" cy="13" r="3" fill="#fff"/><path d="M8 0 l14 -4 l-4 12z" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><path d="M10 -2 l2 -10 l5 8 M15 -4 l4 -8 l2 9" fill="color-mix(in srgb,var(--coral) 70%,#a30)"/><circle cx="16" cy="0" r="1.4" fill="#111"/></g>`;
+  case 'hawk':return `<g ${T}><path d="M-28 -2 q14 -14 28 2 q14 -16 28 -2 q-14 0 -22 10 l-6 8 l-6 -8 q-8 -10 -22 -10z" fill="color-mix(in srgb,var(--gold) 40%,#5a3418)"/><circle cx="0" cy="2" r="4" fill="color-mix(in srgb,var(--gold) 60%,#fff)"/></g>`;
+  case 'deer':return `<g ${T}><ellipse cx="0" cy="2" rx="18" ry="9" fill="${brown}"/><rect x="-14" y="8" width="3" height="14" fill="${brown}"/><rect x="10" y="8" width="3" height="14" fill="${brown}"/><path d="M14 -2 l6 -12 l6 2 l-4 12z" fill="${brown}"/><path d="M20 -14 l-4 -10 M20 -14 l6 -10 M24 -20 l4 -2" stroke="${brown}" stroke-width="2" fill="none"/></g>`;
+  case 'wolf':return `<g ${T}><ellipse cx="0" cy="2" rx="19" ry="9" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><path d="M14 -4 l14 2 l-6 10z" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><path d="M15 -4 l2 -10 l5 8" fill="color-mix(in srgb,var(--mut) 70%,#333)"/><path d="M-18 0 q-12 4 -14 14" stroke="color-mix(in srgb,var(--mut) 85%,#555)" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-12" y="8" width="3" height="12" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><rect x="10" y="8" width="3" height="12" fill="color-mix(in srgb,var(--mut) 85%,#555)"/></g>`;
+  case 'mush':return `<g ${T}><rect x="-4" y="-2" width="8" height="16" rx="3" fill="color-mix(in srgb,var(--gold) 20%,#eee)"/><path d="M-16 0 q16 -26 32 0z" fill="var(--coral)"/><g fill="#fff"><circle cx="-6" cy="-7" r="2.5"/><circle cx="5" cy="-10" r="2"/><circle cx="9" cy="-4" r="2"/></g></g>`;
+  case 'otter':return `<g ${T}><ellipse cx="0" cy="0" rx="20" ry="7" fill="${brown}"/><circle cx="20" cy="-3" r="7" fill="${brown}"/><circle cx="23" cy="-4" r="1.4" fill="#111"/></g>`;
+  case 'urchin':return `<g ${T}><circle r="9" fill="var(--prot)"/>${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return `<line x1="${(9*Math.cos(a)).toFixed(1)}" y1="${(9*Math.sin(a)).toFixed(1)}" x2="${(17*Math.cos(a)).toFixed(1)}" y2="${(17*Math.sin(a)).toFixed(1)}" stroke="var(--prot)" stroke-width="2"/>`}).join('')}</g>`;
+  case 'kelp':return `<g ${T}><path d="M0 20 q-10 -20 0 -40 q10 -20 0 -40" fill="none" stroke="color-mix(in srgb,var(--gold) 60%,#253)" stroke-width="4"/><g fill="color-mix(in srgb,var(--gold) 55%,#364)"><ellipse cx="6" cy="0" rx="7" ry="3"/><ellipse cx="-7" cy="-20" rx="7" ry="3"/><ellipse cx="6" cy="-40" rx="7" ry="3"/></g></g>`;
+  case 'willow':return `<g ${T}><path d="M0 20 v-26" stroke="${brown}" stroke-width="4"/><path d="M0 -6 q-16 6 -20 22 M0 -6 q16 6 20 22 M0 -8 q-8 10 -10 26 M0 -8 q8 10 10 26" fill="none" stroke="var(--carb)" stroke-width="3"/></g>`;
+  case 'elk':return ico('deer',x,y,s);
+  case 'sun':return `<g ${T}><circle r="20" fill="var(--gold)"/>${Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2;return `<line x1="${(26*Math.cos(a)).toFixed(1)}" y1="${(26*Math.sin(a)).toFixed(1)}" x2="${(36*Math.cos(a)).toFixed(1)}" y2="${(36*Math.sin(a)).toFixed(1)}" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>`}).join('')}</g>`;
+  }return '';}
+const arrowDef=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+const heat=(x,y,d=0)=>`<path class="a-flash" style="animation-delay:${d}s" d="M${x} ${y} q5 -6 0 -12 t0 -12 t0 -12" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>`;
+/* ---- reusable instant-feedback sorter ---- */
+function sorter(host,score,items,opts){
+  host.innerHTML=items.map(([t],i)=>`<div class="item"><span>${t}</span><select data-i="${i}" aria-label="${escH(t)}"><option value="">Choose…</option>${opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+  const upd=()=>{let ok=0,n=0;host.querySelectorAll('select').forEach(s=>{if(s.value==='')return;n++;const r=+s.value===items[+s.dataset.i][1];ok+=r;s.classList.toggle('right',r);s.classList.toggle('wrong',!r)});
+    score.textContent=n?`${ok} of ${n} right so far${ok===items.length?'. All correct!':''}`:''};
+  host.addEventListener('change',upd);}
+/* esc is defined later by the engine; hoisted const is not available yet, so define a local one */
+function escH(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ================= SCIENCE AS A PROCESS: pictures ================= */
+const R2=v=>Math.round(v*10)/10;
+
+/* ---- hero: the process of science is a loop, not a line ---- */
+(function(){
+ const cx=500,cy=222,rx=370,ry=140,deg=Math.PI/180;
+ const P=t=>[cx+rx*Math.cos(t*deg),cy+ry*Math.sin(t*deg)];
+ const N=[
+  [-140,'Observe','senses and tools','eye'],
+  [-100,'Ask a question','it must be testable','q'],
+  [-58,'Hypothesize','If… then… because…','bulb'],
+  [-12,'Experiment','IV, DV, control, trials','flask'],
+  [36,'Analyze data','tables, graphs, trends','chart'],
+  [90,'Conclude','supported or not supported','check'],
+  [146,'Share results','others check and repeat it','talk']];
+ const icon=(k,x,y)=>{const g=`<g transform="translate(${x} ${y})" fill="none" stroke="var(--sea)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">`;
+  switch(k){
+  case 'eye':return g+`<path d="M-15 0 q15 -13 30 0 q-15 13 -30 0z"/><circle r="5" fill="var(--sea)"/></g>`;
+  case 'q':return `<text x="${x}" y="${y+10}" text-anchor="middle" font-size="30" font-weight="800" style="fill:var(--sea)">?</text>`;
+  case 'bulb':return g+`<path d="M-8 6 q-8 -6 -8 -14 a8 8 0 0 1 32 0 q0 8 -8 14z" transform="translate(-8 0)"/><path d="M-6 10 h12 M-4 14 h8"/></g>`;
+  case 'flask':return g+`<path d="M-5 -14 v10 l-10 16 h30 l-10 -16 v-10 M-8 -14 h16"/><path d="M-10 8 h20" stroke="var(--coral)"/></g>`;
+  case 'chart':return g+`<path d="M-14 13 v-26 M-14 13 h28"/><rect x="-9" y="2" width="5" height="11" fill="var(--sea)" stroke="none"/><rect x="-1" y="-5" width="5" height="18" fill="var(--sea)" stroke="none"/><rect x="7" y="-11" width="5" height="24" fill="var(--sea)" stroke="none"/></g>`;
+  case 'check':return g+`<path d="M-12 1 l8 8 l16 -18" stroke-width="3.4"/></g>`;
+  default:return g+`<path d="M-14 -10 h28 v16 h-16 l-8 7 v-7 h-4z"/><path d="M-8 -3 h16" /></g>`;}};
+ const loop=`M${cx} ${cy-ry} A${rx} ${ry} 0 1 1 ${cx-0.1} ${cy-ry} Z`;
+ let s=`<svg viewBox="0 0 1000 440" role="img" aria-label="The process of science as a loop: observe, ask a question, hypothesize, experiment, analyze data, conclude, share results, which leads to new observations. A shortcut arrow from conclude back to hypothesize shows that unsupported hypotheses are revised and tested again.">
+<defs>${arrowDef('spA','var(--sea)')}${arrowDef('spR','var(--coral)')}<radialGradient id="spGlow"><stop offset="0" stop-color="color-mix(in srgb,var(--sea) 18%,var(--bg))"/><stop offset="1" stop-color="var(--bg)"/></radialGradient></defs>
+<rect width="1000" height="440" fill="url(#spGlow)"/>
+<path d="${loop}" fill="none" stroke="color-mix(in srgb,var(--sea) 45%,var(--bg))" stroke-width="5" stroke-dasharray="10 8" class="wflow"/>`;
+ /* direction arrowheads half way between stops */
+ N.forEach((n,i)=>{const t=(n[0]+(i<N.length-1?N[i+1][0]:N[0][0]+360))/2;const[x,y]=P(t);const a=Math.atan2(ry*Math.cos(t*deg),-rx*Math.sin(t*deg))/deg;
+  s+=`<path d="M-9 -8 L7 0 L-9 8z" fill="var(--sea)" transform="translate(${R2(x)} ${R2(y)}) rotate(${R2(a)})"/>`;});
+ /* revise shortcut: conclude -> hypothesize */
+ const [x6,y6]=P(90),[x3,y3]=P(-58);
+ const rev=`M${x6+30} ${y6-26} C${x6+150} ${y6-110} ${x3+40} ${y3+150} ${x3+8} ${y3+40}`;
+ s+=`<path d="${rev}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="8 6" class="wflow" marker-end="url(#spR)"/>
+<text x="${x6+150}" y="${y6-118}" font-size="14" font-weight="700" style="fill:var(--coral)">Not supported?</text><text x="${x6+150}" y="${y6-100}" font-size="13" style="fill:var(--coral)">revise the hypothesis</text><text x="${x6+150}" y="${y6-84}" font-size="13" style="fill:var(--coral)">and test again</text>
+<g text-anchor="middle"><text x="${cx-90}" y="${cy-8}" font-size="20" font-weight="800">The process of science</text><text x="${cx-90}" y="${cy+16}" font-size="14" style="fill:var(--mut)">a loop, not a straight line:</text><text x="${cx-90}" y="${cy+34}" font-size="14" style="fill:var(--mut)">every answer raises new questions</text></g>`;
+ N.forEach(([t,lab,sub,k])=>{const[x,y]=P(t);const ux=Math.cos(t*deg),uy=Math.sin(t*deg);
+  const lx=x+ux*62,ly=y+uy*(uy<0?50:46)+(uy<0?-10:14);const anc=Math.abs(ux)<.35?'middle':(ux>0?'start':'end');
+  s+=`<circle cx="${R2(x)}" cy="${R2(y)}" r="30" fill="var(--panel)" stroke="var(--sea)" stroke-width="3"/>${icon(k,R2(x),R2(y))}
+<text x="${R2(lx)}" y="${R2(ly)}" text-anchor="${anc}" font-size="16" font-weight="700">${lab}</text><text x="${R2(lx)}" y="${R2(ly+18)}" text-anchor="${anc}" font-size="12.5" style="fill:var(--mut)">${sub}</text>`;});
+ s+=`<circle r="9" fill="var(--sea)"><animateMotion dur="16s" repeatCount="indefinite" path="${loop}"/></circle>
+<circle r="7" fill="var(--coral)" opacity="0"><animateMotion dur="5s" begin="3s" repeatCount="indefinite" path="${rev}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="5s" begin="3s" repeatCount="indefinite"/></circle>
+</svg>`;
+ const h=$('#spHero');h.classList.add('smil');h.innerHTML=s;})();
+
+/* ---- lab scene for observations ---- */
+(function(){
+ const base=232,cm=14;let s=`<svg viewBox="0 0 440 300" role="img" aria-label="A bean plant in a pot next to a ruler showing 12 centimeters, and a beaker of water with a thermometer reading 24 degrees Celsius. Two of its seven leaves are yellow.">
+<rect x="0" y="276" width="440" height="24" fill="color-mix(in srgb,var(--gold) 35%,var(--bg))"/>
+<rect x="40" y="${base-14*cm}" width="26" height="${14*cm+44}" rx="3" fill="color-mix(in srgb,var(--gold) 55%,var(--bg))" stroke="var(--mut)"/>`;
+ for(let i=0;i<=14;i++){const y=base-i*cm;s+=`<line x1="40" x2="${i%5?50:56}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="1.3"/>`;if(i%2===0)s+=`<text x="60" y="${y+4}" font-size="9.5">${i}</text>`;}
+ const top=base-12*cm;
+ s+=`<line x1="66" x2="190" y1="${top}" y2="${top}" stroke="var(--sea)" stroke-width="2" stroke-dasharray="5 4"/><text x="72" y="${top-6}" font-size="13" font-weight="700" style="fill:var(--sea)">12 cm</text>
+<path d="M120 ${base} h70 l-8 44 h-54z" fill="color-mix(in srgb,var(--coral) 55%,#8a4a2a)"/><rect x="116" y="${base-4}" width="78" height="10" rx="3" fill="color-mix(in srgb,var(--coral) 45%,#7a3a1a)"/>
+<path d="M155 ${base} C152 ${base-60} 160 ${base-120} 155 ${top}" fill="none" stroke="color-mix(in srgb,var(--carb) 70%,#063)" stroke-width="4" stroke-linecap="round"/>`;
+ const L=[[-1,base-30,1],[1,base-55,1],[-1,base-82,0],[1,base-108,0],[-1,base-134,0],[1,base-152,0],[-1,top+6,0]];
+ L.forEach(([d,y,yel])=>{const x=156;s+=`<path d="M${x} ${y} q${d*16} -16 ${d*34} -6 q${-d*14} 14 ${-d*34} 6z" fill="${yel?'color-mix(in srgb,var(--gold) 85%,#dd0)':'color-mix(in srgb,var(--carb) 80%,#063)'}"/>`;});
+ s+=`<path d="M300 170 v100 a6 6 0 0 0 6 6 h68 a6 6 0 0 0 6 -6 v-100" fill="none" stroke="var(--mut)" stroke-width="2.5"/>
+<rect x="302" y="200" width="76" height="74" rx="4" fill="color-mix(in srgb,var(--sea) 22%,var(--bg))"/>
+<rect x="337" y="110" width="10" height="150" rx="5" fill="var(--panel)" stroke="var(--mut)"/><circle cx="342" cy="262" r="9" fill="var(--coral)"/><rect x="340" y="196" width="4" height="62" fill="var(--coral)"/>
+<text x="352" y="200" font-size="13" font-weight="700" style="fill:var(--coral)">24 °C</text>
+<text x="200" y="${base-30}" font-size="12" style="fill:color-mix(in srgb,var(--gold) 70%,var(--ink))">yellow leaves</text>
+<text x="220" y="20" font-size="12" style="fill:var(--mut)">Count the leaves: 7</text>
+</svg>`;
+ $('#labPic').innerHTML=s;})();
+sorter($('#obsSort'),$('#obsScore'),[['The plant is 12 cm tall',0],['Two of the leaves are yellow',1],['The plant needs more nitrogen',2],['The water is 24 °C',0],['The soil smells earthy',1],['Someone forgot to water it',2],['There are 7 leaves',0],['The stem feels fuzzy',1]],['Quantitative observation','Qualitative observation','Inference']);
+
+/* ---- question builder ---- */
+(function(){
+ const IV=['the amount of light','the water temperature','the amount of sugar','the type of music played'];
+ const DV=['plant height','the time for sugar to dissolve','the number of CO₂ bubbles from yeast','heart rate'];
+ const st={i:0,d:0};
+ $('#qbIV').innerHTML=IV.map((t,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+ $('#qbDV').innerHTML=DV.map((t,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+ const out=()=>{$('#qbOut').innerHTML=`How does <span style="color:var(--sea)">${IV[st.i]}</span> affect <span style="color:var(--coral)">${DV[st.d]}</span>?`;
+  $('#qbNote').innerHTML=`Testable: you can set different levels of <b style="color:var(--sea)">${IV[st.i]}</b> (the independent variable) and measure <b style="color:var(--coral)">${DV[st.d]}</b> (the dependent variable). Some pairs make a stronger experiment than others: there should be a reason to expect an effect.`;};
+ [['#qbIV','i'],['#qbDV','d']].forEach(([sel,k])=>$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=+b.dataset.v;$(sel).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));out();}));
+ out();})();
+sorter($('#qSort'),$('#qScore'),[['Which flavor of ice cream is the best?',1],['How does the amount of light affect how tall bean plants grow?',0],['Do ghosts make rooms colder?',1],['Does salt water freeze at a lower temperature than fresh water?',0],['Is the ocean more beautiful than the mountains?',1],['How does exercise affect heart rate?',0],['Should everyone become a vegetarian?',1],['Does water temperature affect how fast sugar dissolves?',0]],['Testable','Not testable']);
+
+/* ---- hypothesis builder ---- */
+(function(){
+ const S=[
+  {n:'Plants and light',iv:'the number of hours of light a bean plant gets each day increases',dv:'the plant\'s height after 2 weeks',x:'Hours of light',y:'Plant height (cm)',r:['plants use light energy for photosynthesis to make the sugars they need to grow','too much light could heat and dry out the leaves','the plant may already get all the light it can use']},
+  {n:'Yeast and sugar',iv:'the amount of sugar in a yeast solution increases',dv:'the number of CO₂ bubbles the yeast make in 10 minutes',x:'Sugar (g)',y:'CO₂ bubbles',r:['yeast break down sugar for energy and release CO₂','too much sugar could pull water out of the yeast cells by osmosis','the yeast may already have more sugar than they can use']},
+  {n:'Paper airplanes',iv:'the wingspan of a paper airplane increases',dv:'the distance it flies',x:'Wingspan (cm)',y:'Distance (m)',r:['longer wings give more lift','longer wings add drag and weight','the extra lift and the extra drag could cancel out']}];
+ const W=['increase','decrease','stay about the same'];const st={s:0,d:0};
+ $('#hyScn').innerHTML=S.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o.n}</button>`).join('');
+ const draw=()=>{const o=S[st.s];
+  $('#hyOut').innerHTML=`<b style="color:var(--sea)">If</b> <span style="color:var(--sea)">${o.iv}</span>, <b style="color:var(--coral)">then</b> <span style="color:var(--coral)">${o.dv}</span> will ${W[st.d]}, <b style="color:color-mix(in srgb,var(--gold) 75%,var(--ink))">because</b> ${o.r[st.d]}.`;
+  const y2=[40,130,85][st.d];
+  $('#hyPic').innerHTML=`<svg viewBox="0 0 320 170" role="img" aria-label="Prediction graph: ${o.y} is predicted to ${W[st.d]} as ${o.x.toLowerCase()} increases">
+<defs>${arrowDef('hyA','var(--ink)')}</defs>
+<line x1="50" y1="140" x2="300" y2="140" stroke="var(--ink)" stroke-width="2" marker-end="url(#hyA)"/><line x1="50" y1="140" x2="50" y2="20" stroke="var(--ink)" stroke-width="2" marker-end="url(#hyA)"/>
+<text x="175" y="162" text-anchor="middle" font-size="12" style="fill:var(--sea)">${o.x} (IV)</text><text x="18" y="80" text-anchor="middle" font-size="12" transform="rotate(-90 18 80)" style="fill:var(--coral)">${o.y} (DV)</text>
+<line x1="60" y1="${[130,40,85][st.d]}" x2="280" y2="${y2}" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>
+<text x="70" y="16" font-size="12" style="fill:var(--mut)">Prediction</text></svg>`;};
+ $('#hyScn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.s=+b.dataset.v;$('#hyScn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+ $('#hyDir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.d=+b.dataset.v;$('#hyDir').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+ draw();})();
+sorter($('#hySort'),$('#hyScore'),[['If bean plants get more hours of light, then they will grow taller, because light powers photosynthesis.',0],['Plants are cool.',1],['If I water plants with soda, then something will happen.',1],['If the water temperature increases, then sugar will dissolve faster, because water molecules move faster when warm.',0],['Fertilizer is the best way to grow plants because my grandma uses it.',1],['If students sleep more hours, then their test scores will rise, because rest helps memory.',0],['If plants get more light and more fertilizer, then they will grow taller.',1]],['Good hypothesis','Flawed']);
+
+/* ---- variables: four pots ---- */
+const FERT=[[0,12.1],[5,15.4],[10,18.9],[15,17.2]];
+(function(){
+ const base=300,cm=11;let s=`<svg viewBox="0 0 1000 400" role="img" aria-label="Four bean plants in identical pots. The control gets 0 mL of fertilizer and grows to 12.1 cm on average. Experimental groups get 5, 10 and 15 mL and grow to 15.4, 18.9 and 17.2 cm. Everything else is kept the same.">
+<defs>${arrowDef('pvA','var(--sea)')}</defs>
+<rect y="${base+42}" width="1000" height="58" fill="color-mix(in srgb,var(--gold) 22%,var(--bg))"/>
+<text x="500" y="26" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--sea)">Independent variable: fertilizer each week (changed on purpose)</text>
+<line x1="140" y1="40" x2="880" y2="40" stroke="var(--sea)" stroke-width="2.5" marker-end="url(#pvA)"/>`;
+ FERT.forEach(([mL,h],i)=>{const x=200+i*200,top=base-h*cm,ctl=i===0;
+  s+=`<g>`;
+  if(!ctl){s+=`<path d="M${x+38} 58 h22 v24 l-6 8 h-10 l-6 -8z" fill="color-mix(in srgb,var(--sea) 60%,var(--bg))" stroke="var(--sea)" stroke-width="1.5"/>`;
+   for(let k=0;k<i;k++)s+=`<circle cx="${x+49}" cy="96" r="4" fill="var(--sea)" opacity="0"><animate attributeName="cy" values="96;${top-4}" dur="2.4s" begin="${k*.6+i*.2}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="${k*.6+i*.2}s" repeatCount="indefinite"/></circle>`;}
+  s+=`<text x="${x}" y="${base+66}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--sea)">${mL} mL</text>
+<text x="${x}" y="${base+86}" text-anchor="middle" font-size="13" font-weight="700" style="fill:${ctl?'var(--coral)':'var(--mut)'}">${ctl?'Control group (baseline)':'Experimental group'}</text>
+<path d="M${x-34} ${base} h68 l-7 40 h-54z" fill="color-mix(in srgb,var(--coral) 55%,#8a4a2a)"/><rect x="${x-38}" y="${base-4}" width="76" height="9" rx="3" fill="color-mix(in srgb,var(--coral) 45%,#7a3a1a)"/>
+<path d="M${x} ${base} V${top}" stroke="color-mix(in srgb,var(--carb) 70%,#063)" stroke-width="4" stroke-linecap="round"/>`;
+  for(let y=base-24,d=1;y>top+8;y-=28,d=-d)s+=`<path d="M${x} ${y} q${d*14} -14 ${d*30} -5 q${-d*12} 12 ${-d*30} 5z" fill="color-mix(in srgb,var(--carb) 80%,#063)"/>`;
+  s+=`<path d="M${x} ${top} q-14 -12 -2 -22 q12 8 2 22z" fill="color-mix(in srgb,var(--carb) 85%,#063)"/>
+<line x1="${x+50}" y1="${top}" x2="${x+50}" y2="${base}" stroke="var(--coral)" stroke-width="2"/><line x1="${x+44}" y1="${top}" x2="${x+56}" y2="${top}" stroke="var(--coral)" stroke-width="2"/><line x1="${x+44}" y1="${base}" x2="${x+56}" y2="${base}" stroke="var(--coral)" stroke-width="2"/>
+<text x="${x+60}" y="${(top+base)/2+5}" font-size="14" font-weight="700" style="fill:var(--coral)">${h} cm</text></g>`;});
+ s+=`<text x="40" y="200" font-size="14" font-weight="700" style="fill:var(--coral)" transform="rotate(-90 40 200)" text-anchor="middle">Dependent variable: height</text>
+</svg>`;
+ $('#potsPic').innerHTML=s;$('#potsPic').classList.add('smil');
+ $('#potsPic').insertAdjacentHTML('afterend',`<p class="cap" style="margin:8px 0 0"><b style="color:var(--gold)">Constants</b> (the same for every pot): bean plants from one seed packet · same pot and soil · 50 mL of water a day · same light · measured after 3 weeks · 10 plants per group (heights are averages).</p>`);})();
+sorter($('#varSort'),$('#varScore'),[['Water temperature',0],['Time for the sugar cube to dissolve',1],['Size of the sugar cube',2],['Volume of water (200 mL)',2],['No stirring in any cup',2],['The cup at room temperature, 25 °C, used for comparison',3],['Type of cup',2]],['Independent variable','Dependent variable','Constant','Control group']);
+
+/* ---- repeated trials and sample size ---- */
+(function(){
+ const A=[14.6,13.1,10.2,11.8,12.4,9.9,12.9,11.1,13.5,10.8,12.2,11.6,13.0,10.5,12.7,11.3,12.0,13.8,10.9,11.9];
+ const B=[12.8,14.0,16.9,15.2,17.4,14.6,15.9,13.7,16.3,15.0,14.2,17.0,15.5,13.9,16.1,14.8,15.7,13.4,16.6,15.3];
+ const J=[0,-18,14,-8,22,-26,6,-14,18,-4,26,-22,10,-30,2,30,-10,16,-20,12];
+ const yv=v=>R2(200-(v-8)*15);
+ const draw=()=>{const n=+$('#trN').value;$('#trNv').textContent=n;
+  const ma=A.slice(0,n).reduce((a,b)=>a+b,0)/n,mb=B.slice(0,n).reduce((a,b)=>a+b,0)/n;
+  let s=`<svg viewBox="0 0 420 250" role="img" aria-label="Dot plot of ${n} plant heights per group. Control average ${R2(ma)} cm, fertilizer average ${R2(mb)} cm.">
+<line x1="50" y1="20" x2="50" y2="200" stroke="var(--ink)" stroke-width="1.5"/><line x1="50" y1="200" x2="400" y2="200" stroke="var(--ink)" stroke-width="1.5"/>`;
+  for(let v=8;v<=20;v+=2)s+=`<line x1="46" x2="50" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--ink)"/><text x="42" y="${yv(v)+4}" text-anchor="end" font-size="11">${v}</text>`;
+  s+=`<text x="14" y="110" font-size="12" text-anchor="middle" transform="rotate(-90 14 110)">Height (cm)</text>`;
+  [[A,ma,140,'Control (0 mL)','var(--mut)'],[B,mb,310,'Fertilizer (10 mL)','var(--sea)']].forEach(([arr,m,x,lab,col])=>{
+   for(let i=0;i<n;i++)s+=`<circle cx="${x+J[i]}" cy="${yv(arr[i])}" r="5.5" fill="${col}" opacity=".75"/>`;
+   s+=`<line x1="${x-46}" x2="${x+46}" y1="${yv(m)}" y2="${yv(m)}" stroke="var(--coral)" stroke-width="3"/><text x="${x+50}" y="${yv(m)+4}" font-size="12" font-weight="700" style="fill:var(--coral)">${R2(m)}</text>
+<text x="${x}" y="218" text-anchor="middle" font-size="12.5" font-weight="700">${lab}</text>`;});
+  const lvl=n<3?['Low','var(--bad)']:n<8?['Medium','var(--gold)']:['High','var(--ok)'];
+  s+=`<text x="50" y="242" font-size="12" font-weight="700">Reliability:</text><rect x="130" y="232" width="200" height="12" rx="6" fill="var(--line)"/><rect x="130" y="232" width="${n*10}" height="12" rx="6" fill="${lvl[1]}"/><text x="340" y="242" font-size="12" font-weight="700" style="fill:${lvl[1]}">${lvl[0]}</text></svg>`;
+  $('#trPic').innerHTML=s;
+  const d=R2(mb-ma);
+  $('#trTxt').innerHTML=n<3?`With ${n} plant${n>1?'s':''} per group, the averages are ${R2(ma)} and ${R2(mb)} cm. ${d<=0?'It looks like fertilizer did nothing, or even hurt. That\'s just chance.':'The difference could easily be chance.'}`:`With ${n} plants per group, the fertilizer group averages <b>${d} cm taller</b>. The averages barely move as you add more plants, so you can trust the difference more.`;};
+ $('#trN').addEventListener('input',draw);draw();})();
+
+/* ---- graph builder ---- */
+(function(){
+ const T=[10,25,40,60],S=[52,31,18,9];const on={t:0,l:0,u:0,s:0,x:0};
+ const NEED={t:'a title',l:'axis labels',u:'units',s:'an even scale',x:'the IV (temperature) on the x-axis'};
+ const draw=()=>{const X=on.x?T:S,Y=on.x?S:T,xmax=on.x?70:60,ymax=on.x?60:70;
+  const px=(v,i)=>on.s?R2(70+v/xmax*300):70+(i+1)*70,py=v=>R2(200-v/ymax*160);
+  const order=X.map((v,i)=>i).sort((a,b)=>X[a]-X[b]);
+  let s=`<svg viewBox="0 0 420 260" role="img" aria-label="A line graph of the sugar dissolving data, with the parts you turned on">
+<line x1="70" y1="30" x2="70" y2="200" stroke="var(--ink)" stroke-width="2"/><line x1="70" y1="200" x2="400" y2="200" stroke="var(--ink)" stroke-width="2"/>`;
+  if(on.s){for(let v=0;v<=xmax;v+=10)s+=`<line x1="${px(v)}" x2="${px(v)}" y1="200" y2="205" stroke="var(--ink)"/><text x="${px(v)}" y="218" text-anchor="middle" font-size="11">${v}</text>`;}
+  else order.forEach((i,k)=>{s+=`<text x="${70+(k+1)*70}" y="218" text-anchor="middle" font-size="11">${X[i]}</text>`;});
+  for(let v=0;v<=ymax;v+=10)s+=`<line x1="65" x2="70" y1="${py(v)}" y2="${py(v)}" stroke="var(--ink)"/><text x="61" y="${py(v)+4}" text-anchor="end" font-size="11">${v}</text>`;
+  const pts=order.map((i,k)=>[on.s?px(X[i]):70+(k+1)*70,py(Y[i])]);
+  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--sea)" stroke-width="3"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--sea)"/>`).join('');
+  const xl=on.x?'Water temperature':'Time to dissolve',yl=on.x?'Time to dissolve':'Water temperature',xu=on.x?' (°C)':' (s)',yu=on.x?' (s)':' (°C)';
+  if(on.l){s+=`<text x="235" y="246" text-anchor="middle" font-size="13" font-weight="700">${xl}${on.u?xu:''}</text><text x="20" y="115" text-anchor="middle" font-size="13" font-weight="700" transform="rotate(-90 20 115)">${yl}${on.u?yu:''}</text>`;}
+  if(on.t)s+=`<text x="235" y="18" text-anchor="middle" font-size="14" font-weight="800">Effect of Water Temperature on Time for Sugar to Dissolve</text>`;
+  s+='</svg>';$('#gbPic').innerHTML=s;
+  const miss=Object.keys(NEED).filter(k=>!on[k]);
+  $('#gbTxt').innerHTML=miss.length?`Still missing: ${miss.map(k=>NEED[k]).join(', ')}.${!on.s?' Right now the gaps between 10, 25, 40 and 60 look equal, which bends the line.':''}${on.u&&!on.l?' (Units show up once the axes have labels.)':''}`:`<b style="color:var(--ok)">Now it's a good graph.</b> The title names both variables, the IV is on the x-axis, and the line shows the trend: warmer water, faster dissolving.`;};
+ $('#gbT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on[k]=on[k]?0:1;b.setAttribute('aria-pressed',!!on[k]);draw();});
+ draw();})();
+
+/* ---- line or bar ---- */
+(function(){
+ const D=[
+  {x:[0,10,20,30,40,50,60],y:[4,10,22,40,62,30,6],xl:'Temperature (°C)',yl:'Enzyme activity',line:1,t:'<b>Line graph.</b> Temperature is a continuous number, so the points connect. The line shows activity rising to a peak at 40 °C, then falling.'},
+  {x:['Red','Blue','Green','White'],y:[14,16,6,15],xl:'Color of light',yl:'Growth (cm)',line:0,t:'<b>Bar graph.</b> Light color is a category, not a number, so the bars stand apart. Green light gave the least growth because leaves reflect most green light.'},
+  {x:[0,1,2,3,4,5],y:[10,20,40,80,160,320],xl:'Time (days)',yl:'Bacteria (thousands)',line:1,t:'<b>Line graph.</b> Time is continuous. The curve gets steeper because the bacteria double every day.'}];
+ const draw=k=>{const d=D[k],n=d.x.length,ymax=Math.max(...d.y)*1.1,px=i=>R2(70+(i+.5)*(320/n)),py=v=>R2(190-v/ymax*160);
+  let s=`<svg viewBox="0 0 420 250" role="img" aria-label="${d.line?'Line':'Bar'} graph of ${d.yl} against ${d.xl}">
+<line x1="60" y1="20" x2="60" y2="190" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="190" x2="400" y2="190" stroke="var(--ink)" stroke-width="2"/>`;
+  if(d.line){s+=`<polyline points="${d.y.map((v,i)=>px(i)+','+py(v)).join(' ')}" fill="none" stroke="var(--sea)" stroke-width="3"/>`+d.y.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="5" fill="var(--sea)"/>`).join('');}
+  else s+=d.y.map((v,i)=>`<rect x="${px(i)-24}" y="${py(v)}" width="48" height="${R2(190-py(v))}" rx="4" fill="${['#e2483d','#3b6fe0','#2fa84f','color-mix(in srgb,var(--mut) 40%,var(--bg))'][i]}" stroke="var(--ink)" stroke-width="1"/>`).join('');
+  s+=d.x.map((v,i)=>`<text x="${px(i)}" y="206" text-anchor="middle" font-size="11">${v}</text>`).join('')+
+  `<text x="230" y="234" text-anchor="middle" font-size="13" font-weight="700">${d.xl}</text><text x="20" y="105" text-anchor="middle" font-size="13" font-weight="700" transform="rotate(-90 20 105)">${d.yl}</text></svg>`;
+  $('#gtPic').innerHTML=s;$('#gtTxt').innerHTML=d.t;};
+ $('#gtD').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#gtD').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(+b.dataset.v);});
+ draw(0);})();
+
+/* ---- trends ---- */
+(function(){
+ const P=[[[20,150],[45,130],[70,120],[95,96],[120,84],[145,62],[170,48]],[[20,48],[45,66],[70,78],[95,100],[120,112],[145,134],[170,150]],[[20,90],[45,140],[70,60],[95,120],[120,74],[145,138],[170,96]]];
+ const L=[['Positive','As x goes up, y goes up'],['Negative','As x goes up, y goes down'],['No relationship','No pattern']];
+ let s=`<svg viewBox="0 0 720 210" role="img" aria-label="Three scatter graphs: a positive trend going up, a negative trend going down, and scattered points with no relationship">`;
+ P.forEach((pts,k)=>{const ox=k*240+20;s+=`<g transform="translate(${ox} 0)"><line x1="10" y1="10" x2="10" y2="170" stroke="var(--ink)" stroke-width="1.5"/><line x1="10" y1="170" x2="190" y2="170" stroke="var(--ink)" stroke-width="1.5"/>`+
+  pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--sea)"/>`).join('')+
+  (k<2?`<line x1="16" y1="${k?42:156}" x2="178" y2="${k?156:42}" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="6 5"/>`:'')+
+  `<text x="100" y="190" text-anchor="middle" font-size="14" font-weight="700">${L[k][0]}</text><text x="100" y="206" text-anchor="middle" font-size="12" style="fill:var(--mut)">${L[k][1]}</text></g>`;});
+ $('#trendPic').innerHTML=s+'</svg>';})();
+sorter($('#trendSort'),$('#trendScore'),[['As study time went up, test scores went up',0],['As water temperature went up, time to dissolve went down',1],['Shoe size and math test scores showed no pattern',2],['The more hours of light, the taller the plants',0],['As altitude increases, air temperature drops',1],['Eye color and height show no pattern',2]],['Positive','Negative','No relationship']);
+
+/* ---- types of error ---- */
+(function(){
+ const D=[
+  {v:[11,13,14,15,16,17,18,19],c:'var(--coral)',t:'<b>Systematic error</b> pushes every result the <b>same way</b>, here always too high. Example from the handout: a thermometer that reads 102 °C in boiling water makes every temperature about 2 degrees high. Repeating the trial gives the same wrong answer, so the fix is to <b>calibrate the tool or change the method</b>.'},
+  {v:[-17,-11,-6,-2,3,7,12,16],c:'var(--sea)',t:'<b>Random error</b> scatters results <b>both ways</b>: about half too high and half too low. Example: when you read a ruler to the smallest mark, you are sometimes a little high and sometimes a little low. The fix is <b>more trials and taking the average</b>, because the highs and lows cancel out.'},
+  {v:[-4,-2,-1,0,1,2,3,30],c:'var(--gold)',t:'<b>A blunder</b> is a one-time mistake, like dropping part of a sample or writing the wrong number. Most results are fine, and one is way off. The fix is to <b>throw out that trial and redo it</b>, and mention it if it mattered.'}];
+ const draw=k=>{const d=D[k];let s=`<svg viewBox="0 0 420 170" role="img" aria-label="Eight measurements compared with the true value for ${['systematic error','random error','a blunder'][k]}">
+<line x1="20" y1="110" x2="400" y2="110" stroke="var(--ink)" stroke-width="1.5"/><line x1="210" y1="26" x2="210" y2="122" stroke="var(--ok)" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="210" y="18" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--ok)">true value</text>
+<text x="30" y="140" font-size="12" style="fill:var(--mut)">← too low</text><text x="390" y="140" text-anchor="end" font-size="12" style="fill:var(--mut)">too high →</text>`;
+  d.v.forEach((v,i)=>{const x=210+v*5.6,y=96-(i%3)*18;s+=`<circle cx="${R2(x)}" cy="${y}" r="7" fill="${d.c}" opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${(i/10).toFixed(2)};${(i/10+.04).toFixed(2)};1" dur="4s" fill="freeze"/></circle>`;});
+  if(k===2)s+=`<text x="${210+30*5.6}" y="56" text-anchor="middle" font-size="12" font-weight="700" style="fill:color-mix(in srgb,var(--gold) 70%,var(--ink))">dropped sample</text>`;
+  s+='</svg>';const w=$('#erPic');w.classList.add('smil');w.innerHTML=s;$('#erTxt').innerHTML=d.t;};
+ $('#erT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#erT').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(+b.dataset.v);});
+ draw(0);})();
+sorter($('#errSort'),$('#errScore'),[['The scale reads 0.5 g with nothing on it, so every mass is 0.5 g too high',0],['A student knocks over one test tube and guesses the value for that trial',2],['Starting a stopwatch by hand, a student is sometimes a little early and sometimes a little late',1],['A thermometer reads 102 °C in boiling water',0],['A student always reads the graduated cylinder from above, so every volume is off the same way',0],['Vibrations from a fan make the balance reading jump up and down',1],['A student writes 15.2 in the table instead of 12.5',2],['The calculation leaves out air resistance, so every predicted fall time is too short',0]],['Systematic','Random','Blunder']);
+
+/* ---- conclusion checker ---- */
+(function(){
+ const C=[
+  {b:'Supported up to 10 mL',hi:[0,1,2],v:['Supported, with a limit','var(--ok)'],t:'Evidence: average height rose from 12.1 cm (control) to 15.4 cm at 5 mL and 18.9 cm at 10 mL. But at 15 mL it fell back to 17.2 cm. Reasoning: nitrogen in fertilizer helps plants build proteins, but too much fertilizer can harm a plant. Next step: test amounts between 10 and 15 mL.'},
+  {b:'More fertilizer always helps',hi:[2,3],v:['Not supported','var(--bad)'],t:'The 15 mL group (17.2 cm) was shorter than the 10 mL group (18.9 cm). "Always" goes further than the data.'},
+  {b:'This proves fertilizer causes growth',hi:[],v:['Wrong wording','var(--gold)'],t:'Data can <b>support</b> a hypothesis but never <b>prove</b> it. This was one experiment with 10 plants per group, and a repeat could turn out differently.'},
+  {b:'Fertilizer had no effect',hi:[0],v:['Not supported','var(--bad)'],t:'Every fertilizer group was taller than the 12.1 cm control, by 3.3 to 6.8 cm. That\'s a clear effect.'}];
+ $('#ccC').innerHTML=C.map((c,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${c.b}</button>`).join('');
+ const draw=k=>{const c=C[k],py=v=>R2(170-v/20*140);
+  let s=`<svg viewBox="0 0 420 220" role="img" aria-label="Bar graph of average plant height: 0 mL 12.1 cm, 5 mL 15.4 cm, 10 mL 18.9 cm, 15 mL 17.2 cm">
+<text x="230" y="16" text-anchor="middle" font-size="13" font-weight="800">Effect of Fertilizer on Average Bean Plant Height</text>
+<line x1="60" y1="26" x2="60" y2="170" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="170" x2="400" y2="170" stroke="var(--ink)" stroke-width="2"/>`;
+  for(let v=0;v<=20;v+=5)s+=`<text x="54" y="${py(v)+4}" text-anchor="end" font-size="11">${v}</text>`;
+  FERT.forEach(([mL,h],i)=>{const x=95+i*80,hot=c.hi.includes(i);s+=`<rect x="${x}" y="${py(h)}" width="50" height="${R2(170-py(h))}" rx="4" fill="${hot?'var(--sea)':'color-mix(in srgb,var(--sea) 25%,var(--bg))'}" stroke="var(--sea)"/><text x="${x+25}" y="${py(h)-6}" text-anchor="middle" font-size="12" font-weight="700">${h}</text><text x="${x+25}" y="186" text-anchor="middle" font-size="11.5">${mL} mL</text>`;});
+  s+=`<text x="230" y="210" text-anchor="middle" font-size="12.5" font-weight="700">Fertilizer each week (mL)</text><text x="18" y="100" text-anchor="middle" font-size="12.5" font-weight="700" transform="rotate(-90 18 100)">Average height (cm)</text></svg>`;
+  $('#ccPic').innerHTML=s;$('#ccOut').innerHTML=`<b style="color:${c.v[1]}">${c.v[0]}.</b> ${c.t}`;};
+ $('#ccC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#ccC').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(+b.dataset.v);});
+ draw(0);})();
+
+/* ---- outside references ---- */
+$('#spRefs').innerHTML=[
+ ['https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology','OpenStax Biology 2e, 1.1 The Science of Biology','observations, hypotheses that are testable and falsifiable, control and experimental groups, variables, and why science never "proves" an idea.'],
+ ['https://undsci.berkeley.edu/science-flowchart/','Understanding Science (UC Berkeley): How science works flowchart','why the process of science is a loop with many paths, not a straight line of steps.']
+].map(([u,t,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a>: ${d}</li>`).join('');
+
+/* ================= PRACTICE TEST ================= */
+const Q=[
+{p:'Part 1: Observations and inferences'},
+{t:'mc',q:'"The beaker holds 250 mL of water." This is a…',o:['Quantitative observation','Qualitative observation','Inference','Hypothesis'],a:0,w:'It has a number measured with a tool, so it is quantitative.'},
+{t:'mc',q:'"The solution turned cloudy and smells sour." This is a…',o:['Quantitative observation','Qualitative observation','Inference','Conclusion'],a:1,w:'It describes qualities (cloudy, sour) with words, not numbers.'},
+{t:'mc',q:'A student sees wet streets in the morning and says, "It rained last night." This statement is…',o:['A quantitative observation','A qualitative observation','An inference','A constant'],a:2,w:'The wet street is the observation. "It rained" is an explanation built from it, which could be wrong (a street cleaner could have passed).'},
+{t:'sel',q:'Label each statement about a fish tank.',it:[['The water is 26 °C',0],['The fish has orange and white stripes',1],['The fish is sick because it is not eating',2],['There are 5 fish',0],['The fish is scared of the cat',2]],opts:['Quantitative observation','Qualitative observation','Inference'],w:'Numbers from measuring or counting are quantitative; descriptions are qualitative; explanations of why are inferences.'},
+{t:'mc',q:'What makes an inference different from an observation?',o:['An inference uses numbers','An inference explains what you observed using prior knowledge, and it might be wrong','An inference is always correct','An inference is made only with tools'],a:1,keep:0,w:'Observations come straight from your senses or tools. Inferences interpret them.'},
+{p:'Part 2: Questions and hypotheses'},
+{t:'mc',q:'Which question is testable?',o:['Is blue the prettiest color?','How does the amount of salt in water affect how fast an egg floats?','Do people have souls?','Which singer is the most talented?'],a:1,w:'You can change the amount of salt and measure the result. The others are opinions or can\'t be measured.'},
+{t:'mc',q:'In the question "How does the amount of light affect the growth of tomato plants?", the dependent variable is…',o:['The amount of light','The growth of the tomato plants','The type of soil','The control group'],a:1,w:'The DV is what you measure: plant growth. Light is what you change (the IV).'},
+{t:'mc',q:'Which is the best hypothesis?',o:['Plants grow.','If plants get more water, then they will be healthier.','If radish seeds are watered with salt water, then fewer will sprout, because salt pulls water out of the seeds by osmosis.','Salt water is bad.'],a:2,w:'It names the IV (salt water) and the DV (number that sprout), and gives a reason.'},
+{t:'sel',q:'Match each part of this hypothesis to what it does: "If the temperature of yeast water increases, then more CO₂ bubbles will form, because yeast enzymes work faster when warm."',it:[['"the temperature of yeast water increases"',0],['"more CO₂ bubbles will form"',1],['"yeast enzymes work faster when warm"',2]],opts:['Independent variable (If)','Dependent variable (Then)','Explanation (Because)'],w:'If = what you change, then = what you predict will happen to what you measure, because = the reason.'},
+{t:'mc',q:'What is wrong with this hypothesis? "If I give plants fertilizer and more light, then they will grow taller."',o:['It has no dependent variable','It tests two independent variables at once','It is not testable','Nothing is wrong'],a:1,w:'With two IVs, you can\'t tell which one caused the growth. Test one at a time.'},
+{t:'mc',q:'An experiment shows that the hypothesis was wrong. What does that mean?',o:['The experiment was a failure and should be thrown out','The hypothesis is not supported, and that is still useful information','The scientist should change the data','The hypothesis is proven false forever'],a:1,w:'A hypothesis that isn\'t supported still teaches you something and leads to a revised hypothesis.'},
+{p:'Part 3: Variables and experimental design'},
+{t:'sel',q:'A student tests how the height a ball is dropped from affects how high it bounces. She uses the same ball and the same floor, and drops it from 50, 100 and 150 cm. Label each part.',it:[['Drop height',0],['Bounce height',1],['Same ball',2],['Same floor',2]],opts:['Independent variable','Dependent variable','Constant'],w:'She changes the drop height (IV), measures the bounce (DV), and keeps the ball and floor the same (constants).'},
+{t:'mc',q:'A study tests a new plant food. Group A gets plant food. Group B gets only water. Group B is the…',o:['Experimental group','Control group','Independent variable','Dependent variable'],a:1,w:'The control group doesn\'t get the treatment. It is the baseline for comparison.'},
+{t:'mc',q:'Why does an experiment need a control group?',o:['To make the experiment take longer','To have a baseline to compare the experimental groups to','So that there are two independent variables','To prove the hypothesis'],a:1,w:'Without a baseline, you can\'t tell if the treatment caused the change.'},
+{t:'mc',q:'Why should constants be kept the same in every group?',o:['So the only thing that differs is the independent variable','So the experiment is shorter','So the data look nicer','So there is no need for a control'],a:0,w:'If anything else changes, it could explain the results instead of the IV. That keeps it a fair test.'},
+{t:'mc',q:'Two students test a fertilizer. One uses 2 plants per group, the other uses 30. Whose results are more reliable, and why?',o:['2 plants, because it is easier to measure','30 plants, because a larger sample size reduces the effect of individual differences','They are equally reliable','Neither, because plants can\'t be measured'],a:1,w:'Larger samples and repeated trials make the average more trustworthy.'},
+{t:'mc',q:'A student tests whether music helps plants grow. The plants with music are on a sunny windowsill; the plants without music are in a dim corner. What is the biggest problem?',o:['There is no dependent variable','Light is not kept constant, so it could explain any difference','The sample is too large','The hypothesis is too specific'],a:1,w:'Light should be a constant. Right now, light and music both differ between the groups.'},
+{t:'fill',q:'Three trials of a sugar cube dissolving took 42 s, 46 s and 41 s. What is the mean time in seconds?',b:[['Mean time (s)',['43'],0.05]],w:'(42 + 46 + 41) ÷ 3 = 129 ÷ 3 = 43 s.'},
+{p:'Part 4: Data and graphs'},
+{t:'fill',q:'Which variable goes on each axis of a graph? (Type independent or dependent.)',b:[['x-axis',['independent','independent variable','iv']],['y-axis',['dependent','dependent variable','dv']]],w:'DRY MIX: Dependent/Responding on Y; Manipulated/Independent on X.'},
+{t:'mc',q:'A student measures how tall sunflowers grow when given 4 different brands of plant food. Which graph should she use?',o:['Line graph','Bar graph','Pie chart','No graph'],a:1,w:'Brand is a category, not a number on a scale, so use a bar graph.'},
+{t:'mc',q:'A student records a plant\'s height every day for 3 weeks. Which graph shows this best?',o:['Line graph','Bar graph','Pie chart','Data table only'],a:0,w:'Time is continuous, so a line graph shows the change over time.'},
+{t:'mc',q:'Which title is best for a graph?',o:['My Graph','Plants','The Effect of Light Color on Bean Plant Height','Lab 3'],a:2,keep:0,w:'A good title names both variables: the effect of the IV on the DV.'},
+{t:'mc',q:'A graph shows that as the dose of a sports drink increased, reaction time decreased. This is a…',o:['Positive relationship','Negative relationship','No relationship','Constant'],a:1,w:'One goes up while the other goes down: a negative (inverse) relationship.'},
+{t:'mc',q:'A student\'s x-axis is labeled 0, 5, 10, 50, 100 with equal spaces between them. What is wrong?',o:['Nothing','The scale is uneven, so the graph distorts the trend','The x-axis should have no numbers','It needs a key'],a:1,w:'Equal spaces must stand for equal amounts. Otherwise the shape of the line is misleading.'},
+{p:'Part 5: Error and conclusions'},
+{t:'sel',q:'Name each type of error.',it:[['A balance reads 2 g too high for every measurement',0],['Wind sometimes speeds up and sometimes slows down a paper airplane',1],['A student spills half of one sample',2],['A student always reads the meniscus from the same wrong angle',0]],opts:['Systematic','Random','Blunder'],w:'Same direction every time = systematic; scattered both ways = random; one-time mistake = blunder.'},
+{t:'mc',q:'Which fix reduces random error?',o:['Calibrating the scale','Doing more trials and averaging the results','Changing the hypothesis','Removing the control group'],a:1,w:'Random highs and lows cancel out when you average many trials. Calibrating fixes systematic error.'},
+{t:'mc',q:'A thermometer reads 2 °C too high. Doing 20 more trials with it will…',o:['Fix the error','Give results that are still 2 °C too high','Make the error random','Make the error a blunder'],a:1,w:'Systematic error repeats every time. You have to calibrate or replace the thermometer.'},
+{t:'mc',q:'Which conclusion sentence is written correctly?',o:['The data prove that caffeine raises heart rate.','The data support the hypothesis that caffeine raises heart rate: average heart rate rose from 72 to 85 beats per minute.','I was right.','Caffeine is bad.'],a:1,w:'Say supported or not supported, and back it with specific data.'},
+{t:'mc',q:'"Human error" is a weak answer for sources of error because…',o:['Humans never make mistakes','It doesn\'t say what went wrong or how it affected the results','It is too specific','It is a type of random error'],a:1,w:'Name the specific cause, its type, and how it could have changed the data.'},
+{p:'Part 6: Written answers'},
+{t:'short',q:'A student wonders whether the temperature of water affects how fast Alka-Seltzer dissolves. Write a testable question and an If… then… because… hypothesis, and name the independent and dependent variables.',m:'Question: How does water temperature affect how fast an Alka-Seltzer tablet dissolves? Hypothesis: If the water temperature increases, then the tablet will dissolve faster, because water molecules move faster at higher temperatures and collide with the tablet more often. IV: water temperature. DV: time for the tablet to dissolve.'},
+{t:'short',q:'Design an experiment to test whether the amount of salt in water affects how many brine shrimp eggs hatch. Include the IV, DV, at least three constants, a control group and how you would make the results reliable.',m:'IV: amount of salt (for example 0, 10, 20, 30 g per liter). DV: number of eggs that hatch in 48 hours. Constants: number of eggs per container, volume of water, water temperature, light, container type and time. Control: the 0 g group (or the salt level the shrimp normally live in, used as the baseline). Reliability: use many eggs in each container and repeat each salt level in several containers, then compare the averages.'},
+{t:'short',q:'A class finds that plants given 10 mL of fertilizer grew to 18.9 cm on average, compared with 12.1 cm for the control, but plants given 15 mL only reached 17.2 cm. Write a conclusion that includes a claim, evidence, reasoning, one possible source of error and one next step.',m:'Claim: The hypothesis that more fertilizer makes plants grow taller was supported up to 10 mL but not beyond. Evidence: average height rose from 12.1 cm (control) to 18.9 cm at 10 mL, then fell to 17.2 cm at 15 mL. Reasoning: fertilizer adds nutrients like nitrogen that plants need to build proteins, but too much can damage the plant. Error: if some pots sat in more light than others, that would be a systematic difference that could change the heights. Next step: test amounts between 10 and 15 mL with more plants per group.'}
+];
+const ECO=[];
+const GSYS='You are a friendly, accurate biology tutor for a 9th-grade honors student reviewing the unit "Science as a Process". The unit covers: observations made with senses and tools; qualitative (words) vs quantitative (numbers) observations; inferences as interpretations of observations using prior knowledge; testable vs non-testable questions; the independent variable (changed on purpose) and dependent variable (measured) in a question; hypotheses as testable predictions written "If (IV)… then (DV)… because…", specific and testable; experimental design: constants, control group as baseline vs experimental groups, one independent variable at a time, fair tests; reliability through repeated trials and larger sample size, and using the mean; data tables with labels and units; graphs with the IV on the x-axis and DV on the y-axis, a title, labeled axes with units and an even scale; line graphs for continuous data and bar graphs for categories; trends (positive, negative, no relationship) and using specific data as evidence; types of experimental error from the class handout: systematic (consistent direction, identifiable cause; instrumental, environmental, observational, theoretical), random (unpredictable, about half too high and half too low, reduced by repeated trials and averaging) and blunders (one-time mistakes); conclusions that say the hypothesis was supported or not supported (never proven), use claim, evidence and reasoning, name specific sources of error and suggest next steps; the process of science is a loop, not a straight line. Use plain words and the class terms. Keep answers short unless asked for more.';
+const TOPICS=['Qualitative vs quantitative observations','Observations vs inferences','Testable vs non-testable questions','Writing an If-then-because hypothesis','Independent and dependent variables','Constants, control groups and fair tests','Repeated trials, sample size and reliability','Calculating and using the mean','Data tables and graphing rules','Line graphs vs bar graphs','Reading trends from graphs','Systematic error, random error and blunders','Writing conclusions: supported or not supported, claim-evidence-reasoning','Critiquing and improving an experiment'];
+const UKEY='unlStats-science-process';
+const VIEWS=['review','test','sources'];
+
+/* ---------- open in about:blank ---------- */
+(function(){let top=true;try{top=window.top===window.self}catch(e){top=false}if(!top)return;
+const b=document.createElement('button');b.type='button';b.className='abl';b.textContent='Open in about:blank';b.title='Open this guide in a new about:blank tab';
+b.addEventListener('click',()=>{const w=window.open('about:blank','_blank');if(!w)return;const u=location.href.split('#')[0].replace(/"/g,'%22');const t=document.title.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;');
+w.document.open();w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+t+'</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}iframe{border:0;width:100%;height:100%;display:block}</style></head><body><iframe src="'+u+'" allow="microphone; clipboard-write"></iframe></body></html>');w.document.close();});
+document.body.appendChild(b);})();
+
+/* ---------- SMIL animations follow the reduced-motion setting ---------- */
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.smil svg').forEach(v=>{try{v.pauseAnimations();v.setCurrentTime(+(v.dataset.still||0))}catch(e){}});
+
+const SEQ=[0,2,1,3,3,0,2,1,1,3,0,2,2,1,0,3];
+function spread(list){let k=0;list.forEach(x=>{if(x.t!=='mc')return;const t=SEQ[k++%SEQ.length]%x.o.length;if(x.keep||t===x.a)return;const o=x.o.slice();[o[t],o[x.a]]=[o[x.a],o[t]];x.o=o;x.a=t;});}
+spread(Q);spread(ECO);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const state={};
+function render(list,host,prefix){
+  let n=0;
+  host.innerHTML=list.map((x,i)=>{
+    if(x.p)return `<h3 class="part">${x.p}</h3>`;
+    n++;const id=prefix+i;let body='';
+    if(x.fig==='mem')body+=`<div class="memwrap">${membrane('num')}</div><p class="swipe">Swipe the diagram sideways to see every number.</p>`;
+    if(x.fig==='veg2')body+=`<div class="scroll"><table><thead><tr><th>Sucrose (M)</th><th>0</th><th>0.2</th><th>0.4</th><th>0.6</th><th>0.8</th></tr></thead><tbody><tr><td>% change in mass</td><td>+15</td><td>+5</td><td>−5</td><td>−13</td><td>−20</td></tr></tbody></table></div>`;
+    if(x.t==='mc')body+=`<div class="opts">${x.o.map((o,j)=>`<label><input type="radio" name="${id}" value="${j}"><span>${o}</span></label>`).join('')}</div>`;
+    if(x.t==='sel')body+=x.it.map(([l],j)=>`<div class="row"><span>${l}</span><select id="${id}_${j}" aria-label="${esc(l)}"><option value="">Choose…</option>${x.opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+    if(x.t==='fill')body+=x.b.map(([l],j)=>`<div class="row"><label for="${id}_${j}">${l}</label><input type="text" id="${id}_${j}" autocomplete="off" spellcheck="false"></div>`).join('');
+    if(x.t==='short')body+=`<textarea class="ans" id="${id}_t" rows="3" aria-label="Your answer" placeholder="Write your answer here first"></textarea>`;
+    const btn=(x.t==='short'?`<button type="button" class="go" data-r="${id}">Reveal model answer</button>`:`<button type="button" class="go" data-c="${id}">Check</button><button type="button" data-s="${id}">Show answer</button>`)+`<button type="button" class="ai" data-ai="${id}">Explain with Gemini</button>`;
+    const fb=x.t==='short'?`<div class="fb" id="${id}_fb"><b>Model answer:</b> ${x.m}${x.fig==='veg2ans'?`<div class="fig" style="min-height:240px;margin-top:10px"><svg id="${id}_svg"></svg></div>`:''}<div class="acts"><button type="button" data-y="${id}">I got it</button><button type="button" data-no="${id}">Not yet</button></div></div>`:`<div class="fb" id="${id}_fb"></div>`;
+    return `<div class="q" id="${id}"><p class="qt"><span class="n">${n}.</span>${x.q}</p>${body}<div class="acts">${btn}</div>${fb}<div class="aiout" id="${id}_ai" aria-live="polite"></div></div>`;
+  }).join('');
+  list.forEach((x,i)=>{if(x.fig==='veg2ans')vegChart(document.getElementById(prefix+i+'_svg'),[[0,15],[0.2,5],[0.4,-5],[0.6,-13],[0.8,-20]]);});
+}
+const ALL={};
+function maxPts(x){return x.t==='sel'?x.it.length:x.t==='fill'?x.b.length:1}
+const num=v=>{const m=v.replace(/,/g,'').match(/^\+?(-?\d*\.?\d+)/);return m?parseFloat(m[1]):NaN};
+function answered(x,id){if(x.t==='mc')return !!document.querySelector(`input[name="${id}"]:checked`);
+  const n=x.t==='sel'?x.it.length:x.b.length;for(let j=0;j<n;j++){const e=document.getElementById(`${id}_${j}`);if(e&&e.value.trim()!=='')return true}return false}
+function grade(list,prefix,i,reveal){
+  const x=list[i],id=prefix+i,fb=document.getElementById(id+'_fb');let got=0,mx=maxPts(x),lines=[];
+  if(!reveal&&!answered(x,id)){fb.innerHTML='<span class="small">Pick or type an answer first, then press Check.</span>';fb.classList.add('show');return;}
+  if(x.t==='mc'){const c=document.querySelector(`input[name="${id}"]:checked`);
+    document.querySelectorAll(`input[name="${id}"]`).forEach(r=>{r.parentElement.classList.remove('right','wrong');if(+r.value===x.a)r.parentElement.classList.add('right');else if(r.checked)r.parentElement.classList.add('wrong')});
+    got=c&&+c.value===x.a?1:0;if(reveal)lines.push('Answer: '+x.o[x.a]);}
+  if(x.t==='sel')x.it.forEach(([l,a],j)=>{const s=document.getElementById(`${id}_${j}`);const ok=s.value!==''&&+s.value===a;got+=ok;s.classList.toggle('right',ok);s.classList.toggle('wrong',!ok);if(!ok)lines.push(`${l}: <b>${x.opts[a]}</b>`)});
+  if(x.t==='fill')x.b.forEach(([l,acc,tol],j)=>{const s=document.getElementById(`${id}_${j}`);const v=s.value.trim().toLowerCase().replace(/\s+/g,' ');const ok=v!==''&&(acc.includes(v)||(tol!=null&&Math.abs(num(v)-parseFloat(acc[0]))<=tol+1e-9));got+=ok;s.classList.toggle('right',ok);s.classList.toggle('wrong',!ok);if(!ok)lines.push(`${l}: <b>${acc[0]}</b>`)});
+  let note='';const prev=state[id];
+  if(reveal){if(!prev)state[id]={got:0,mx,seen:true};}
+  else if(prev&&prev.seen)note='<br><span class="small">You looked at the answer first, so this one stays at 0 points. Try it fresh after a Reset.</span>';
+  else state[id]={got,mx};
+  const checked=!reveal||(prev&&!prev.seen);const g=reveal?(prev?prev.got:0):got;
+  const tag=g===mx?'<span class="tag ok">Correct</span>':`<span class="tag no">${g} of ${mx}</span>`;
+  fb.innerHTML=(checked?tag+note+'<br>':'')+(lines.length?lines.join('<br>')+'<br>':'')+x.w;fb.classList.add('show');tally();
+}
+function tally(){let g=0,m=0;for(const k in state){if(k.startsWith('t')){g+=state[k].got;m+=state[k].mx}}
+  const tot=Q.filter(x=>!x.p).reduce((a,x)=>a+maxPts(x),0);
+  $('#score').textContent=`${g} / ${m} points checked · ${tot} total`;$('#meterI').style.width=(m?g/m*100:0)+'%';}
+function wire(list,host,prefix){
+  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    const idx=id=>+id.slice(prefix.length);
+    if(d.c&&d.c.startsWith(prefix))grade(list,prefix,idx(d.c),false);
+    if(d.s&&d.s.startsWith(prefix))grade(list,prefix,idx(d.s),true);
+    if(d.r&&d.r.startsWith(prefix)){document.getElementById(d.r+'_fb').classList.add('show');}
+    if(d.y&&d.y.startsWith(prefix)){state[d.y]={got:1,mx:1};b.textContent='Marked correct';b.nextElementSibling.textContent='Not yet';tally();}
+    if(d.no&&d.no.startsWith(prefix)){state[d.no]={got:0,mx:1};b.textContent='Marked to review';b.previousElementSibling.textContent='I got it';tally();}
+  });
+}
+render(Q,$('#quiz'),'t');wire(Q,$('#quiz'),'t');
+if($('#ecoQuiz')){render(ECO,$('#ecoQuiz'),'e');wire(ECO,$('#ecoQuiz'),'e');}
+tally();
+$('#showAll').addEventListener('click',()=>{Q.forEach((x,i)=>{if(x.p)return;if(x.t==='short')document.getElementById('t'+i+'_fb').classList.add('show');else grade(Q,'t',i,true)})});
+$('#reset').addEventListener('click',()=>{for(const k in state)if(k.startsWith('t'))delete state[k];render(Q,$('#quiz'),'t');tally();window.scrollTo(0,0)});
+
+
+/* ---------- Gemini: explanations and unlimited practice ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return store.m[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){store.m[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete store.m[k]}},m:{}};
+const gemModel=()=>((store.get('gemModel')||$('#gemModel').value||'gemini-3.5-flash-lite').trim().replace(/[^a-z0-9.\-]/gi,''))||'gemini-3.5-flash-lite';
+async function gem(prompt,json){
+  const k=(store.get('gemKey')||'').trim();if(!k)throw new Error('NOKEY');
+  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gemModel()}:generateContent?key=${encodeURIComponent(k)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({systemInstruction:{parts:[{text:GSYS}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:json?1:0.4,maxOutputTokens:1200},json?{responseMimeType:'application/json'}:{})})})}
+  catch(e){throw new Error('NET')}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('Gemini answered with error '+r.status));
+  const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('Gemini sent back an empty answer. Try again.');return t;}
+function gemErr(e){const m=e.message;
+  if(m==='NOKEY')return 'Add your Gemini API key in <a href="#aiset" data-open-ai>Gemini settings</a> at the bottom of the page first.';
+  if(m==='NET')return "Couldn't reach Gemini. Check your internet connection. If you're viewing this page inside Claude, open the downloaded file in your web browser instead, because Claude's viewer blocks outside connections.";
+  return 'Gemini error: '+esc(m);}
+function md(t){const lines=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').split('\n');let o='',inL=false;
+  for(const l of lines){const m=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);if(m){if(!inL){o+='<ul class="tight">';inL=true}o+=`<li>${m[1]}</li>`}else{if(inL){o+='</ul>';inL=false}if(l.trim())o+=`<p style="margin:.2em 0 .5em">${l}</p>`}}
+  return o+(inL?'</ul>':'');}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+function studentAnswer(x,id){
+  if(x.t==='mc'){const c=document.querySelector(`input[name="${id}"]:checked`);return c?plain(x.o[+c.value]):'(no answer yet)'}
+  if(x.t==='sel')return x.it.map(([l],j)=>{const e=document.getElementById(`${id}_${j}`);return plain(l)+' → '+(e&&e.value!==''?plain(x.opts[+e.value]):'(blank)')}).join('; ');
+  if(x.t==='fill')return x.b.map(([l],j)=>{const e=document.getElementById(`${id}_${j}`);return plain(l)+' → '+((e&&e.value.trim())||'(blank)')}).join('; ');
+  const e=document.getElementById(id+'_t');return (e&&e.value.trim())||'(no answer yet)';}
+function correctAnswer(x){
+  if(x.t==='mc')return plain(x.o[x.a]);
+  if(x.t==='sel')return x.it.map(([l,a])=>plain(l)+' → '+plain(x.opts[a])).join('; ');
+  if(x.t==='fill')return x.b.map(([l,acc])=>plain(l)+' → '+acc[0]).join('; ');
+  return plain(x.m);}
+async function explain(list,id,out){
+  const x=list[+id.slice(1)];out.classList.add('show');out.innerHTML='<span class="small">Asking Gemini…</span>';
+  const opts=x.t==='mc'?'\nOptions: '+x.o.map((o,i)=>String.fromCharCode(65+i)+') '+plain(o)).join(' | '):'';
+  const prompt=`Explain this practice test question to the student.\nQuestion: ${plain(x.q)}${opts}\nCorrect answer: ${correctAnswer(x)}\nStudent's answer: ${studentAnswer(x,id)}\nTeacher's note: ${plain(x.w||'')}\nSay whether the student's answer is right (if they gave one), explain why the correct answer is correct and why a likely wrong choice is wrong, and end with a one-line memory tip. Under 150 words.`;
+  try{const t=await gem(prompt,false);out.innerHTML='<span class="who">Gemini</span>'+md(t)}catch(e){out.innerHTML=gemErr(e)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(b){const id=b.dataset.ai,list=id[0]==='t'?Q:ECO;explain(list,id,document.getElementById(id+'_ai'));return}
+  const o=e.target.closest('[data-open-ai]');if(o){e.preventDefault();$('#aiset').open=true;$('#aiset').scrollIntoView({behavior:'smooth',block:'center'});$('#gemKey').focus()}});
+/* settings */
+(function(){const st=$('#gemStat');const show=()=>{st.textContent=store.get('gemKey')?'A key is saved in this browser.':'No key saved yet.'};
+  if(store.get('gemModel'))$('#gemModel').value=store.get('gemModel');show();
+  $('#gemSave').addEventListener('click',()=>{const k=$('#gemKey').value.trim();if(k)store.set('gemKey',k);store.set('gemModel',gemModel());$('#gemKey').value='';st.textContent=k?'Saved. The Gemini buttons are ready.':(store.get('gemKey')?'Model saved.':'Paste a key first.')});
+  $('#gemForget').addEventListener('click',()=>{store.del('gemKey');$('#gemKey').value='';st.textContent='Key removed from this browser.'});})();
+/* unlimited, adaptive */
+const LEVELS=['easy (recall a fact or term)','medium (apply the idea to a new example)','hard (multi-step reasoning, a data or percent problem, or a tricky distractor)'];
+let U=JSON.parse(store.get(UKEY)||'null')||{t:TOPICS.map(()=>({r:0,n:0})),lvl:1,streak:0,recent:[]};
+if(!U.t||U.t.length!==TOPICS.length)U.t=TOPICS.map(()=>({r:0,n:0}));
+const saveU=()=>store.set(UKEY,JSON.stringify(U));
+$('#unlTopic').innerHTML='<option value="-1">All topics, adaptive (recommended)</option>'+TOPICS.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
+function pickTopic(){const sel=+$('#unlTopic').value;if(sel>=0)return sel;
+  const w=U.t.map(({r,n})=>{const miss=n-r;return Math.max(.4,1+miss*1.5-r*.4)+(n===0?1:0)});const tot=w.reduce((a,b)=>a+b,0);let x=Math.random()*tot;
+  for(let i=0;i<w.length;i++){x-=w[i];if(x<=0)return i}return w.length-1;}
+function unlStatus(){const r=U.t.reduce((a,b)=>a+b.r,0),n=U.t.reduce((a,b)=>a+b.n,0);
+  $('#unlStat').textContent=`${r} right out of ${n} so far · level: ${['easy','medium','hard'][U.lvl]}`+(U.streak>1?` · streak ${U.streak}`:'');
+  $('#unlMast').innerHTML=TOPICS.map((t,i)=>{const {r,n}=U.t[i];const p=n?Math.round(r/n*100):0;return `<span>${esc(t)}</span><i><b style="width:${p}%"></b></i><span>${n?p+'%':'new'}</span>`}).join('');}
+unlStatus();
+function parseQ(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');const o=JSON.parse(t.slice(a,b+1));
+  if(typeof o.question!=='string'||!Array.isArray(o.options)||o.options.length!==4||!o.options.every(v=>typeof v==='string'))throw new Error('Gemini sent a question in the wrong format. Press New question to try again.');
+  const ans=+o.answer;if(!(ans>=0&&ans<=3))throw new Error('Gemini sent a question without a clear answer. Press New question to try again.');
+  const idx=[0,1,2,3].sort(()=>Math.random()-.5);return {q:o.question,o:idx.map(i=>o.options[i]),a:idx.indexOf(ans),w:String(o.explanation||'')}}
+let cur=null,busy=false;
+async function newQ(){if(busy)return;busy=true;const host=$('#unlQ');const ti=pickTopic(),lv=U.lvl;host.innerHTML='<p class="small">Gemini is writing a question…</p>';
+  const prompt=`Write ONE new multiple-choice question for the unit.\nTopic: ${TOPICS[ti]}\nDifficulty: ${LEVELS[lv]}\nRules: exactly 4 options, exactly one correct, plausible wrong options based on common mix-ups, facts must be accurate for a high school biology class, no "all of the above". Make it different from these recent questions: ${U.recent.slice(-12).join(' || ')||'none'}.\nReturn only JSON in this shape: {"question":"...","options":["...","...","...","..."],"answer":0,"explanation":"2 or 3 sentences on why the answer is right"}`;
+  try{cur=Object.assign(parseQ(await gem(prompt,true)),{ti,lv,done:false});U.recent.push(cur.q.slice(0,90));U.recent=U.recent.slice(-20);saveU();
+    host.innerHTML=`<div class="q" id="uq"><p class="small" style="margin:0 0 4px">${esc(TOPICS[ti])} · ${['easy','medium','hard'][lv]}</p><p class="qt">${esc(cur.q)}</p><div class="opts">${cur.o.map((o,j)=>`<label><input type="radio" name="uq" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div>
+    <div class="acts"><button type="button" class="go" id="uqCheck">Check</button><button type="button" class="ai" id="uqMore">Explain more</button><button type="button" id="uqNext">Next question</button></div><div class="fb" id="uqFb"></div><div class="aiout" id="uqAi" aria-live="polite"></div></div>`;}
+  catch(e){host.innerHTML='<div class="fb show">'+gemErr(e)+'</div>'}busy=false;}
+$('#unlNew').addEventListener('click',newQ);
+$('#unlReset').addEventListener('click',()=>{U={t:TOPICS.map(()=>({r:0,n:0})),lvl:1,streak:0,recent:[]};saveU();unlStatus()});
+$('#unlQ').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!cur)return;const fb=$('#uqFb');
+  if(b.id==='uqNext')return newQ();
+  if(b.id==='uqCheck'){const c=document.querySelector('input[name="uq"]:checked');if(!c){fb.innerHTML='<span class="small">Pick an answer first, then press Check.</span>';fb.classList.add('show');return}
+    const ok=+c.value===cur.a;document.querySelectorAll('input[name="uq"]').forEach(r=>{r.parentElement.classList.remove('right','wrong');if(+r.value===cur.a)r.parentElement.classList.add('right');else if(r.checked)r.parentElement.classList.add('wrong')});
+    if(!cur.done){cur.done=true;const t=U.t[cur.ti];t.n++;if(ok){t.r++;U.streak++;if(U.streak>=2&&U.lvl<2){U.lvl++;U.streak=0}}else{U.streak=0;if(U.lvl>0)U.lvl--}saveU();unlStatus()}
+    fb.innerHTML=(ok?'<span class="tag ok">Correct</span>':'<span class="tag no">Not quite</span> The answer is <b>'+esc(cur.o[cur.a])+'</b>.')+'<br>'+esc(cur.w);fb.classList.add('show');}
+  if(b.id==='uqMore'){const out=$('#uqAi');out.classList.add('show');out.innerHTML='<span class="small">Asking Gemini…</span>';const c=document.querySelector('input[name="uq"]:checked');
+    try{out.innerHTML='<span class="who">Gemini</span>'+md(await gem(`Explain this question more fully to the student.\nQuestion: ${cur.q}\nOptions: ${cur.o.map((o,i)=>String.fromCharCode(65+i)+') '+o).join(' | ')}\nCorrect answer: ${cur.o[cur.a]}\nStudent's answer: ${c?cur.o[+c.value]:'(none yet)'}\nExplain why the right answer is right and why each wrong option is wrong, then give a one-line memory tip. Under 170 words.`,false))}catch(err){out.innerHTML=gemErr(err)}}});
+
+
+/* ---------- phone tables: label each cell from its column heading ---------- */
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(!c.dataset.l)c.dataset.l=h[i]||''}))});
+
+/* ---------- views ---------- */
+const views=VIEWS;
+function show(){const h=location.hash.slice(1);const v=views.includes(h)?h:'review';
+  views.forEach(k=>document.getElementById('v-'+k).classList.toggle('on',k===v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+document.querySelectorAll('nav.tabs a').forEach(a=>a.addEventListener('click',()=>setTimeout(show)));
+window.addEventListener('hashchange',show);show();
+
+
+/* ---------- light / dark switch (remembered across the site) ---------- */
+(function(){const b=document.createElement('button');b.type='button';b.className='thm';
+ const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ const lab=()=>{b.textContent=eff()==='dark'?'Light mode':'Dark mode'};lab();
+ b.addEventListener('click',()=>{const n=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('bioTheme',n)}catch(e){}lab();});
+ document.body.appendChild(b);})();
+
+}
+</script>
+</body>
+</html>
