@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecology review</title>
+<meta name="description" content="A visual review sheet and self-checking practice test for a high school honors biology ecology unit: levels of organization, interactions, food webs, the 10% rule, trophic cascades, keystone species and population growth.">
+<script>try{var t=localStorage.getItem('bioTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday study: clear, confident, friendly, no clutter
+   IDEA a textbook plate of the cell membrane: outside water above, cytoplasm below, everything else hangs off that picture
+   PICTURE the labelled membrane cross-section, full width under the title
+   COLOUR sea blue (extracellular water) leads, coral phospholipid heads support, gold tails/ATP as accent
+   TYPE Lexend 700 display + Lexend 400 text
+   LAYOUT title and tabs across the top, membrane plate beneath; sections stack as bands; phone stacks everything */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08161f);--ink:light-dark(#0e1b24,#e6f0f5);--mut:light-dark(#4a5d6a,#9db3c0);
+--sea:light-dark(#0b5d8f,#58b4ea);--seaD:light-dark(#073f62,#0c2a3d);--ecf:light-dark(#dcefff,#0f3550);--cyto:light-dark(#fff0e8,#3a2220);
+--coral:light-dark(#d9503a,#ff8a72);--gold:light-dark(#d99a12,#f4c04f);--prot:light-dark(#6d4fc2,#a991ff);--carb:light-dark(#178a6a,#55d3ad);
+--panel:light-dark(#f1f6f9,#0f2533);--line:light-dark(#d3e0e8,#24404f);--ok:light-dark(#137a43,#5fd494);--bad:light-dark(#b8321f,#ff8a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}h3{font-size:18px}
+p{margin:.3em 0 .8em;max-width:70ch}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--sea);color:#fff;padding-bottom:0}
+.top h1{color:#fff;margin-bottom:.15em}
+.sub{color:color-mix(in srgb,#fff 82%,var(--sea));font-size:17px;margin:0 0 14px}
+.date{display:inline-block;background:var(--gold);color:#1b1300;font-weight:700;border-radius:8px;padding:3px 10px;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+nav.tabs a{color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px 12px 0 0;font-weight:500;background:color-mix(in srgb,#000 18%,transparent)}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.plate{background:var(--bg);padding-top:20px}
+.memwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.memwrap svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:Lexend,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cap{color:var(--mut);font-size:14px;margin-top:8px}
+section.v{display:none}section.v.on{display:block}
+.alt{background:var(--panel)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.alt .card{background:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.el{border-radius:10px;padding:8px;background:var(--sea);color:#fff}
+.el b{display:block;font-size:30px;line-height:1}.el small{font-size:13px;line-height:1.3;display:block;margin-top:4px}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:15px}
+.quad div{padding:10px;border-radius:10px;background:var(--panel)}
+.alt .quad div{background:var(--bg)}
+.quad .h{background:none!important;font-weight:700;padding:4px 6px;align-self:end}
+.quad .hi{background:color-mix(in srgb,var(--sea) 16%,var(--bg))!important}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:color-mix(in srgb,var(--sea) 12%,var(--bg))}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:500;margin:2px 3px 2px 0;white-space:nowrap;border:1px solid var(--line)}
+.c{background:color-mix(in srgb,var(--gold) 28%,var(--bg))}.pr{background:color-mix(in srgb,var(--prot) 22%,var(--bg))}.f{background:color-mix(in srgb,var(--coral) 22%,var(--bg))}.w{background:color-mix(in srgb,var(--sea) 20%,var(--bg))}.fi{background:color-mix(in srgb,var(--carb) 20%,var(--bg))}
+.route{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.route:before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:6px;border-radius:3px;background:linear-gradient(var(--coral),var(--gold),var(--sea))}
+.route li{position:relative;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.route li:before{content:"";position:absolute;left:-26px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--sea)}
+.route b{display:block}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flow .root{grid-column:1/-1;text-align:center;font-weight:700;background:var(--sea);color:#fff;border-radius:12px;padding:12px}
+.branch{border-radius:14px;padding:14px;border:2px solid var(--line)}
+.branch.p{border-color:var(--sea)}.branch.a{border-color:var(--coral)}
+.branch h3{margin-bottom:.3em}
+.leaf{background:var(--panel);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:15px}
+.alt .leaf{background:color-mix(in srgb,var(--panel) 50%,var(--bg))}
+.pump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.pump .card{padding:10px 12px}
+.pump svg{width:100%;height:auto;display:block}
+.pump p{font-size:15px;margin:.2em 0 0}
+.osmo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.osmo svg{width:100%;height:auto;display:block}
+.osmo h3{margin:.2em 0}
+.osmo ul{margin:.3em 0 0;padding-left:1.1em;font-size:15px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.warn{border-left:0;background:color-mix(in srgb,var(--gold) 20%,var(--bg));border-radius:14px;padding:14px 18px}
+.warn li{margin-bottom:6px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.jump a{flex:none;color:var(--sea);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+@media(min-width:900px){.jump{position:sticky;top:0;z-index:5}}
+ul.tight{padding-left:1.1em;margin:.3em 0}ul.tight li{margin-bottom:4px}
+/* test */
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.meter{flex:1 1 180px;height:12px;border-radius:6px;background:var(--panel);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.score{font-weight:700;white-space:nowrap}
+button{font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.go{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:500}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.part{margin:26px 0 8px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--bg)}
+.q .n{font-weight:700;color:var(--sea);margin-right:6px}
+.q .qt{margin:0 0 10px;font-weight:500}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opts input{margin-top:5px;width:18px;height:18px;flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+select,input[type=text]{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--panel);display:none}
+.fb.show{display:block}
+.right{outline:2px solid var(--ok)}.wrong{outline:2px solid var(--bad)}
+.tag{font-weight:700}.tag.ok{color:var(--ok)}.tag.no{color:var(--bad)}
+.q .memwrap svg{min-width:680px}
+.small{font-size:14px;color:var(--mut)}
+.steps{list-style:none;counter-reset:st;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:st;display:block;position:relative;padding-left:40px;min-height:28px;font-size:15px}
+.steps li:before{content:counter(st);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps.c li:before{background:var(--coral)}.steps.c{background:none}
+.bar100{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0 6px;border:1px solid var(--line)}
+.bar100 span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pearls svg,.atp svg,.bub svg,.topv svg,.pumpbig svg{width:100%;height:auto;display:block}
+textarea.ans{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.g2,.g3,.osmo{grid-template-columns:minmax(0,1fr)}.pump{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.quad{font-size:13px}.quad div{padding:8px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700}.row{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.quad{font-size:14px}}
+.hon svg,.difbox svg{width:100%;height:auto;display:block}
+.sources ul{margin:.3em 0 1em;padding-left:1.2em}.sources li{margin:.35em 0}.sources a{color:var(--seaD)}
+.difbox .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.difbox button{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+@keyframes ionUp{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(-150px);opacity:1}65%,100%{transform:translateY(-150px);opacity:0}}
+@keyframes ionDown{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(150px);opacity:1}65%,100%{transform:translateY(150px);opacity:0}}
+@keyframes coDown{0%{transform:translateY(0);opacity:0}12%{opacity:1}70%{transform:translateY(150px);opacity:1}82%,100%{transform:translateY(150px);opacity:0}}
+.a-up{animation:ionUp 4s ease-in-out infinite}.a-k{animation:ionDown 4s ease-in-out infinite}.a-co{animation:coDown 3.2s ease-in-out infinite}
+@keyframes wflow{to{stroke-dashoffset:-12}}
+.wflow{stroke-dasharray:4 2;animation:wflow .8s linear infinite}
+@keyframes swell{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes shrink{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+.cell-hypo,.cell-hyper{transform-box:fill-box;transform-origin:center}
+.cell-hypo{animation:swell 3s ease-in-out infinite}.cell-hyper{animation:shrink 3s ease-in-out infinite}
+@keyframes lipSway{0%,100%{transform:translateX(0)}25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.lip{animation:lipSway 4s ease-in-out infinite}
+@keyframes flex{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.78)}}
+.a-flex{transform-box:fill-box;transform-origin:center;animation:flex 4s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:.35}45%,60%{opacity:1}}
+.a-flash{animation:flash 4s ease-in-out infinite}
+@keyframes pstep{0%,15%{box-shadow:0 0 0 3px var(--sea)}17%,100%{box-shadow:0 0 0 0 transparent}}
+.pump .card{animation:pstep 9s infinite}
+.pump .card:nth-child(2){animation-delay:1.5s}.pump .card:nth-child(3){animation-delay:3s}.pump .card:nth-child(4){animation-delay:4.5s}.pump .card:nth-child(5){animation-delay:6s}.pump .card:nth-child(6){animation-delay:7.5s}
+@keyframes pOff{0%,20%{transform:translateX(0)}50%,80%{transform:translateX(-110px)}100%{transform:translateX(0)}}
+@keyframes eOn{0%,35%{opacity:0}50%,80%{opacity:1}95%,100%{opacity:0}}
+.a-poff{animation:pOff 4s ease-in-out infinite}.a-eon{animation:eOn 4s ease-in-out infinite}
+@keyframes joinL{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(9px)}100%{transform:translateX(0)}}
+@keyframes joinR{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(-9px)}100%{transform:translateX(0)}}
+@keyframes h2oUp{0%,35%{opacity:0;transform:translateY(0)}55%{opacity:1}85%,100%{opacity:0;transform:translateY(-24px)}}
+@keyframes splitL{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(-10px)}100%{transform:translateX(0)}}
+@keyframes splitR{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(10px)}100%{transform:translateX(0)}}
+@keyframes h2oIn{0%,10%{opacity:0;transform:translateY(-24px)}35%{opacity:1;transform:translateY(0)}50%,100%{opacity:0;transform:translateY(0)}}
+.a-jl{animation:joinL 4s ease-in-out infinite}.a-jr{animation:joinR 4s ease-in-out infinite}.a-h2o{animation:h2oUp 4s ease-in-out infinite}
+.a-sl{animation:splitL 4s ease-in-out infinite}.a-sr{animation:splitR 4s ease-in-out infinite}.a-h2i{animation:h2oIn 4s ease-in-out infinite}
+@keyframes cv{0%{transform:scale(.35)}70%{transform:scale(1)}80%,100%{transform:scale(.15)}}
+.a-cv{transform-box:fill-box;transform-origin:center;animation:cv 2.4s ease-in infinite}
+@keyframes plSwell{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes plShrink{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
+.pl-hypo,.pl-hyper{transform-box:fill-box;transform-origin:center}.pl-hypo{animation:plSwell 3s ease-in-out infinite}.pl-hyper{animation:plShrink 3s ease-in-out infinite}
+.anim svg{width:100%;height:auto;display:block}
+@keyframes laneDown{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(165px);opacity:1}65%,100%{transform:translateY(165px);opacity:0}}
+.a-down{animation:laneDown 4s ease-in-out infinite}
+p,li,td,th,h2,h3,.el small,.quad div,.leaf,.card,.branch,.flow .root{overflow-wrap:break-word}
+.fig2{margin:8px 0 6px}.fig2 svg{width:100%;height:auto;display:block}.fig2.sm{max-width:340px;margin-inline:auto}
+.swipe{display:none;font-size:13px;color:var(--mut);margin:6px 0 0}
+@media(max-width:760px){.swipe{display:block}.chip{white-space:normal}}
+@keyframes dotIn{0%{transform:translate(0,0);opacity:0}15%{opacity:1}70%{transform:translate(var(--dx),var(--dy));opacity:1}85%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.a-in{animation:dotIn 3.6s ease-in-out infinite}
+@keyframes clUp{0%{transform:translateY(0);opacity:0}12%{opacity:1}60%{transform:translateY(-80px);opacity:1}72%,100%{transform:translateY(-80px);opacity:0}}
+.a-cl{animation:clUp 3.4s ease-in-out infinite}
+@keyframes grow{0%,15%{transform:scale(1)}55%,85%{transform:scale(var(--k))}100%{transform:scale(1)}}
+.a-grow{transform-box:fill-box;transform-origin:center bottom;animation:grow 4s ease-in-out infinite}
+@keyframes clDash{to{stroke-dashoffset:0}}
+.a-draw{stroke-dasharray:600;stroke-dashoffset:600;animation:clDash 3s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button.ai{background:color-mix(in srgb,var(--prot) 14%,var(--bg));border-color:color-mix(in srgb,var(--prot) 45%,var(--line))}
+.aiout{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--prot) 40%,var(--line));background:color-mix(in srgb,var(--prot) 7%,var(--bg))}
+.aiout.show{display:block}.aiout .who{font-size:13px;font-weight:700;color:var(--prot);display:block;margin-bottom:4px}
+.unl{margin-top:34px;border:2px solid var(--prot);border-radius:16px;padding:18px}
+.unl h2{margin-top:0}.unl .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.unl .ctl select{width:auto;flex:1 1 220px}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 90px 3.5em;gap:4px 10px;align-items:center;font-size:14px;margin-top:10px}
+.mast i{display:block;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}.mast i b{display:block;height:100%;background:var(--ok)}
+footer.band{border-top:1px solid var(--line)}
+details.aiset summary{cursor:pointer;color:var(--mut);font-size:14px}
+details.aiset .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:520px;margin-top:10px}
+.pcaph{display:none;font-weight:600;text-align:center;margin:8px 0 0;min-height:2.6em}
+@media(max-width:640px){.pumpbig .pcap{display:none}.pcaph{display:block}}
+/* ---- richer diagrams: shaded spheres, gradient proteins, moving particles ---- */
+svg circle[fill="var(--coral)"],svg g[fill="var(--coral)"]>circle:not([fill]){fill:url(#sCoral)}
+svg circle[fill="var(--prot)"],svg g[fill="var(--prot)"]>circle:not([fill]){fill:url(#sProt)}
+svg circle[fill="var(--gold)"],svg g[fill="var(--gold)"]>circle:not([fill]){fill:url(#sGold)}
+svg circle[fill="var(--carb)"],svg g[fill="var(--carb)"]>circle:not([fill]){fill:url(#sCarb)}
+svg circle[fill="var(--sea)"],svg g[fill="var(--sea)"]>circle:not([fill]){fill:url(#sSea)}
+svg rect[fill="var(--prot)"],svg ellipse[fill="var(--prot)"]{fill:url(#gProt)}
+svg [fill="color-mix(in srgb,var(--prot) 55%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 50%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 70%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 75%,var(--sea))"]{fill:url(#gPump)}
+svg rect[fill="var(--ecf)"]{fill:url(#gEcf)}
+svg rect[fill="var(--cyto)"]{fill:url(#gCyto)}
+svg rect[fill="var(--prot)"],svg [fill="color-mix(in srgb,var(--prot) 55%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 50%,var(--sea))"],.pshadow{filter:drop-shadow(0 2px 2px rgb(0 0 0/.22))}
+.svgdefs{position:absolute;width:0;height:0;overflow:hidden}
+@keyframes rockL{0%,30%{transform:rotate(-7deg)}42%,66%{transform:rotate(7deg)}80%,100%{transform:rotate(-7deg)}}
+@keyframes rockR{0%,30%{transform:rotate(7deg)}42%,66%{transform:rotate(-7deg)}80%,100%{transform:rotate(7deg)}}
+.cL,.cR{transform-box:view-box;animation:rockL 6s ease-in-out infinite}.cR{animation-name:rockR}
+.cL{transform-origin:421px 220px}.cR{transform-origin:469px 220px}
+.wL{transform-origin:363px 140px}.wR{transform-origin:387px 140px}
+@keyframes gluM{0%{transform:translateY(-130px);opacity:0}8%{opacity:1}28%,44%{transform:translateY(0)}62%{transform:translateY(118px);opacity:1}74%,100%{transform:translateY(118px);opacity:0}}
+@keyframes gluS{0%{transform:translateY(-100px);opacity:0}8%{opacity:1}28%,44%{transform:translateY(0)}62%{transform:translateY(95px);opacity:1}74%,100%{transform:translateY(95px);opacity:0}}
+.glu{animation:gluM 6s ease-in-out infinite}.gluS{animation:gluS 6s ease-in-out infinite}
+@keyframes thruDown{0%{transform:translateY(-150px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(150px);opacity:0}}
+@keyframes thruUp{0%{transform:translateY(150px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+.o2{animation:thruDown 5s linear infinite}.co2{animation:thruUp 5s linear infinite}.ionCh{animation:thruDown 4.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.mv:not(.glu){display:none}}
+.ways{overflow-x:auto}.ways svg{min-width:720px}
+.abl{position:fixed;right:14px;bottom:14px;z-index:60;font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.18);opacity:.88}
+.abl:hover,.abl:focus-visible{opacity:1}
+@media print{.abl{display:none}}
+@media print{.bar,nav.tabs,.jump,.acts{display:none}section.v{display:block!important}.fb{display:block!important}}
+/* ---- shared site additions: home link, theme switch ---- */
+.home{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:500;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#000 20%,transparent)}
+.home:hover{background:color-mix(in srgb,#000 32%,transparent)}
+.thm{position:fixed;right:14px;bottom:56px;z-index:60;font:inherit;font-size:13px;padding:7px 13px;min-height:0;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgb(0 0 0/.15)}
+@media print{.thm{display:none}}
+.top{background:linear-gradient(135deg,var(--sea),color-mix(in srgb,var(--sea) 70%,#000))}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.tool label{font-weight:500}
+.tool input[type=range]{width:100%;accent-color:var(--sea)}
+.tool .out{font-weight:700;color:var(--sea)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--sea) 16%,var(--bg));color:var(--ink)}
+.big{font-size:20px;font-weight:700}
+.sortbox{display:grid;gap:8px}
+.sortbox .item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.diag svg{width:100%;height:auto;display:block}
+.wide{overflow-x:auto}.wide svg{min-width:640px}
+:root{--sea:light-dark(#1d7a45,#62d394);--seaD:light-dark(#145a33,#0f3020);--ecf:light-dark(#e3f5e9,#12301f)}
+</style>
+
+</head>
+<body>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs><radialGradient id="sCoral" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--coral) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--coral)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--coral) 72%,#000)"/></radialGradient><radialGradient id="sProt" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--prot)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 72%,#000)"/></radialGradient><radialGradient id="sGold" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 72%,#000)"/></radialGradient><radialGradient id="sCarb" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--carb) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--carb)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--carb) 72%,#000)"/></radialGradient><radialGradient id="sSea" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sea) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sea) 72%,#000)"/></radialGradient><radialGradient id="sOk" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ok) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--ok)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ok) 72%,#000)"/></radialGradient><linearGradient id="gProt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 70%,#fff)"/><stop offset=".45" style="stop-color:var(--prot)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 78%,#000)"/></linearGradient><linearGradient id="gCarrier" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--sea))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 75%,var(--sea))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 60%,#0a1030)"/></linearGradient><linearGradient id="gPump" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,color-mix(in srgb,var(--prot) 55%,var(--sea)) 70%,#fff)"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--sea))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 55%,#10183a)"/></linearGradient><linearGradient id="gPeri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--coral))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 60%,var(--coral))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 70%,#300)"/></linearGradient><linearGradient id="gChol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 55%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 80%,#000)"/></linearGradient><linearGradient id="gEcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ecf) 70%,var(--bg))"/><stop offset="1" style="stop-color:var(--ecf)"/></linearGradient><linearGradient id="gCyto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cyto)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--cyto) 70%,var(--bg))"/></linearGradient><linearGradient id="gCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 14%,var(--bg))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--gold) 28%,var(--bg))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 14%,var(--bg))"/></linearGradient><pattern id="bil" width="12" height="60" patternUnits="userSpaceOnUse" y="110"><rect width="12" height="60" fill="color-mix(in srgb,var(--gold) 22%,var(--bg))"/><path d="M4 10 v13 M8 10 v13 M4 37 v13 M8 37 v13" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="6" r="5.2" fill="var(--coral)"/><circle cx="6" cy="54" r="5.2" fill="var(--coral)"/></pattern></defs></svg>
+<header class="band top">
+<div class="in">
+<a class="home" href="/">← All units</a>
+<h1>Ecology review</h1>
+<p class="sub">Biology, Period 5 · Unit 2: Interdependent Relationships · Assessment was <span class="date">Tue, Oct 27</span> · Keep it for the midterm</p>
+<nav class="tabs" aria-label="Views"><a href="#review" data-v="review">Review sheet</a><a href="#test" data-v="test">Practice test</a><a href="#sources" data-v="sources">Sources</a></nav>
+</div>
+</header>
+
+<!-- ================= REVIEW ================= -->
+<section class="v" id="v-review">
+<div class="band plate"><div class="in">
+<div class="memwrap" id="ecoHero"></div>
+<p class="swipe">Swipe the diagram sideways to see every label.</p>
+<p class="cap">One meadow, the whole unit. Sunlight enters through the grass (producer). Energy moves up the food chain along the arrows, which always point from the thing eaten to the eater. At every step most of the energy leaves as heat (the wavy lines), so less is left for the next level. The mushroom (decomposer) returns matter to the soil, but energy is never recycled.</p>
+</div></div>
+<nav class="jump" aria-label="Sections"><a href="#s-org">Levels</a><a href="#s-int">Interactions</a><a href="#s-niche">Niche (H)</a><a href="#s-web">Food webs</a><a href="#s-en">10% rule</a><a href="#s-ctrl">Cascades</a><a href="#s-pop">Populations</a><a href="#s-stab">Stability (H)</a><a href="#s-skill">Skills</a><a href="#s-trap">Watch out</a></nav>
+
+<div class="band" id="s-org"><div class="in">
+<h2>Levels of organization: from one rabbit to the whole planet</h2>
+<div class="memwrap wide" id="levels"></div>
+<p class="cap">Each level contains the one before it. The big jump is at <b>ecosystem</b>: that's the first level that adds the nonliving (abiotic) parts.</p>
+<div class="g2" style="margin-top:18px">
+<div class="card"><h3>Words that trip people up</h3>
+<ul class="tight">
+<li><b>Population</b>: one species, one area (all the rabbits in the meadow).</li>
+<li><b>Community</b>: every population that lives there, living things only.</li>
+<li><b>Ecosystem</b>: the community <i>plus</i> the abiotic factors (water, soil, sunlight, temperature).</li>
+<li><b>Biome</b>: a big region with a similar climate and similar kinds of plants and animals (tundra, desert, temperate deciduous forest). Many ecosystems fit inside one biome.</li>
+<li><b>Biosphere</b>: every part of Earth where life exists.</li>
+</ul></div>
+<div class="card"><h3>Biotic or abiotic? Sort them</h3>
+<p class="small" style="margin-top:0">Biotic = living or once living (including dead leaves and waste). Abiotic = never alive.</p>
+<div class="sortbox" id="bioSort"></div>
+<p class="small" id="bioScore" aria-live="polite"></p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-int"><div class="in">
+<h2>How species interact</h2>
+<div class="g3" id="interact"></div>
+<div class="g2" style="margin-top:20px">
+<div class="card"><h3>Predator and prey: the predator lags behind</h3>
+<div class="diag" id="ppGraph"></div>
+<ol class="steps">
+<li>Lots of prey means plenty of food, so predators increase.</li>
+<li>More predators eat more prey, so prey numbers fall.</li>
+<li>With less food, predators starve or have fewer young and fall too.</li>
+<li>With fewer predators, prey recover. The cycle repeats, and the predator peak always comes <b>after</b> the prey peak.</li>
+</ol></div>
+<div class="card"><h3>Competition</h3>
+<p><b>Competition</b> happens when organisms need the same limited resource (food, water, space, light, mates). It's −/− because both lose something.</p>
+<div class="diag" id="compPic"></div>
+<p><b>Intraspecific</b> = within one species (two deer fighting over the same mate). <b>Interspecific</b> = between different species (lions and hyenas after the same zebra). Memory tip: <i>intra</i> = inside, like <i>intra</i>mural sports inside one school.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band" id="s-niche"><div class="in">
+<h2>Honors: niches, competitive exclusion and resource partitioning</h2>
+<div class="g2">
+<div class="card"><h3>Niche = a species' job and address</h3>
+<p>A <b>habitat</b> is where an organism lives. A <b>niche</b> is its whole role: what it eats, when it's active, where it nests, how it affects others, and the conditions it can survive.</p>
+<p><b>Competitive exclusion principle:</b> two species can't share exactly the same niche in the same place for long. One will do slightly better and push the other out (or the loser moves, changes, or dies out).</p>
+<div class="diag" id="gause"></div>
+<p class="small">The classic lab test: two kinds of Paramecium each grow fine alone, but grown together one wins and the other crashes.</p></div>
+<div class="card"><h3>Resource partitioning: sharing by splitting it up</h3>
+<div class="diag" id="warblers"></div>
+<p>Five warbler species all eat insects in the same spruce trees, but each feeds mostly in a different part of the tree. By dividing the resource they avoid head-to-head competition, so they can live together. Other ways to partition: different times of day, different sizes of food.</p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-web"><div class="in">
+<h2>Food chains and food webs</h2>
+<div class="g2">
+<div class="card"><h3>Who's who</h3>
+<table class="stack"><thead><tr><th>Role</th><th>Gets energy by</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Producer</b> (autotroph)</td><td>Making its own food by photosynthesis</td><td>Grass, trees, algae, phytoplankton</td></tr>
+<tr><td><b>Herbivore</b></td><td>Eating only producers</td><td>Rabbit, deer, grasshopper</td></tr>
+<tr><td><b>Carnivore</b></td><td>Eating only other animals</td><td>Snake, hawk, wolf</td></tr>
+<tr><td><b>Omnivore</b></td><td>Eating producers and animals</td><td>Bear, mouse, humans</td></tr>
+<tr><td><b>Scavenger</b></td><td>Eating dead animals it didn't kill</td><td>Vulture, hyena</td></tr>
+<tr><td><b>Decomposer</b></td><td>Breaking down dead matter and waste, returning nutrients to the soil</td><td>Fungi (mushrooms), bacteria</td></tr>
+</tbody></table></div>
+<div class="card"><h3>Arrows point from food to feeder</h3>
+<div class="diag" id="chain"></div>
+<p>Read each arrow as "is eaten by" or "gives energy to". The arrow shows the direction energy flows. A food chain is one path; a <b>food web</b> is all the chains in an ecosystem linked together, which is more realistic because most animals eat more than one thing.</p>
+<p><b>Trophic levels:</b> producers are level 1, primary consumers (herbivores) level 2, secondary consumers level 3, tertiary level 4. An omnivore can sit on more than one level.</p></div>
+</div>
+<div class="tool" style="margin-top:20px">
+<h3 style="margin-top:0">Explore the meadow food web</h3>
+<p class="small" style="margin-top:0">Tap an organism to see what it eats (green arrows) and what eats it (orange arrows). Then try <b>What if it disappears?</b> to see who's affected.</p>
+<div class="memwrap wide" id="web"></div>
+<div class="acts"><button type="button" id="webGone">What if it disappears?</button><button type="button" id="webReset">Reset</button></div>
+<p id="webInfo" aria-live="polite" style="margin-top:10px">Tap any organism to start.</p>
+</div>
+</div></div>
+
+<div class="band" id="s-en"><div class="in">
+<h2>The 10% rule: only about a tenth of the energy moves up</h2>
+<div class="g2">
+<div class="card"><div class="diag" id="pyr"></div>
+<p class="cap">Each level gets about 10% of the energy in the level below. That's why food chains rarely go past 4 or 5 levels, and why there are far fewer hawks than mice.</p></div>
+<div class="card"><h3>Where does the other 90% go?</h3>
+<div class="diag" id="loss"></div>
+<ul class="tight">
+<li><b>Life processes</b>: cellular respiration powers moving, breathing, keeping warm.</li>
+<li><b>Heat</b>: respiration releases most of that energy as heat, which leaves the ecosystem.</li>
+<li><b>Waste and uneaten parts</b>: bones, fur, roots and feces aren't eaten or digested (decomposers get them).</li>
+</ul>
+<p><b>Energy flows, matter cycles.</b> Energy enters as sunlight and leaves as heat, so ecosystems need a constant supply from the sun. Matter (carbon, nitrogen, water) is reused again and again thanks to decomposers.</p></div>
+</div>
+<div class="tool" style="margin-top:20px">
+<h3 style="margin-top:0">Energy calculator</h3>
+<div class="g2">
+<div><label for="enIn">Energy in the producers (kcal)</label><input type="text" id="enIn" value="20000" inputmode="decimal">
+<p class="small">Each step multiplies by 0.10. Going <i>down</i> a level? Multiply by 10.</p></div>
+<div id="enOut"></div>
+</div>
+<p class="small" style="margin-bottom:0"><b>Show your work like this:</b> 20,000 kcal × 0.10 = 2,000 kcal (primary) × 0.10 = 200 kcal (secondary) × 0.10 = 20 kcal (tertiary). Always write the units.</p>
+</div>
+</div></div>
+
+<div class="band alt" id="s-ctrl"><div class="in">
+<h2>Bottom-up, top-down and trophic cascades</h2>
+<div class="g2">
+<div class="card"><div class="diag" id="updown"></div>
+<p><b>Bottom-up control:</b> the amount of producers limits everything above them. A drought cuts the grass, so rabbits, then foxes, decline.</p>
+<p><b>Top-down control:</b> predators at the top control the levels below them. Remove the predator and the herbivores boom, then overeat the plants.</p>
+<p>An <b>apex predator</b> sits at the very top with no natural predators (wolves, orcas). A <b>trophic cascade</b> is a chain reaction that spreads down several levels when a top predator is added or removed.</p></div>
+<div class="tool"><h3 style="margin-top:0">Run a cascade</h3>
+<div class="acts" style="margin-top:0" role="group" aria-label="Choose an example"><button type="button" class="go" data-cas="yel">Yellowstone wolves</button><button type="button" data-cas="kelp">Kelp forest (keystone)</button></div>
+<div class="diag" id="cascade"></div>
+<div class="acts"><button type="button" id="casToggle">Remove the top predator</button></div>
+<p id="casText" aria-live="polite"></p></div>
+</div>
+<div class="card" style="margin-top:20px"><h3>Honors: keystone species</h3>
+<p>A <b>keystone species</b> has a much bigger effect on its ecosystem than its numbers suggest, like the keystone that holds an arch together. Take it out and the ecosystem changes dramatically. Sea otters eat sea urchins; without otters, urchins mow down kelp forests and many fish lose their habitat. Wolves in Yellowstone and beavers (which build ponds) are other examples. A keystone species is often, but not always, a top predator.</p></div>
+</div></div>
+
+<div class="band" id="s-pop"><div class="in">
+<h2>Population growth and carrying capacity</h2>
+<div class="tool">
+<h3 style="margin-top:0">Grow a population</h3>
+<div class="g2">
+<div>
+<label for="popR">Growth rate (r): <span class="out" id="popRv"></span></label><input type="range" id="popR" min="0.1" max="0.8" step="0.05" value="0.35">
+<label for="popK">Carrying capacity (K): <span class="out" id="popKv"></span></label><input type="range" id="popK" min="200" max="900" step="50" value="600">
+<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:400"><input type="checkbox" id="popShift" style="width:20px;height:20px"> At year 30 a drought cuts the food supply (K drops by a third)</label>
+<p class="small">Green = exponential (J curve, unlimited resources). Orange = logistic (S curve, levels off at K). Dashed line = K.</p>
+</div>
+<div class="diag" id="popGraph"></div>
+</div></div>
+<div class="g2" style="margin-top:20px">
+<div class="card"><h3>Reading the curves</h3>
+<ul class="tight">
+<li><b>Exponential (J)</b>: growth speeds up and up. Happens only when resources are unlimited, like a new species arriving somewhere with no predators. It can't last.</li>
+<li><b>Logistic (S)</b>: fast at first, then slows as resources run short, then levels off at <b>carrying capacity (K)</b>, the largest population the environment can support for a long time.</li>
+<li>Populations grow through <b>births and immigration</b> and shrink through <b>deaths and emigration</b>.</li>
+</ul>
+<h3>Honors: population change vs. a change in K</h3>
+<p>A population normally bobs a little above and below K as births and deaths shift. That's the <i>population</i> changing while K stays the same. K itself only changes when the environment changes: more food or habitat raises it; drought, habitat loss or pollution lowers it. Turn on the drought box above and watch K drop, then the population follow.</p></div>
+<div class="card"><h3>Limiting factors</h3>
+<p>Anything that keeps a population from growing forever. Honors students split them into two groups:</p>
+<div class="sortbox" id="ldSort"></div>
+<p class="small" id="ldScore" aria-live="polite"></p>
+<p class="small"><b>Density-dependent</b> factors get stronger as the population gets crowded (competition, predation, disease, parasites). <b>Density-independent</b> factors hit the same no matter how crowded it is (fires, floods, hurricanes, cold snaps, many human activities).</p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-stab"><div class="in">
+<h2>Honors: how ecosystems handle disturbances</h2>
+<div class="g2">
+<div class="card"><div class="diag" id="resil"></div></div>
+<div class="card">
+<p><b>Resistance</b> is how well an ecosystem stays the same <i>during</i> a disturbance (it barely dips). <b>Resilience</b> is how quickly it bounces back <i>after</i> one (it dips but recovers fast).</p>
+<p>Memory tip: a resistant ecosystem is a brick wall that doesn't budge; a resilient one is a spring that bends and snaps back.</p>
+<p>More <b>biodiversity</b> generally makes an ecosystem more stable: if one species is lost, others can fill a similar role. Disturbances can be natural (fire, storms) or human (deforestation, pollution, invasive species, climate change).</p></div>
+</div>
+</div></div>
+
+<div class="band" id="s-skill"><div class="in">
+<h2>Skills the test checks</h2>
+<div class="g3">
+<div class="card"><h3>Graphs</h3><p>Identify trends ("as prey rose, predators rose about a year later"), find carrying capacity (where the curve levels off), spot the lag, and read values off the axes with units.</p></div>
+<div class="card"><h3>Calculations</h3><p>Use the 10% rule in both directions and always label units (kcal or J). If 50 kcal reach the hawks at level 4, the producers had 50 × 10 × 10 × 10 = 50,000 kcal.</p></div>
+<div class="card"><h3>Claim, evidence, reasoning</h3><p>Make a claim, back it with specific numbers or observations from the data, and explain the science that links them. "Wolves reduced elk (claim): in the data, elk fell from 17,000 to 4,000 after wolves arrived (evidence) because wolves are predators exerting top-down control (reasoning)."</p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-trap"><div class="in">
+<h2>Watch out for these mix-ups</h2>
+<ul class="warn">
+<li>Food web arrows point <b>toward the eater</b>, not toward the food.</li>
+<li>Community = living only. Ecosystem = living + nonliving.</li>
+<li>Commensalism is +/0 (one helped, one not affected). Parasitism is +/− and the parasite usually doesn't kill its host quickly.</li>
+<li>Energy is <b>not</b> recycled. Matter is. Decomposers recycle nutrients, not energy.</li>
+<li>The 10% that moves up is the energy stored in the organism's body. The 90% isn't destroyed; it leaves mostly as heat.</li>
+<li>Carrying capacity is a property of the environment, not the species. It changes when resources change.</li>
+<li>The predator peak comes after the prey peak, never before.</li>
+<li>Intraspecific = same species. Interspecific = different species.</li>
+</ul>
+</div></div>
+</section>
+
+<!-- ================= TEST ================= -->
+<section class="v" id="v-test">
+<div class="bar"><span class="score" id="score">0 / 0 points</span><div class="meter"><i id="meterI"></i></div><button type="button" id="showAll">Show all answers</button><button type="button" id="reset">Reset</button></div>
+<div class="band"><div class="in">
+<h2>Practice test</h2>
+<p>New questions built from the ecology topic list. Answer, then press <b>Check</b>. For written answers, write yours first, then reveal the model answer and mark yourself honestly.</p>
+<div id="quiz"></div>
+<section class="unl" id="unlimited" aria-labelledby="unlH">
+<h2 id="unlH">Unlimited practice mode</h2>
+<p>Gemini writes a fresh ecology question every time. It adapts as you go: topics you miss come up more often, and questions get harder after a streak and easier after a miss.</p>
+<div class="ctl"><select id="unlTopic" aria-label="Topic"></select><button type="button" class="go" id="unlNew">New question</button><button type="button" id="unlReset">Reset progress</button></div>
+<p class="small" id="unlStat" style="margin:8px 0 0"></p>
+<div id="unlQ"></div>
+<details style="margin-top:12px"><summary class="small" style="cursor:pointer">How you're doing by topic</summary><div class="mast" id="unlMast"></div></details>
+</section>
+</div></div>
+</section>
+
+<section class="v" id="v-sources">
+<div class="band"><div class="in sources">
+<h2>Sources</h2>
+<p>The review follows the class materials first. Facts that go beyond them were checked against the references below.</p>
+<h3>From Google Classroom (Biology)</h3>
+<ul>
+<li>Ecology Assessment Tuesday 10/27: the unit topic list, including the honors-only topics</li>
+<li>Ecology &amp; Ecosystems Slides, Community Ecology, Ecosystem Factors &amp; Interactions, Ecosystem Stability &amp; Change, Population Ecology</li>
+<li>Biomes Interactive Notebook and the Ecology GEMS Notebook</li>
+</ul>
+<h3>Outside references</h3>
+<ul>
+<li><a href="https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems" target="_blank" rel="noopener">OpenStax Biology 2e, 46.2 Energy Flow through Ecosystems</a>: trophic levels, food webs and why only a small share of energy moves up each level.</li>
+<li><a href="https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth" target="_blank" rel="noopener">OpenStax Biology 2e, 45.3 Environmental Limits to Population Growth</a> and <a href="https://openstax.org/books/biology-2e/pages/45-4-population-dynamics-and-regulation" target="_blank" rel="noopener">45.4 Population Dynamics and Regulation</a>: exponential and logistic growth, carrying capacity, density-dependent and density-independent regulation.</li>
+<li><a href="https://openstax.org/books/biology-2e/pages/45-6-community-ecology" target="_blank" rel="noopener">OpenStax Biology 2e, 45.6 Community Ecology</a>: predator-prey cycles, competitive exclusion, resource partitioning, symbiosis and keystone species.</li>
+<li><a href="https://www.nps.gov/yell/learn/nature/wolf-restoration.htm" target="_blank" rel="noopener">National Park Service: Wolf restoration in Yellowstone</a>: wolves returned in 1995 and the effects on elk and plants.</li>
+<li><a href="https://www.fws.gov/species/southern-sea-otter-enhydra-lutris-nereis" target="_blank" rel="noopener">US Fish &amp; Wildlife Service: Southern sea otter</a>: sea otters as a keystone species that keep urchins from destroying kelp forests.</li>
+</ul>
+</div></div>
+</section>
+
+<footer class="band"><div class="in">
+<details class="aiset" id="aiset"><summary>Gemini settings</summary>
+<div class="grid">
+<p class="small" style="margin:0">Paste a Gemini API key from Google AI Studio. It is saved only in this browser on this device, is never part of the file, and goes only to Google's Gemini service when you press a Gemini button.</p>
+<label for="gemKey">API key</label><input type="password" id="gemKey" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+<label for="gemModel">Model</label><input type="text" id="gemModel" autocomplete="off" spellcheck="false" value="gemini-3.5-flash-lite">
+<div class="acts" style="margin-top:0"><button type="button" class="go" id="gemSave">Save</button><button type="button" id="gemForget">Forget key</button></div>
+<p class="small" id="gemStat" aria-live="polite" style="margin:0"></p>
+</div></details>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+/* ================= ECOLOGY: pictures ================= */
+const C={g:'var(--carb)',o:'var(--coral)',y:'var(--gold)',b:'var(--sea)',p:'var(--prot)',ink:'var(--ink)',m:'var(--mut)'};
+/* small organism icons, drawn around (x,y) at scale s */
+function ico(k,x,y,s=1){
+  const T=`transform="translate(${x} ${y}) scale(${s})"`;
+  const brown='color-mix(in srgb,var(--gold) 45%,#5a3a1a)',fur='color-mix(in srgb,var(--mut) 70%,#8a6a4a)';
+  switch(k){
+  case 'grass':return `<g ${T}><path d="M-18 14 q2 -22 -6 -34 q10 12 10 34z M-6 14 q0 -30 4 -42 q4 16 2 42z M6 14 q2 -24 12 -32 q-6 14 -4 32z M14 14 q4 -16 14 -20 q-8 10 -6 20z" fill="var(--carb)"/></g>`;
+  case 'bush':return `<g ${T}><circle cx="-10" cy="0" r="13" fill="color-mix(in srgb,var(--carb) 80%,#063)"/><circle cx="8" cy="-4" r="15" fill="color-mix(in srgb,var(--carb) 80%,#063)"/><circle cx="0" cy="8" r="12" fill="color-mix(in srgb,var(--carb) 70%,#063)"/><g fill="var(--coral)"><circle cx="-8" cy="-2" r="3"/><circle cx="6" cy="-10" r="3"/><circle cx="12" cy="4" r="3"/><circle cx="-2" cy="10" r="3"/></g></g>`;
+  case 'tree':return `<g ${T}><rect x="-4" y="4" width="8" height="18" fill="${brown}"/><circle cx="0" cy="-8" r="18" fill="color-mix(in srgb,var(--carb) 85%,#063)"/></g>`;
+  case 'rabbit':return `<g ${T}><ellipse cx="0" cy="4" rx="16" ry="11" fill="${fur}"/><circle cx="14" cy="-6" r="8" fill="${fur}"/><ellipse cx="12" cy="-20" rx="3" ry="9" fill="${fur}"/><ellipse cx="18" cy="-19" rx="3" ry="9" fill="${fur}"/><circle cx="-16" cy="2" r="4" fill="#fff"/><circle cx="17" cy="-7" r="1.6" fill="#111"/></g>`;
+  case 'mouse':return `<g ${T}><ellipse cx="0" cy="4" rx="12" ry="8" fill="color-mix(in srgb,var(--mut) 80%,#777)"/><circle cx="11" cy="-1" r="6" fill="color-mix(in srgb,var(--mut) 80%,#777)"/><circle cx="9" cy="-7" r="4" fill="color-mix(in srgb,var(--coral) 40%,#bbb)"/><path d="M-12 6 q-12 2 -14 -8" fill="none" stroke="color-mix(in srgb,var(--mut) 80%,#777)" stroke-width="2"/><circle cx="14" cy="-2" r="1.3" fill="#111"/></g>`;
+  case 'hopper':return `<g ${T}><ellipse cx="0" cy="0" rx="15" ry="5" fill="color-mix(in srgb,var(--carb) 70%,#9c3)"/><circle cx="14" cy="-2" r="4" fill="color-mix(in srgb,var(--carb) 70%,#9c3)"/><path d="M-4 3 l-8 10 M4 3 l10 -12 l6 16" fill="none" stroke="color-mix(in srgb,var(--carb) 60%,#360)" stroke-width="2"/></g>`;
+  case 'frog':return `<g ${T}><ellipse cx="0" cy="4" rx="14" ry="10" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="-7" cy="-6" r="5" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="7" cy="-6" r="5" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="-7" cy="-7" r="2" fill="#111"/><circle cx="7" cy="-7" r="2" fill="#111"/></g>`;
+  case 'snake':return `<g ${T}><path d="M-22 8 q8 -16 16 0 t16 0 t14 -6" fill="none" stroke="color-mix(in srgb,var(--gold) 70%,#463)" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="2" r="1.5" fill="#111"/></g>`;
+  case 'fox':return `<g ${T}><ellipse cx="-2" cy="4" rx="16" ry="9" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><path d="M-16 4 q-16 -2 -18 12 q12 2 18 -6z" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><circle cx="-31" cy="13" r="3" fill="#fff"/><path d="M8 0 l14 -4 l-4 12z" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><path d="M10 -2 l2 -10 l5 8 M15 -4 l4 -8 l2 9" fill="color-mix(in srgb,var(--coral) 70%,#a30)"/><circle cx="16" cy="0" r="1.4" fill="#111"/></g>`;
+  case 'hawk':return `<g ${T}><path d="M-28 -2 q14 -14 28 2 q14 -16 28 -2 q-14 0 -22 10 l-6 8 l-6 -8 q-8 -10 -22 -10z" fill="color-mix(in srgb,var(--gold) 40%,#5a3418)"/><circle cx="0" cy="2" r="4" fill="color-mix(in srgb,var(--gold) 60%,#fff)"/></g>`;
+  case 'deer':return `<g ${T}><ellipse cx="0" cy="2" rx="18" ry="9" fill="${brown}"/><rect x="-14" y="8" width="3" height="14" fill="${brown}"/><rect x="10" y="8" width="3" height="14" fill="${brown}"/><path d="M14 -2 l6 -12 l6 2 l-4 12z" fill="${brown}"/><path d="M20 -14 l-4 -10 M20 -14 l6 -10 M24 -20 l4 -2" stroke="${brown}" stroke-width="2" fill="none"/></g>`;
+  case 'wolf':return `<g ${T}><ellipse cx="0" cy="2" rx="19" ry="9" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><path d="M14 -4 l14 2 l-6 10z" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><path d="M15 -4 l2 -10 l5 8" fill="color-mix(in srgb,var(--mut) 70%,#333)"/><path d="M-18 0 q-12 4 -14 14" stroke="color-mix(in srgb,var(--mut) 85%,#555)" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-12" y="8" width="3" height="12" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><rect x="10" y="8" width="3" height="12" fill="color-mix(in srgb,var(--mut) 85%,#555)"/></g>`;
+  case 'mush':return `<g ${T}><rect x="-4" y="-2" width="8" height="16" rx="3" fill="color-mix(in srgb,var(--gold) 20%,#eee)"/><path d="M-16 0 q16 -26 32 0z" fill="var(--coral)"/><g fill="#fff"><circle cx="-6" cy="-7" r="2.5"/><circle cx="5" cy="-10" r="2"/><circle cx="9" cy="-4" r="2"/></g></g>`;
+  case 'otter':return `<g ${T}><ellipse cx="0" cy="0" rx="20" ry="7" fill="${brown}"/><circle cx="20" cy="-3" r="7" fill="${brown}"/><circle cx="23" cy="-4" r="1.4" fill="#111"/></g>`;
+  case 'urchin':return `<g ${T}><circle r="9" fill="var(--prot)"/>${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return `<line x1="${(9*Math.cos(a)).toFixed(1)}" y1="${(9*Math.sin(a)).toFixed(1)}" x2="${(17*Math.cos(a)).toFixed(1)}" y2="${(17*Math.sin(a)).toFixed(1)}" stroke="var(--prot)" stroke-width="2"/>`}).join('')}</g>`;
+  case 'kelp':return `<g ${T}><path d="M0 20 q-10 -20 0 -40 q10 -20 0 -40" fill="none" stroke="color-mix(in srgb,var(--gold) 60%,#253)" stroke-width="4"/><g fill="color-mix(in srgb,var(--gold) 55%,#364)"><ellipse cx="6" cy="0" rx="7" ry="3"/><ellipse cx="-7" cy="-20" rx="7" ry="3"/><ellipse cx="6" cy="-40" rx="7" ry="3"/></g></g>`;
+  case 'willow':return `<g ${T}><path d="M0 20 v-26" stroke="${brown}" stroke-width="4"/><path d="M0 -6 q-16 6 -20 22 M0 -6 q16 6 20 22 M0 -8 q-8 10 -10 26 M0 -8 q8 10 10 26" fill="none" stroke="var(--carb)" stroke-width="3"/></g>`;
+  case 'elk':return ico('deer',x,y,s);
+  case 'sun':return `<g ${T}><circle r="20" fill="var(--gold)"/>${Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2;return `<line x1="${(26*Math.cos(a)).toFixed(1)}" y1="${(26*Math.sin(a)).toFixed(1)}" x2="${(36*Math.cos(a)).toFixed(1)}" y2="${(36*Math.sin(a)).toFixed(1)}" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>`}).join('')}</g>`;
+  }return '';}
+const arrowDef=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+const heat=(x,y,d=0)=>`<path class="a-flash" style="animation-delay:${d}s" d="M${x} ${y} q5 -6 0 -12 t0 -12 t0 -12" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>`;
+
+/* ---- hero meadow ---- */
+$('#ecoHero').innerHTML=`<svg viewBox="0 0 1000 380" role="img" aria-label="A meadow food chain: sunlight to grass to grasshopper to frog to snake to hawk, with heat lost at each step and a mushroom decomposer returning matter to the soil">
+<defs>${arrowDef('eh','var(--ink)')}${arrowDef('es','var(--gold)')}<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="color-mix(in srgb,var(--sea) 18%,var(--bg))"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+<rect width="1000" height="300" fill="url(#sky)"/><rect y="300" width="1000" height="80" fill="color-mix(in srgb,var(--gold) 30%,#6b4a2a)" opacity=".55"/>
+<path d="M0 300 q120 -18 250 -6 t250 -4 t260 2 t240 -6 v14 h-1000z" fill="color-mix(in srgb,var(--carb) 55%,var(--bg))"/>
+${ico('sun',70,60,1.1)}
+<g class="mv" ><line x1="96" y1="90" x2="150" y2="230" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6" class="wflow" marker-end="url(#es)"/></g>
+<text x="104" y="160" font-size="14" style="fill:color-mix(in srgb,var(--gold) 70%,var(--ink))">sunlight</text>
+${ico('grass',170,268,1.6)}${ico('hopper',330,262,1.3)}${ico('frog',490,262,1.4)}${ico('snake',650,262,1.3)}${ico('hawk',840,140,1.5)}${ico('mush',930,300,1.4)}
+<g stroke="var(--ink)" stroke-width="2.5" fill="none" marker-end="url(#eh)" class="wflow"><line x1="210" y1="262" x2="300" y2="262"/><line x1="356" y1="262" x2="460" y2="262"/><line x1="516" y1="262" x2="614" y2="262"/><path d="M690 250 q70 -40 120 -86"/></g>
+${heat(250,240,0)}${heat(410,240,.6)}${heat(565,240,1.2)}${heat(760,190,1.8)}
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="170" y="345">Producer</text><text x="330" y="345">Primary consumer</text><text x="490" y="345">Secondary consumer</text><text x="650" y="345">Tertiary consumer</text><text x="840" y="200">Quaternary consumer</text><text x="930" y="358">Decomposer</text></g>
+<g font-size="13" text-anchor="middle" style="fill:var(--mut)"><text x="170" y="364">grass · 10,000 kcal</text><text x="330" y="364">grasshopper · 1,000</text><text x="490" y="364">frog · 100</text><text x="650" y="364">snake · 10</text><text x="840" y="218">hawk · 1</text></g>
+<text x="265" y="225" font-size="13" style="fill:var(--coral)">heat lost</text>
+<path d="M906 306 q-40 30 -120 28" fill="none" stroke="color-mix(in srgb,var(--gold) 60%,var(--ink))" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#eh)"/><text x="790" y="324" font-size="13" text-anchor="end" style="fill:var(--mut)">nutrients back to soil</text>
+</svg>`;
+
+/* ---- levels of organization ---- */
+(function(){const xs=[70,215,375,545,720,900];const names=['Organism','Population','Community','Ecosystem','Biome','Biosphere'];
+ const sub=['one rabbit','all the rabbits','rabbits + foxes + grass','+ sun, water, soil','grassland region','all life on Earth'];
+ let s=`<svg viewBox="0 0 1000 230" role="img" aria-label="Levels of organization: organism, population, community, ecosystem, biome, biosphere"><defs>${arrowDef('lv','var(--mut)')}</defs>`;
+ xs.forEach((x,i)=>{s+=`<g class="a-flash" style="animation-delay:${i*0.65}s;animation-duration:4s"><rect x="${x-70}" y="20" width="140" height="140" rx="18" fill="color-mix(in srgb,var(--carb) ${6+i*4}%,var(--bg))" stroke="var(--carb)" stroke-width="2"/></g>`;
+  if(i<5)s+=`<line x1="${x+72}" y1="90" x2="${xs[i+1]-74}" y2="90" stroke="var(--mut)" stroke-width="2" marker-end="url(#lv)"/>`;});
+ s+=ico('rabbit',70,95,1.4);
+ s+=ico('rabbit',190,70,.8)+ico('rabbit',240,85,.8)+ico('rabbit',200,115,.8)+ico('rabbit',245,125,.8);
+ s+=ico('rabbit',350,80,.7)+ico('fox',400,70,.7)+ico('grass',350,130,.8)+ico('grass',400,132,.8)+ico('hawk',380,40,.5);
+ s+=ico('sun',510,50,.45)+`<path d="M490 140 q30 -10 60 0 t50 0" fill="none" stroke="var(--sea)" stroke-width="5"/>`+ico('rabbit',535,95,.6)+ico('grass',580,120,.7)+`<ellipse cx="575" cy="140" rx="14" ry="6" fill="var(--mut)"/>`;
+ s+=`<path d="M660 140 q20 -30 40 -10 t40 -20 t30 10 v20z" fill="color-mix(in srgb,var(--gold) 50%,var(--carb))"/>`+ico('grass',690,120,.6)+ico('grass',735,115,.6)+ico('deer',720,80,.7);
+ s+=`<circle cx="900" cy="90" r="52" fill="var(--sea)"/><path d="M870 60 q20 -8 30 6 q10 18 -8 24 q-20 6 -26 -8z M905 100 q20 -6 24 10 q-4 18 -22 12z" fill="var(--carb)"/>`;
+ names.forEach((n,i)=>{s+=`<text x="${xs[i]}" y="190" text-anchor="middle" font-size="16" font-weight="700">${n}</text><text x="${xs[i]}" y="210" text-anchor="middle" font-size="13" style="fill:var(--mut)">${sub[i]}</text>`});
+ s+=`<text x="545" y="14" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--sea)">first level with abiotic parts</text>`;
+ $('#levels').innerHTML=s+'</svg>';})();
+
+/* ---- reusable instant-feedback sorter ---- */
+function sorter(host,score,items,opts){
+  host.innerHTML=items.map(([t],i)=>`<div class="item"><span>${t}</span><select data-i="${i}" aria-label="${escH(t)}"><option value="">Choose…</option>${opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+  const upd=()=>{let ok=0,n=0;host.querySelectorAll('select').forEach(s=>{if(s.value==='')return;n++;const r=+s.value===items[+s.dataset.i][1];ok+=r;s.classList.toggle('right',r);s.classList.toggle('wrong',!r)});
+    score.textContent=n?`${ok} of ${n} right so far${ok===items.length?'. All correct!':''}`:''};
+  host.addEventListener('change',upd);}
+/* esc is defined later by the engine; hoisted const is not available yet, so define a local one */
+function escH(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+sorter($('#bioSort'),$('#bioScore'),[['Sunlight',1],['A fallen log',0],['Soil minerals',1],['Bacteria in the soil',0],['Temperature',1],['Deer droppings',0],['River water',1],['A mushroom',0]],['Biotic','Abiotic']);
+sorter($('#ldSort'),$('#ldScore'),[['A disease spreading through a crowded herd',0],['A forest fire',1],['Competition for nesting sites',0],['An early frost',1],['More predators show up where prey is crowded',0],['A hurricane',1],['Parasites passing easily between crowded hosts',0],['A flood',1]],['Density-dependent','Density-independent']);
+
+/* ---- interaction cards ---- */
+(function(){const sign=(v,x,y)=>{const col=v==='+'?'var(--ok)':v==='−'?'var(--bad)':'var(--mut)';return `<circle cx="${x}" cy="${y}" r="15" fill="${col}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff;stroke:none">${v==='0'?'0':v}</text>`};
+ const K=[['Predation','+','−','hawk','mouse','The predator (+) kills and eats the prey (−).','Hawk eats a mouse; wolf eats an elk.'],
+  ['Competition','−','−','deer','deer','Both lose: they fight over the same limited resource.','Two deer competing for food or mates.'],
+  ['Mutualism','+','+','hopper','bush','Both partners benefit.','Bees and flowers; clownfish and anemone; bacteria in your gut.'],
+  ['Commensalism','+','0','hawk','tree','One benefits; the other isn\'t helped or harmed.','A bird nesting in a tree; barnacles riding on a whale.'],
+  ['Parasitism','+','−','hopper','rabbit','The parasite (+) lives on or in the host (−), usually without killing it quickly.','Ticks on a deer; tapeworm in an intestine.'],
+  ['Symbiosis','','','','','Any close, long-term relationship between two species. The three kinds are mutualism, commensalism and parasitism.','Symbiosis = mutualism, commensalism or parasitism.']];
+ $('#interact').innerHTML=K.map(([n,a,b,i1,i2,d,e])=>`<div class="card">${a?`<div class="fig2"><svg viewBox="0 0 220 90" role="img" aria-label="${n}: ${a} for one species, ${b} for the other">${ico(i1,55,48,.9)}${ico(i2,165,48,.9)}${sign(a,55,16)}${sign(b,165,16)}<line x1="85" y1="50" x2="135" y2="50" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/></svg></div>`:`<div class="fig2"><svg viewBox="0 0 220 90" role="img" aria-label="Symbiosis includes mutualism, commensalism and parasitism"><g font-size="15" font-weight="700" text-anchor="middle"><rect x="10" y="10" width="62" height="70" rx="10" fill="color-mix(in srgb,var(--ok) 18%,var(--bg))"/><text x="41" y="52">+/+</text><rect x="79" y="10" width="62" height="70" rx="10" fill="var(--panel)"/><text x="110" y="52">+/0</text><rect x="148" y="10" width="62" height="70" rx="10" fill="color-mix(in srgb,var(--bad) 16%,var(--bg))"/><text x="179" y="52">+/−</text></g></svg></div>`}<h3>${n} ${a?`<span class="pill">${a}/${b==='0'?'0':b}</span>`:''}</h3><p style="margin:.2em 0">${d}</p><p class="small" style="margin:0">${e}</p></div>`).join('');})();
+
+/* ---- predator-prey lag graph ---- */
+(function(){const W=520,H=230,x0=46,y0=196;const N=120;let prey='',pred='';
+ for(let i=0;i<=N;i++){const t=i/N*4*Math.PI;const x=x0+i/N*(W-x0-14);prey+=(i?'L':'M')+x.toFixed(1)+' '+(y0-(95+70*Math.sin(t))).toFixed(1);pred+=(i?'L':'M')+x.toFixed(1)+' '+(y0-(55+32*Math.sin(t-1.1))).toFixed(1)}
+ const pk1=x0+(Math.PI/2)/(4*Math.PI)*(W-x0-14),pk2=x0+((Math.PI/2+1.1)/(4*Math.PI))*(W-x0-14);
+ $('#ppGraph').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Prey and predator populations rise and fall in cycles; the predator peak comes shortly after the prey peak">
+ <line x1="${x0}" y1="${y0}" x2="${W-6}" y2="${y0}" stroke="var(--ink)" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="10" stroke="var(--ink)" stroke-width="2"/>
+ <path d="${prey}" fill="none" stroke="var(--carb)" stroke-width="3.5" class="a-draw" style="animation-duration:4s"/>
+ <path d="${pred}" fill="none" stroke="var(--coral)" stroke-width="3.5" class="a-draw" style="animation-duration:4s;animation-delay:.4s"/>
+ <line x1="${pk1}" y1="${y0}" x2="${pk1}" y2="20" stroke="var(--carb)" stroke-dasharray="4 4"/><line x1="${pk2}" y1="${y0}" x2="${pk2}" y2="60" stroke="var(--coral)" stroke-dasharray="4 4"/>
+ <path d="M${pk1} 40 h${pk2-pk1}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ppa)"/><text x="${(pk1+pk2)/2+20}" y="34" font-size="13" text-anchor="middle">lag</text>
+ <defs>${arrowDef('ppa','var(--ink)')}</defs>
+ <g font-size="14" font-weight="700"><text x="${W-120}" y="40" style="fill:var(--carb)">Prey (hares)</text><text x="${W-150}" y="${y0-14}" style="fill:var(--coral)">Predators (lynx)</text></g>
+ <text x="${(W+x0)/2}" y="${H-8}" text-anchor="middle" font-size="13">time (years)</text><text x="14" y="110" font-size="13" transform="rotate(-90 14 110)" text-anchor="middle">population size</text></svg>`;})();
+
+/* ---- competition picture ---- */
+$('#compPic').innerHTML=`<svg viewBox="0 0 460 120" role="img" aria-label="Intraspecific competition between two deer, interspecific competition between a fox and a hawk for the same mouse">
+<rect x="6" y="6" width="214" height="108" rx="12" fill="var(--panel)"/><rect x="240" y="6" width="214" height="108" rx="12" fill="var(--panel)"/>
+${ico('deer',60,62,1)}<g transform="translate(166 62) scale(-1 1)">${ico('deer',0,0,1)}</g>${ico('grass',113,84,.7)}
+${ico('fox',290,70,.9)}${ico('mouse',350,86,.8)}<g transform="translate(410 46) scale(-1 1)">${ico('hawk',0,0,.8)}</g>
+<g font-size="13" font-weight="700" text-anchor="middle"><text x="113" y="24">Intraspecific (same species)</text><text x="347" y="24">Interspecific (different species)</text></g></svg>`;
+
+/* ---- Gause paramecium ---- */
+(function(){const W=480,H=210,x0=44,y0=178;const L=(f)=>{let d='';for(let i=0;i<=60;i++){const x=x0+i/60*(W-x0-12);d+=(i?'L':'M')+x.toFixed(1)+' '+(y0-f(i/60)).toFixed(1)}return d};
+ const log=(K,r,t)=>K/(1+((K-4)/4)*Math.exp(-r*t*16));
+ const aur=t=>log(140,0.55,t),cau=t=>{const up=log(110,0.5,t);return t<.3?up:up*Math.max(0.04,1-(t-.3)*1.45)};
+ $('#gause').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grown together, Paramecium aurelia levels off high while Paramecium caudatum rises then crashes toward zero">
+ <line x1="${x0}" y1="${y0}" x2="${W-6}" y2="${y0}" stroke="var(--ink)" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="10" stroke="var(--ink)" stroke-width="2"/>
+ <path d="${L(aur)}" fill="none" stroke="var(--sea)" stroke-width="3.5" class="a-draw"/><path d="${L(cau)}" fill="none" stroke="var(--coral)" stroke-width="3.5" class="a-draw" style="animation-delay:.3s"/>
+ <g font-size="13" font-weight="700"><text x="${W-160}" y="30" style="fill:var(--sea)">P. aurelia (wins)</text><text x="${W-170}" y="${y0-12}" style="fill:var(--coral)">P. caudatum (excluded)</text></g>
+ <text x="${(W+x0)/2}" y="${H-6}" text-anchor="middle" font-size="13">days, grown in the same tank</text></svg>`;})();
+
+/* ---- warblers ---- */
+$('#warblers').innerHTML=`<svg viewBox="0 0 420 260" role="img" aria-label="A spruce tree divided into feeding zones used by different warbler species: the top, the outer middle branches, the inner trunk area, and the lower branches">
+<rect x="200" y="210" width="20" height="40" fill="color-mix(in srgb,var(--gold) 45%,#5a3a1a)"/>
+<polygon points="210,10 120,215 300,215" fill="color-mix(in srgb,var(--carb) 70%,#053)"/>
+<polygon points="210,10 178,80 242,80" fill="var(--gold)" opacity=".75"/>
+<polygon points="178,80 150,145 172,145 196,80" fill="var(--coral)" opacity=".75"/><polygon points="242,80 268,145 248,145 224,80" fill="var(--coral)" opacity=".75"/>
+<polygon points="196,80 172,145 248,145 224,80" fill="var(--prot)" opacity=".65"/>
+<polygon points="150,145 120,215 300,215 268,145" fill="var(--sea)" opacity=".6"/>
+<g font-size="13" font-weight="600"><text x="250" y="50">Cape May: treetop</text><text x="276" y="120">Blackburnian: outer middle</text><text x="10" y="120">Bay-breasted: inner middle</text><text x="306" y="190">Myrtle: lower</text></g>
+<g stroke="var(--ink)" stroke-width="1.2"><line x1="248" y1="46" x2="215" y2="52"/><line x1="274" y1="116" x2="258" y2="116"/><line x1="128" y1="116" x2="205" y2="116"/><line x1="304" y1="186" x2="270" y2="186"/></g></svg>`;
+
+/* ---- simple chain ---- */
+$('#chain').innerHTML=`<svg viewBox="0 0 470 110" role="img" aria-label="Food chain: grass to rabbit to fox to wolf, with arrows pointing toward the eater"><defs>${arrowDef('ca','var(--ink)')}</defs>
+${ico('grass',40,58,1)}${ico('rabbit',160,58,1)}${ico('fox',290,58,1)}${ico('wolf',420,58,1)}
+<g stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ca)"><line x1="66" y1="58" x2="128" y2="58"/><line x1="186" y1="58" x2="250" y2="58"/><line x1="320" y1="58" x2="388" y2="58"/></g>
+<g font-size="12" text-anchor="middle" style="fill:var(--mut)"><text x="40" y="100">level 1</text><text x="160" y="100">level 2</text><text x="290" y="100">level 3</text><text x="420" y="100">level 4</text></g></svg>`;
+
+/* ---- interactive food web ---- */
+(function(){
+ const N={grass:['Grass',140,330,'grass','Producer (level 1). Makes its own food by photosynthesis.'],bush:['Berry bush',420,330,'bush','Producer (level 1).'],
+  hopper:['Grasshopper',90,225,'hopper','Primary consumer, herbivore (level 2).'],rabbit:['Rabbit',250,225,'rabbit','Primary consumer, herbivore (level 2).'],mouse:['Mouse',420,225,'mouse','Omnivore: eats seeds and berries (level 2) and insects (level 3).'],deer:['Deer',600,225,'deer','Primary consumer, herbivore (level 2).'],
+  frog:['Frog',90,120,'frog','Secondary consumer, carnivore (level 3).'],snake:['Snake',260,120,'snake','Carnivore: level 3 or 4 depending on what it eats.'],fox:['Fox',460,120,'fox','Omnivore: berries (level 2) and rabbits or mice (level 3).'],
+  hawk:['Hawk',230,30,'hawk','Top carnivore (apex predator here).'],wolf:['Wolf',590,30,'wolf','Top carnivore (apex predator here).'],mush:['Mushroom',690,330,'mush','Decomposer: breaks down every dead organism and returns nutrients to the soil.']};
+ const E=[['grass','hopper'],['grass','rabbit'],['grass','deer'],['grass','mouse'],['bush','mouse'],['bush','deer'],['bush','fox'],['hopper','frog'],['hopper','mouse'],['mouse','snake'],['mouse','fox'],['mouse','hawk'],['frog','snake'],['rabbit','fox'],['rabbit','hawk'],['rabbit','wolf'],['snake','hawk'],['deer','wolf'],['fox','wolf']];
+ let sel=null,gone=false;
+ const pt=(a,b)=>{const [,x1,y1]=N[a],[,x2,y2]=N[b];const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy);return [x1+dx/l*30,y1+dy/l*30,x2-dx/l*34,y2-dy/l*34]};
+ function draw(){
+  const eats=sel?E.filter(e=>e[1]===sel).map(e=>e[0]):[],eaten=sel?E.filter(e=>e[0]===sel).map(e=>e[1]):[];
+  let s=`<svg viewBox="0 0 760 380" role="img" aria-label="Meadow food web with twelve organisms; tap one to highlight its food and its predators"><defs>${arrowDef('wa','var(--mut)')}${arrowDef('wg','var(--ok)')}${arrowDef('wo','var(--coral)')}</defs>`;
+  s+=`<g font-size="12" style="fill:var(--mut)"><text x="8" y="334">Level 1</text><text x="8" y="229">Level 2</text><text x="8" y="124">Level 3</text><text x="8" y="34">Level 4</text></g>`;
+  E.forEach(([a,b])=>{const [x1,y1,x2,y2]=pt(a,b);let col='var(--mut)',m='wa',w=1.6,op=sel?.18:.7;
+    if(sel&&b===sel){col='var(--ok)';m='wg';w=3;op=1}if(sel&&a===sel){col='var(--coral)';m='wo';w=3;op=1}
+    if(gone&&sel&&(a===sel||b===sel)){op=.25;}
+    s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" opacity="${op}" marker-end="url(#${m})" ${gone&&sel&&(a===sel||b===sel)?'stroke-dasharray="5 5"':''}/>`});
+  s+=`<path d="M650 330 q-120 -40 -240 -40" fill="none" stroke="var(--mut)" stroke-dasharray="3 5" opacity=".6"/><text x="560" y="300" font-size="12" style="fill:var(--mut)">dead matter from every level</text>`;
+  for(const k in N){const [n,x,y,ic]=N[k];const on=k===sel,hi=eats.includes(k)||eaten.includes(k);
+    const ring=on?(gone?'var(--bad)':'var(--sea)'):eats.includes(k)?'var(--ok)':eaten.includes(k)?'var(--coral)':'var(--line)';
+    s+=`<g class="wn" data-k="${k}" tabindex="0" role="button" aria-label="${n}" style="cursor:pointer;opacity:${gone&&on?.35:sel&&!on&&!hi?.45:1}"><circle cx="${x}" cy="${y}" r="29" fill="var(--bg)" stroke="${ring}" stroke-width="${on||hi?4:2}"/>${ico(ic,x,y+2,.75)}<text x="${x}" y="${y+46}" text-anchor="middle" font-size="13" font-weight="600">${n}</text>${gone&&on?`<line x1="${x-22}" y1="${y-22}" x2="${x+22}" y2="${y+22}" stroke="var(--bad)" stroke-width="4"/>`:''}</g>`}
+  $('#web').innerHTML=s+'</svg>';
+  const nm=k=>N[k][0].toLowerCase();
+  if(!sel){$('#webInfo').textContent='Tap any organism to start.';return}
+  const [n,,,,role]=N[sel];
+  if(!gone){$('#webInfo').innerHTML=`<b>${n}</b>: ${role} ${eats.length?`Eats ${eats.map(nm).join(', ')}.`:''} ${eaten.length?`Eaten by ${eaten.map(nm).join(', ')}.`:sel==='mush'?'':'Nothing here eats it.'}`;}
+  else{const lose=eaten.filter(k=>E.filter(e=>e[1]===k).length===1),hurt=eaten.filter(k=>!lose.includes(k));
+   $('#webInfo').innerHTML=`<b>Without the ${nm(sel)}:</b> `+(eats.length?`what it ate (${eats.map(nm).join(', ')}) will likely <b>increase</b> at first, with fewer being eaten. `:'')+(hurt.length?`Its predators (${hurt.map(nm).join(', ')}) lose a food source and may <b>decrease</b> or switch to other prey. `:'')+(lose.length?`The ${lose.map(nm).join(', ')} relied on it alone and would <b>crash</b>. `:'')+(sel==='grass'||sel==='bush'?'Losing a producer cuts energy for the whole web above it (bottom-up effect).':'');}
+ }
+ $('#web').addEventListener('click',e=>{const g=e.target.closest('.wn');if(!g)return;sel=g.dataset.k;gone=false;draw()});
+ $('#web').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.wn');if(!g)return;e.preventDefault();sel=g.dataset.k;gone=false;draw()});
+ $('#webGone').addEventListener('click',()=>{if(!sel){$('#webInfo').textContent='Tap an organism first, then press this.';return}gone=true;draw()});
+ $('#webReset').addEventListener('click',()=>{sel=null;gone=false;draw()});
+ draw();})();
+
+/* ---- energy pyramid ---- */
+(function(){const L=[['Producers','grass',10000,'var(--carb)'],['Primary consumers','rabbit',1000,'color-mix(in srgb,var(--gold) 80%,var(--bg))'],['Secondary consumers','fox',100,'var(--coral)'],['Tertiary consumers','hawk',10,'var(--prot)']];
+ let s=`<svg viewBox="0 0 480 290" role="img" aria-label="Energy pyramid: producers 10,000 kcal, primary consumers 1,000, secondary 100, tertiary 10"><defs>${arrowDef('pa','var(--ink)')}</defs>`;
+ L.forEach(([n,ic,v,col],i)=>{const y=226-i*64,w=300-i*70,x=150-w/2+20;s+=`<g class="a-grow" style="--k:1.04;animation-delay:${i*.5}s"><polygon points="${x},${y+56} ${x+w},${y+56} ${x+w-35},${y} ${x+35},${y}" fill="${col}"/></g>${ico(ic,170,y+30,.65)}<text x="${330}" y="${y+26}" font-size="14" font-weight="700">${n}</text><text x="330" y="${y+44}" font-size="13" style="fill:var(--mut)">${v.toLocaleString()} kcal</text>`;
+  if(i<3)s+=`<path d="M300 ${y+18} q16 -18 0 -42" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#pa)"/><text x="310" y="${y+4}" font-size="11" style="fill:var(--mut)">×0.1</text>`});
+ $('#pyr').innerHTML=s+`<text x="10" y="20" font-size="13" style="fill:var(--mut)">energy available</text></svg>`;})();
+
+/* ---- where energy goes ---- */
+$('#loss').innerHTML=`<svg viewBox="0 0 460 200" role="img" aria-label="Of the energy a rabbit eats, about 10 percent becomes its body and is passed on, most is used for life processes and lost as heat, and some leaves as waste">
+<defs>${arrowDef('la','var(--ink)')}${arrowDef('lh','var(--coral)')}${arrowDef('lg','var(--carb)')}${arrowDef('lw','color-mix(in srgb,var(--gold) 50%,#5a3a1a)')}</defs>
+${ico('grass',40,110,1)}<line x1="70" y1="110" x2="160" y2="110" stroke="var(--carb)" stroke-width="8" class="wflow" marker-end="url(#lg)"/><text x="80" y="96" font-size="13">100% eaten</text>
+${ico('rabbit',210,110,1.6)}
+<line x1="250" y1="80" x2="330" y2="30" stroke="var(--coral)" stroke-width="7" class="wflow" marker-end="url(#lh)"/><text x="340" y="34" font-size="13" font-weight="700" style="fill:var(--coral)">life processes → heat</text>
+${heat(400,70,0)}${heat(420,72,.5)}${heat(440,70,1)}
+<line x1="250" y1="118" x2="370" y2="118" stroke="var(--carb)" stroke-width="3" class="wflow" marker-end="url(#lg)"/><text x="380" y="122" font-size="13" font-weight="700" style="fill:var(--carb)">~10% body → next level</text>
+<line x1="226" y1="140" x2="290" y2="180" stroke="color-mix(in srgb,var(--gold) 50%,#5a3a1a)" stroke-width="5" class="wflow" marker-end="url(#lw)"/><text x="300" y="186" font-size="13" font-weight="700">waste → decomposers</text></svg>`;
+
+/* ---- energy calculator ---- */
+(function(){const names=['Producers','Primary consumers','Secondary consumers','Tertiary consumers','Quaternary consumers'];
+ const up=()=>{const v=parseFloat(($('#enIn').value||'').replace(/,/g,''));if(!(v>0)){$('#enOut').innerHTML='<p class="small">Type a positive number.</p>';return}
+  const mx=v;$('#enOut').innerHTML=names.map((n,i)=>{const e=v*Math.pow(.1,i);const pc=Math.max(2,Math.sqrt(e/mx)*100);return `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${n}</span><b>${(+e.toPrecision(4)).toLocaleString()} kcal</b></div><div style="height:12px;border-radius:6px;background:var(--panel)"><div style="height:100%;width:${pc}%;border-radius:6px;background:var(--sea);transition:width .4s"></div></div></div>`}).join('')};
+ $('#enIn').addEventListener('input',up);up();})();
+
+/* ---- bottom-up vs top-down ---- */
+$('#updown').innerHTML=`<svg viewBox="0 0 460 220" role="img" aria-label="Bottom-up control pushes up from producers; top-down control pushes down from predators">
+<defs>${arrowDef('ua','var(--carb)')}${arrowDef('da','var(--coral)')}</defs>
+${[['wolf',40],['elk',100],['willow',160]].map(([k,y])=>`<rect x="150" y="${y-24}" width="160" height="48" rx="12" fill="var(--panel)" stroke="var(--line)"/>${ico(k,230,y,.8)}`).join('')}
+<line x1="110" y1="190" x2="110" y2="30" stroke="var(--carb)" stroke-width="6" class="wflow" marker-end="url(#ua)"/><text x="100" y="214" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--carb)">bottom-up</text>
+<line x1="350" y1="20" x2="350" y2="180" stroke="var(--coral)" stroke-width="6" class="wflow" marker-end="url(#da)"/><text x="350" y="208" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--coral)">top-down</text>
+<g font-size="12" style="fill:var(--mut)"><text x="12" y="110">plants limit</text><text x="12" y="126">everything above</text><text x="372" y="100">predators limit</text><text x="372" y="116">the levels below</text></g></svg>`;
+
+/* ---- cascade tool ---- */
+(function(){const S={yel:{rows:[['wolf','Wolves'],['elk','Elk'],['willow','Willows and aspens'],['otter','Beavers']],with:[70,40,75,60],without:[0,95,20,15],
+  tx:['With wolves back (since 1995): wolves hunt elk and keep them on the move, so riverside willows and aspens can regrow in many places, which helps beavers. Scientists still debate how strong the effect is, but it\'s the standard textbook example of top-down control.','Without wolves: elk numbers boom and they browse willows and young aspens heavily, so streamside plants decline and beavers lose food and building material.']},
+  kelp:{rows:[['otter','Sea otters'],['urchin','Sea urchins'],['kelp','Kelp forest'],['frog','Fish and other kelp species']],with:[65,25,85,80],without:[0,95,10,20],
+  tx:['With sea otters: otters eat urchins, keeping them in check, so kelp forests stay thick and shelter many fish. Otters are a keystone species because a few of them have a huge effect.','Without sea otters: urchins explode and graze the kelp down to bare "urchin barrens", and the fish that lived in the kelp disappear.']}};
+ let k='yel',off=false;
+ function draw(){const d=S[k],v=off?d.without:d.with;let s=`<svg viewBox="0 0 440 250" role="img" aria-label="Cascade bars showing how each level changes">`;
+  d.rows.forEach(([ic,n],i)=>{const y=14+i*58;s+=`<rect x="0" y="${y}" width="440" height="50" rx="10" fill="var(--panel)"/>${ico(ic,32,y+27,.7)}<text x="70" y="${y+20}" font-size="14" font-weight="700">${n}</text><rect x="70" y="${y+28}" width="340" height="12" rx="6" fill="color-mix(in srgb,var(--line) 70%,var(--bg))"/><rect x="70" y="${y+28}" width="${3.4*v[i]}" height="12" rx="6" fill="${v[i]>(off?d.with:d.without)[i]?'var(--ok)':'var(--bad)'}" style="transition:width .8s ease"/>`});
+  $('#cascade').innerHTML=s+'</svg>';$('#casText').textContent=d.tx[off?1:0];$('#casToggle').textContent=off?'Bring the top predator back':'Remove the top predator';}
+ document.querySelectorAll('[data-cas]').forEach(b=>b.addEventListener('click',()=>{k=b.dataset.cas;off=false;document.querySelectorAll('[data-cas]').forEach(x=>x.classList.toggle('go',x===b));draw()}));
+ $('#casToggle').addEventListener('click',()=>{off=!off;draw()});draw();})();
+
+/* ---- population simulator ---- */
+(function(){const W=480,H=260,x0=48,y0=224,T=60,YM=1000;
+ const sx=t=>x0+t/T*(W-x0-12),sy=n=>y0-Math.min(n,YM*1.08)/YM*(y0-14);
+ function draw(){const r=+$('#popR').value,K0=+$('#popK').value,sh=$('#popShift').checked;$('#popRv').textContent=r.toFixed(2);$('#popKv').textContent=K0;
+  const Kt=t=>sh&&t>=30?Math.round(K0*2/3):K0;let ne=10,nl=10,de='',dl='',dk='';
+  for(let i=0;i<=T*4;i++){const t=i/4;const K=Kt(t);
+    if(i){ne+=r*ne*.25;nl+=r*nl*(1-nl/K)*.25+(t>12?Math.sin(t*1.3)*K*.004:0);}
+    if(sy(ne)>14)de+=(de?'L':'M')+sx(t).toFixed(1)+' '+sy(ne).toFixed(1);
+    dl+=(i?'L':'M')+sx(t).toFixed(1)+' '+sy(nl).toFixed(1);dk+=(i?'L':'M')+sx(t).toFixed(1)+' '+sy(K).toFixed(1);}
+  $('#popGraph').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Population graph: exponential J curve and logistic S curve leveling at carrying capacity ${K0}">
+  <line x1="${x0}" y1="${y0}" x2="${W-6}" y2="${y0}" stroke="var(--ink)" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="8" stroke="var(--ink)" stroke-width="2"/>
+  ${[0,250,500,750,1000].map(v=>`<text x="${x0-6}" y="${sy(v)+4}" font-size="11" text-anchor="end">${v}</text>`).join('')}${[0,20,40,60].map(v=>`<text x="${sx(v)}" y="${y0+16}" font-size="11" text-anchor="middle">${v}</text>`).join('')}
+  <path d="${dk}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 5"/><path d="${de}" fill="none" stroke="var(--carb)" stroke-width="3"/><path d="${dl}" fill="none" stroke="var(--coral)" stroke-width="3.5"/>
+  <text x="${W-14}" y="${sy(Kt(T))-6}" font-size="12" text-anchor="end" style="fill:var(--mut)">K = ${Kt(T)}</text>
+  <text x="${(W+x0)/2}" y="${H-4}" text-anchor="middle" font-size="12">time (years)</text></svg>`;}
+ ['popR','popK','popShift'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();})();
+
+/* ---- resistance vs resilience ---- */
+(function(){const W=480,H=240,x0=40,y0=200;const path=f=>{let d='';for(let i=0;i<=100;i++){const x=x0+i/100*(W-x0-10);d+=(i?'L':'M')+x.toFixed(1)+' '+(y0-f(i/100)).toFixed(1)}return d};
+ const dist=.3;const res=t=>t<dist?150:150-18*Math.exp(-(t-dist)*12)*(t>dist?1:0);
+ const resil=t=>t<dist?150:150-110*Math.exp(-(t-dist)*14);
+ const low=t=>t<dist?150:150-110*Math.min(1,(t-dist)*12)+Math.max(0,(t-dist-.08))*50;
+ $('#resil').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="After a disturbance, a resistant ecosystem barely dips, a resilient one dips deeply but recovers quickly, and a fragile one dips and recovers slowly">
+ <line x1="${x0}" y1="${y0}" x2="${W-6}" y2="${y0}" stroke="var(--ink)" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="10" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="${x0+dist*(W-x0-10)-3}" y="14" width="6" height="${y0-14}" fill="var(--bad)" opacity=".35"/><text x="${x0+dist*(W-x0-10)}" y="12" font-size="12" text-anchor="middle" style="fill:var(--bad)">disturbance (fire)</text>
+ <path d="${path(low)}" fill="none" stroke="var(--mut)" stroke-width="3" stroke-dasharray="6 5"/><path d="${path(resil)}" fill="none" stroke="var(--sea)" stroke-width="3.5" class="a-draw"/><path d="${path(res)}" fill="none" stroke="var(--coral)" stroke-width="3.5" class="a-draw" style="animation-delay:.3s"/>
+ <g font-size="13" font-weight="700"><text x="${W-150}" y="40" style="fill:var(--coral)">High resistance</text><text x="${W-200}" y="80" style="fill:var(--sea)">High resilience</text><text x="${W-200}" y="128" style="fill:var(--mut)">Low resilience (slow)</text></g>
+ <text x="${(W+x0)/2}" y="${H-12}" text-anchor="middle" font-size="12">time</text><text x="14" y="110" font-size="12" transform="rotate(-90 14 110)" text-anchor="middle">ecosystem health</text></svg>`;})();
+
+/* ================= ECOLOGY: practice test ================= */
+const Q=[
+{p:'Part 1: Levels, biomes and interactions'},
+{t:'mc',q:'All the bluegill fish, bass, algae and snails in a pond, but not the water or rocks, make up a…',o:['Population','Community','Ecosystem','Biome'],a:1,w:'Several species living together, living things only = community. Add the water and rocks and it becomes an ecosystem.'},
+{t:'mc',q:'Which list goes from smallest to largest?',o:['Organism, population, community, ecosystem, biome, biosphere','Population, organism, ecosystem, community, biosphere, biome','Organism, community, population, biome, ecosystem, biosphere','Biosphere, biome, ecosystem, community, population, organism'],a:0,keep:1,w:'Organism → population → community → ecosystem → biome → biosphere.'},
+{t:'sel',q:'Label each factor in a forest as biotic or abiotic.',it:[['Rainfall',1],['Fallen leaves',0],['Fungi on a log',0],['Soil pH',1],['Hours of sunlight',1]],opts:['Biotic','Abiotic'],w:'Fallen leaves were once alive, so they count as biotic.'},
+{t:'mc',q:'What is the main difference between a biome and an ecosystem?',o:['A biome has no abiotic factors','A biome is a large region defined by climate and typical organisms and can contain many ecosystems','An ecosystem is always larger than a biome','They mean exactly the same thing'],a:1,w:'Biomes are big climate regions (tundra, desert, rainforest). Many smaller ecosystems sit inside one biome.'},
+{t:'sel',q:'Match each relationship to its type.',it:[['Oxpecker birds eat ticks off a rhino; both benefit',0],['A remora fish rides a shark and eats scraps; the shark is unaffected',1],['A tapeworm lives in a dog\'s intestine',2],['A lion kills and eats a zebra',3],['Two oak trees shade each other out for sunlight',4]],opts:['Mutualism','Commensalism','Parasitism','Predation','Competition'],w:'Mutualism +/+, commensalism +/0, parasitism +/−, predation +/−, competition −/−.'},
+{t:'mc',q:'Two male elk battle for the chance to mate. This is…',o:['Interspecific competition','Intraspecific competition','Commensalism','Mutualism'],a:1,w:'Same species = intraspecific.'},
+{t:'mc',q:'On a hare and lynx graph, the lynx peaks always come a little after the hare peaks. Why?',o:['Lynx eat hares only in winter','Predators need time to reproduce after food becomes plentiful, so their numbers rise after the prey\'s','Hares eat lynx','The scientists counted lynx later each year'],a:1,w:'More prey → more predator births, but that takes time, so the predator curve lags behind.'},
+{p:'Part 2: Honors topics'},
+{t:'mc',q:'Two species of barnacles try to live in exactly the same spot on the same rocks, eating the same food. Over time one disappears from that spot. This illustrates…',o:['Resource partitioning','The competitive exclusion principle','Commensalism','Exponential growth'],a:1,w:'Two species can\'t occupy the same niche in the same place for long; one is excluded.'},
+{t:'mc',q:'Several lizard species live on one island. One hunts on the ground, one on tree trunks and one in high branches. This is…',o:['Competitive exclusion','Resource partitioning','A trophic cascade','Parasitism'],a:1,w:'Splitting the habitat or food lets similar species coexist: resource partitioning.'},
+{t:'mc',q:'Which best describes a species\' niche?',o:['Only the place where it lives','Its full role: what it eats, where and when it is active, and how it interacts with its environment','The number of individuals in its population','Its position in the biosphere'],a:1,w:'Habitat = address. Niche = job plus address plus all its needs.'},
+{t:'mc',q:'After a wildfire, Forest A loses almost none of its trees. Forest B loses most of its trees but regrows within a few years. Which statement is right?',o:['Forest A is more resilient; Forest B is more resistant','Forest A is more resistant; Forest B is more resilient','Both are equally resistant','Neither is resilient'],a:1,w:'Resistant = stays the same during a disturbance. Resilient = recovers quickly afterward.'},
+{t:'mc',q:'Removing a species with a small population causes huge changes across its ecosystem. That species is best called a…',o:['Producer','Keystone species','Invasive species','Pioneer species'],a:1,w:'A keystone species has an effect far larger than its numbers.'},
+{t:'sel',q:'Sort each limiting factor.',it:[['A virus spreads quickly through a crowded colony of bats',0],['A volcanic eruption buries a valley',1],['Owls catch more mice where mice are dense',0],['A late spring freeze kills young plants',1]],opts:['Density-dependent','Density-independent'],w:'Density-dependent factors get stronger with crowding; density-independent ones hit regardless.'},
+{p:'Part 3: Food webs and energy'},
+{t:'mc',q:'In a food chain, which way do the arrows point?',o:['From the eater to what it eats','From the food to the organism that eats it, in the direction energy flows','From the largest to the smallest animal','Toward the decomposer only'],a:1,keep:1,w:'Arrows show energy flow: food → eater.'},
+{t:'sel',q:'In the chain algae → zooplankton → small fish → heron, give each organism\'s trophic level.',it:[['Algae',0],['Zooplankton',1],['Small fish',2],['Heron',3]],opts:['Producer (1)','Primary consumer (2)','Secondary consumer (3)','Tertiary consumer (4)'],w:'Count from the producer.'},
+{t:'mc',q:'A bear eats berries, fish and insects. A bear is a(n)…',o:['Herbivore','Carnivore','Omnivore','Decomposer'],a:2,w:'Plants and animals → omnivore.'},
+{t:'mc',q:'What would be the most likely short-term effect of removing all the snakes from a food web where snakes eat mice?',o:['Mice would decrease','Mice would increase, then the plants the mice eat would decrease','Producers would increase immediately','Nothing would change'],a:1,w:'Less predation → more mice → more grazing on plants.'},
+{t:'mc',q:'Vultures eat animals that have already died. They are…',o:['Producers','Decomposers','Scavengers','Parasites'],a:2,w:'Scavengers eat dead animals they didn\'t kill; decomposers (fungi, bacteria) break dead matter down to nutrients.'},
+{t:'fill',q:'Producers in a grassland store 30,000 kcal of energy. Using the 10% rule, how much reaches each level?',b:[['Primary consumers (kcal)',['3000','3,000'],0.5],['Secondary consumers (kcal)',['300'],0.5],['Tertiary consumers (kcal)',['30'],0.5]],w:'30,000 × 0.1 = 3,000 → 300 → 30 kcal.'},
+{t:'fill',q:'A hawk population at the 4th trophic level gets 15 kcal. How much energy did the producers have?',b:[['Producers (kcal)',['15000','15,000'],0.5]],w:'Go down three levels: 15 × 10 × 10 × 10 = 15,000 kcal.'},
+{t:'mc',q:'Where does most of the energy go that is NOT passed to the next trophic level?',o:['It is destroyed','It is used for life processes and lost as heat, or left in waste and uneaten parts','It is recycled back to producers by decomposers','It is stored forever in the soil'],a:1,w:'Energy can\'t be destroyed; most leaves as heat from cellular respiration.'},
+{t:'mc',q:'Why do food chains rarely have more than 4 or 5 levels?',o:['There aren\'t enough species','So little energy remains at the top that it can\'t support another level','Predators refuse to eat each other','Decomposers take the energy first'],a:1,w:'Only ~10% passes up each step, so energy runs out.'},
+{t:'mc',q:'Which statement is true?',o:['Energy cycles; matter flows in one direction','Both energy and matter cycle','Energy flows in one direction and leaves as heat; matter cycles','Neither energy nor matter moves'],a:2,w:'Energy flows, matter cycles.'},
+{p:'Part 4: Control, cascades and populations'},
+{t:'mc',q:'After wolves were returned to Yellowstone, elk numbers dropped and streamside willows grew back in many areas. This is an example of…',o:['Bottom-up control','A trophic cascade from top-down control','Commensalism','Exponential growth'],a:1,w:'A top predator\'s effect spreading down several levels is a trophic cascade.'},
+{t:'mc',q:'A drought reduces grass growth, and later rabbit and fox populations fall. This is…',o:['Top-down control','Bottom-up control','Competitive exclusion','Resource partitioning'],a:1,w:'The producers limited the levels above: bottom-up.'},
+{t:'mc',q:'A population graph rises slowly, then quickly, then levels off and wobbles around 500. The value 500 is the…',o:['Growth rate','Carrying capacity','Exponential limit','Birth rate'],a:1,w:'Leveling off = carrying capacity (K).'},
+{t:'mc',q:'Which situation is most likely to produce exponential (J-shaped) growth?',o:['A deer herd in a forest that has reached its limit','Rabbits introduced to a new continent with plenty of food and no predators','A crowded fish tank','A population of wolves with little prey'],a:1,w:'J curves need unlimited resources and few limits, like a new arrival with no predators.'},
+{t:'mc',q:'Honors: a river is dammed and floods half of a meadow. What happens to the meadow mice?',o:['Their population size changes but K stays the same','K drops because the habitat shrank, so the population falls to a new, lower level','K rises because there is more water','Nothing, since floods are density-dependent'],a:1,w:'A change in the environment changes K. Ordinary ups and downs around K are population changes, not K changes.'},
+{t:'sel',q:'Which of these increase a population and which decrease it?',it:[['Births',0],['Immigration',0],['Deaths',1],['Emigration',1]],opts:['Increases it','Decreases it'],w:'Births and immigration add; deaths and emigration subtract.'},
+{p:'Part 5: Written response'},
+{t:'short',q:'Sea otters eat sea urchins, and urchins eat kelp. Predict what happens to urchins and kelp if otters are removed, and explain why sea otters are called a keystone species.',m:'Without otters, urchins are no longer eaten, so their population increases. More urchins graze the kelp, so the kelp forest declines (it can become an "urchin barren"), and fish that need kelp for shelter decline too. Otters are a keystone species because, even though there aren\'t many of them, removing them changes the whole ecosystem.',w:'Mention urchins up, kelp down, and the big effect from a small population.'},
+{t:'short',q:'Explain why there are far fewer hawks than mice in a meadow. Use the term "10% rule" and say where the rest of the energy goes.',m:'Only about 10% of the energy at one trophic level is passed to the next. Hawks are higher up the food chain than mice, so far less energy is available to them, which supports fewer individuals. The other ~90% at each level is used for life processes (cellular respiration) and lost as heat, or stays in waste and uneaten parts.',w:'Key ideas: 10% passes up; 90% used for life processes, lost as heat or in waste.'},
+{t:'short',q:'Honors: Describe the difference between a change in population size and a change in carrying capacity, with an example of each.',m:'Population size changes all the time as births, deaths, immigration and emigration shift; a population can bob above and below K while K stays the same (for example, a deer herd going from 480 to 520 in a good year). Carrying capacity changes only when the environment\'s resources change, such as a fire destroying habitat (K drops) or a new food source appearing (K rises).',w:'Population = the number of organisms; K = the limit the environment sets.'}
+];
+const ECO=[];
+const GSYS='You are a friendly, accurate biology tutor for a 9th-grade honors student reviewing the ecology (interdependent relationships) unit. The unit covers: levels of organization (organism, population, community, ecosystem, biome, biosphere), biotic and abiotic factors, biomes vs ecosystems, predator-prey cycles and the predator lag, competition (intraspecific and interspecific), symbiosis (mutualism +/+, commensalism +/0, parasitism +/-), producers and consumers (herbivore, carnivore, omnivore, scavenger, decomposer), food chains and webs with arrows pointing from food to eater, trophic levels, the 10% rule with calculations and where lost energy goes (life processes, heat, waste), energy flows while matter cycles, bottom-up vs top-down control, trophic cascades, apex predators, population growth (exponential J and logistic S curves), carrying capacity and how it differs from a change in population size, limiting factors. Honors topics: niche, competitive exclusion, resource partitioning, density-dependent vs density-independent factors, keystone species, resistance vs resilience. Use plain words and the class terms. Keep answers short unless asked for more.';
+const TOPICS=['Levels of organization, biomes vs ecosystems, biotic vs abiotic','Predation and the predator-prey lag','Competition: intraspecific and interspecific','Symbiosis: mutualism, commensalism, parasitism','Honors: niche, competitive exclusion, resource partitioning','Producers, consumers, scavengers and decomposers','Food chains, food webs and trophic levels','The 10% rule calculations and where energy is lost','Energy flow vs matter cycling','Bottom-up and top-down control, trophic cascades, apex predators','Honors: keystone species','Exponential and logistic growth, carrying capacity','Honors: change in population size vs change in carrying capacity','Limiting factors, density-dependent and density-independent','Honors: resistance vs resilience','Reading ecology graphs and data'];
+const UKEY='unlStats-ecology';
+const VIEWS=['review','test','sources'];
+
+/* ---------- open in about:blank ---------- */
+(function(){let top=true;try{top=window.top===window.self}catch(e){top=false}if(!top)return;
+const b=document.createElement('button');b.type='button';b.className='abl';b.textContent='Open in about:blank';b.title='Open this guide in a new about:blank tab';
+b.addEventListener('click',()=>{const w=window.open('about:blank','_blank');if(!w)return;const u=location.href.split('#')[0].replace(/"/g,'%22');const t=document.title.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;');
+w.document.open();w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+t+'</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}iframe{border:0;width:100%;height:100%;display:block}</style></head><body><iframe src="'+u+'" allow="microphone; clipboard-write"></iframe></body></html>');w.document.close();});
+document.body.appendChild(b);})();
+
+/* ---------- SMIL animations follow the reduced-motion setting ---------- */
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.smil svg').forEach(v=>{try{v.pauseAnimations();v.setCurrentTime(+(v.dataset.still||0))}catch(e){}});
+
+const SEQ=[0,2,1,3,3,0,2,1,1,3,0,2,2,1,0,3];
+function spread(list){let k=0;list.forEach(x=>{if(x.t!=='mc')return;const t=SEQ[k++%SEQ.length]%x.o.length;if(x.keep||t===x.a)return;const o=x.o.slice();[o[t],o[x.a]]=[o[x.a],o[t]];x.o=o;x.a=t;});}
+spread(Q);spread(ECO);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const state={};
+function render(list,host,prefix){
+  let n=0;
+  host.innerHTML=list.map((x,i)=>{
+    if(x.p)return `<h3 class="part">${x.p}</h3>`;
+    n++;const id=prefix+i;let body='';
+    if(x.fig==='mem')body+=`<div class="memwrap">${membrane('num')}</div><p class="swipe">Swipe the diagram sideways to see every number.</p>`;
+    if(x.fig==='veg2')body+=`<div class="scroll"><table><thead><tr><th>Sucrose (M)</th><th>0</th><th>0.2</th><th>0.4</th><th>0.6</th><th>0.8</th></tr></thead><tbody><tr><td>% change in mass</td><td>+15</td><td>+5</td><td>−5</td><td>−13</td><td>−20</td></tr></tbody></table></div>`;
+    if(x.t==='mc')body+=`<div class="opts">${x.o.map((o,j)=>`<label><input type="radio" name="${id}" value="${j}"><span>${o}</span></label>`).join('')}</div>`;
+    if(x.t==='sel')body+=x.it.map(([l],j)=>`<div class="row"><span>${l}</span><select id="${id}_${j}" aria-label="${esc(l)}"><option value="">Choose…</option>${x.opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+    if(x.t==='fill')body+=x.b.map(([l],j)=>`<div class="row"><label for="${id}_${j}">${l}</label><input type="text" id="${id}_${j}" autocomplete="off" spellcheck="false"></div>`).join('');
+    if(x.t==='short')body+=`<textarea class="ans" id="${id}_t" rows="3" aria-label="Your answer" placeholder="Write your answer here first"></textarea>`;
+    const btn=(x.t==='short'?`<button type="button" class="go" data-r="${id}">Reveal model answer</button>`:`<button type="button" class="go" data-c="${id}">Check</button><button type="button" data-s="${id}">Show answer</button>`)+`<button type="button" class="ai" data-ai="${id}">Explain with Gemini</button>`;
+    const fb=x.t==='short'?`<div class="fb" id="${id}_fb"><b>Model answer:</b> ${x.m}${x.fig==='veg2ans'?`<div class="fig" style="min-height:240px;margin-top:10px"><svg id="${id}_svg"></svg></div>`:''}<div class="acts"><button type="button" data-y="${id}">I got it</button><button type="button" data-no="${id}">Not yet</button></div></div>`:`<div class="fb" id="${id}_fb"></div>`;
+    return `<div class="q" id="${id}"><p class="qt"><span class="n">${n}.</span>${x.q}</p>${body}<div class="acts">${btn}</div>${fb}<div class="aiout" id="${id}_ai" aria-live="polite"></div></div>`;
+  }).join('');
+  list.forEach((x,i)=>{if(x.fig==='veg2ans')vegChart(document.getElementById(prefix+i+'_svg'),[[0,15],[0.2,5],[0.4,-5],[0.6,-13],[0.8,-20]]);});
+}
+const ALL={};
+function maxPts(x){return x.t==='sel'?x.it.length:x.t==='fill'?x.b.length:1}
+const num=v=>{const m=v.replace(/,/g,'').match(/^\+?(-?\d*\.?\d+)/);return m?parseFloat(m[1]):NaN};
+function answered(x,id){if(x.t==='mc')return !!document.querySelector(`input[name="${id}"]:checked`);
+  const n=x.t==='sel'?x.it.length:x.b.length;for(let j=0;j<n;j++){const e=document.getElementById(`${id}_${j}`);if(e&&e.value.trim()!=='')return true}return false}
+function grade(list,prefix,i,reveal){
+  const x=list[i],id=prefix+i,fb=document.getElementById(id+'_fb');let got=0,mx=maxPts(x),lines=[];
+  if(!reveal&&!answered(x,id)){fb.innerHTML='<span class="small">Pick or type an answer first, then press Check.</span>';fb.classList.add('show');return;}
+  if(x.t==='mc'){const c=document.querySelector(`input[name="${id}"]:checked`);
+    document.querySelectorAll(`input[name="${id}"]`).forEach(r=>{r.parentElement.classList.remove('right','wrong');if(+r.value===x.a)r.parentElement.classList.add('right');else if(r.checked)r.parentElement.classList.add('wrong')});
+    got=c&&+c.value===x.a?1:0;if(reveal)lines.push('Answer: '+x.o[x.a]);}
+  if(x.t==='sel')x.it.forEach(([l,a],j)=>{const s=document.getElementById(`${id}_${j}`);const ok=s.value!==''&&+s.value===a;got+=ok;s.classList.toggle('right',ok);s.classList.toggle('wrong',!ok);if(!ok)lines.push(`${l}: <b>${x.opts[a]}</b>`)});
+  if(x.t==='fill')x.b.forEach(([l,acc,tol],j)=>{const s=document.getElementById(`${id}_${j}`);const v=s.value.trim().toLowerCase().replace(/\s+/g,' ');const ok=v!==''&&(acc.includes(v)||(tol!=null&&Math.abs(num(v)-parseFloat(acc[0]))<=tol+1e-9));got+=ok;s.classList.toggle('right',ok);s.classList.toggle('wrong',!ok);if(!ok)lines.push(`${l}: <b>${acc[0]}</b>`)});
+  let note='';const prev=state[id];
+  if(reveal){if(!prev)state[id]={got:0,mx,seen:true};}
+  else if(prev&&prev.seen)note='<br><span class="small">You looked at the answer first, so this one stays at 0 points. Try it fresh after a Reset.</span>';
+  else state[id]={got,mx};
+  const checked=!reveal||(prev&&!prev.seen);const g=reveal?(prev?prev.got:0):got;
+  const tag=g===mx?'<span class="tag ok">Correct</span>':`<span class="tag no">${g} of ${mx}</span>`;
+  fb.innerHTML=(checked?tag+note+'<br>':'')+(lines.length?lines.join('<br>')+'<br>':'')+x.w;fb.classList.add('show');tally();
+}
+function tally(){let g=0,m=0;for(const k in state){if(k.startsWith('t')){g+=state[k].got;m+=state[k].mx}}
+  const tot=Q.filter(x=>!x.p).reduce((a,x)=>a+maxPts(x),0);
+  $('#score').textContent=`${g} / ${m} points checked · ${tot} total`;$('#meterI').style.width=(m?g/m*100:0)+'%';}
+function wire(list,host,prefix){
+  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    const idx=id=>+id.slice(prefix.length);
+    if(d.c&&d.c.startsWith(prefix))grade(list,prefix,idx(d.c),false);
+    if(d.s&&d.s.startsWith(prefix))grade(list,prefix,idx(d.s),true);
+    if(d.r&&d.r.startsWith(prefix)){document.getElementById(d.r+'_fb').classList.add('show');}
+    if(d.y&&d.y.startsWith(prefix)){state[d.y]={got:1,mx:1};b.textContent='Marked correct';b.nextElementSibling.textContent='Not yet';tally();}
+    if(d.no&&d.no.startsWith(prefix)){state[d.no]={got:0,mx:1};b.textContent='Marked to review';b.previousElementSibling.textContent='I got it';tally();}
+  });
+}
+render(Q,$('#quiz'),'t');wire(Q,$('#quiz'),'t');
+if($('#ecoQuiz')){render(ECO,$('#ecoQuiz'),'e');wire(ECO,$('#ecoQuiz'),'e');}
+tally();
+$('#showAll').addEventListener('click',()=>{Q.forEach((x,i)=>{if(x.p)return;if(x.t==='short')document.getElementById('t'+i+'_fb').classList.add('show');else grade(Q,'t',i,true)})});
+$('#reset').addEventListener('click',()=>{for(const k in state)if(k.startsWith('t'))delete state[k];render(Q,$('#quiz'),'t');tally();window.scrollTo(0,0)});
+
+
+/* ---------- Gemini: explanations and unlimited practice ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return store.m[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){store.m[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete store.m[k]}},m:{}};
+const gemModel=()=>((store.get('gemModel')||$('#gemModel').value||'gemini-3.5-flash-lite').trim().replace(/[^a-z0-9.\-]/gi,''))||'gemini-3.5-flash-lite';
+async function gem(prompt,json){
+  const k=(store.get('gemKey')||'').trim();if(!k)throw new Error('NOKEY');
+  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gemModel()}:generateContent?key=${encodeURIComponent(k)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({systemInstruction:{parts:[{text:GSYS}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:json?1:0.4,maxOutputTokens:1200},json?{responseMimeType:'application/json'}:{})})})}
+  catch(e){throw new Error('NET')}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('Gemini answered with error '+r.status));
+  const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('Gemini sent back an empty answer. Try again.');return t;}
+function gemErr(e){const m=e.message;
+  if(m==='NOKEY')return 'Add your Gemini API key in <a href="#aiset" data-open-ai>Gemini settings</a> at the bottom of the page first.';
+  if(m==='NET')return "Couldn't reach Gemini. Check your internet connection. If you're viewing this page inside Claude, open the downloaded file in your web browser instead, because Claude's viewer blocks outside connections.";
+  return 'Gemini error: '+esc(m);}
+function md(t){const lines=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').split('\n');let o='',inL=false;
+  for(const l of lines){const m=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);if(m){if(!inL){o+='<ul class="tight">';inL=true}o+=`<li>${m[1]}</li>`}else{if(inL){o+='</ul>';inL=false}if(l.trim())o+=`<p style="margin:.2em 0 .5em">${l}</p>`}}
+  return o+(inL?'</ul>':'');}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+function studentAnswer(x,id){
+  if(x.t==='mc'){const c=document.querySelector(`input[name="${id}"]:checked`);return c?plain(x.o[+c.value]):'(no answer yet)'}
+  if(x.t==='sel')return x.it.map(([l],j)=>{const e=document.getElementById(`${id}_${j}`);return plain(l)+' → '+(e&&e.value!==''?plain(x.opts[+e.value]):'(blank)')}).join('; ');
+  if(x.t==='fill')return x.b.map(([l],j)=>{const e=document.getElementById(`${id}_${j}`);return plain(l)+' → '+((e&&e.value.trim())||'(blank)')}).join('; ');
+  const e=document.getElementById(id+'_t');return (e&&e.value.trim())||'(no answer yet)';}
+function correctAnswer(x){
+  if(x.t==='mc')return plain(x.o[x.a]);
+  if(x.t==='sel')return x.it.map(([l,a])=>plain(l)+' → '+plain(x.opts[a])).join('; ');
+  if(x.t==='fill')return x.b.map(([l,acc])=>plain(l)+' → '+acc[0]).join('; ');
+  return plain(x.m);}
+async function explain(list,id,out){
+  const x=list[+id.slice(1)];out.classList.add('show');out.innerHTML='<span class="small">Asking Gemini…</span>';
+  const opts=x.t==='mc'?'\nOptions: '+x.o.map((o,i)=>String.fromCharCode(65+i)+') '+plain(o)).join(' | '):'';
+  const prompt=`Explain this practice test question to the student.\nQuestion: ${plain(x.q)}${opts}\nCorrect answer: ${correctAnswer(x)}\nStudent's answer: ${studentAnswer(x,id)}\nTeacher's note: ${plain(x.w||'')}\nSay whether the student's answer is right (if they gave one), explain why the correct answer is correct and why a likely wrong choice is wrong, and end with a one-line memory tip. Under 150 words.`;
+  try{const t=await gem(prompt,false);out.innerHTML='<span class="who">Gemini</span>'+md(t)}catch(e){out.innerHTML=gemErr(e)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(b){const id=b.dataset.ai,list=id[0]==='t'?Q:ECO;explain(list,id,document.getElementById(id+'_ai'));return}
+  const o=e.target.closest('[data-open-ai]');if(o){e.preventDefault();$('#aiset').open=true;$('#aiset').scrollIntoView({behavior:'smooth',block:'center'});$('#gemKey').focus()}});
+/* settings */
+(function(){const st=$('#gemStat');const show=()=>{st.textContent=store.get('gemKey')?'A key is saved in this browser.':'No key saved yet.'};
+  if(store.get('gemModel'))$('#gemModel').value=store.get('gemModel');show();
+  $('#gemSave').addEventListener('click',()=>{const k=$('#gemKey').value.trim();if(k)store.set('gemKey',k);store.set('gemModel',gemModel());$('#gemKey').value='';st.textContent=k?'Saved. The Gemini buttons are ready.':(store.get('gemKey')?'Model saved.':'Paste a key first.')});
+  $('#gemForget').addEventListener('click',()=>{store.del('gemKey');$('#gemKey').value='';st.textContent='Key removed from this browser.'});})();
+/* unlimited, adaptive */
+const LEVELS=['easy (recall a fact or term)','medium (apply the idea to a new example)','hard (multi-step reasoning, a data or percent problem, or a tricky distractor)'];
+let U=JSON.parse(store.get(UKEY)||'null')||{t:TOPICS.map(()=>({r:0,n:0})),lvl:1,streak:0,recent:[]};
+if(!U.t||U.t.length!==TOPICS.length)U.t=TOPICS.map(()=>({r:0,n:0}));
+const saveU=()=>store.set(UKEY,JSON.stringify(U));
+$('#unlTopic').innerHTML='<option value="-1">All topics, adaptive (recommended)</option>'+TOPICS.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
+function pickTopic(){const sel=+$('#unlTopic').value;if(sel>=0)return sel;
+  const w=U.t.map(({r,n})=>{const miss=n-r;return Math.max(.4,1+miss*1.5-r*.4)+(n===0?1:0)});const tot=w.reduce((a,b)=>a+b,0);let x=Math.random()*tot;
+  for(let i=0;i<w.length;i++){x-=w[i];if(x<=0)return i}return w.length-1;}
+function unlStatus(){const r=U.t.reduce((a,b)=>a+b.r,0),n=U.t.reduce((a,b)=>a+b.n,0);
+  $('#unlStat').textContent=`${r} right out of ${n} so far · level: ${['easy','medium','hard'][U.lvl]}`+(U.streak>1?` · streak ${U.streak}`:'');
+  $('#unlMast').innerHTML=TOPICS.map((t,i)=>{const {r,n}=U.t[i];const p=n?Math.round(r/n*100):0;return `<span>${esc(t)}</span><i><b style="width:${p}%"></b></i><span>${n?p+'%':'new'}</span>`}).join('');}
+unlStatus();
+function parseQ(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');const o=JSON.parse(t.slice(a,b+1));
+  if(typeof o.question!=='string'||!Array.isArray(o.options)||o.options.length!==4||!o.options.every(v=>typeof v==='string'))throw new Error('Gemini sent a question in the wrong format. Press New question to try again.');
+  const ans=+o.answer;if(!(ans>=0&&ans<=3))throw new Error('Gemini sent a question without a clear answer. Press New question to try again.');
+  const idx=[0,1,2,3].sort(()=>Math.random()-.5);return {q:o.question,o:idx.map(i=>o.options[i]),a:idx.indexOf(ans),w:String(o.explanation||'')}}
+let cur=null,busy=false;
+async function newQ(){if(busy)return;busy=true;const host=$('#unlQ');const ti=pickTopic(),lv=U.lvl;host.innerHTML='<p class="small">Gemini is writing a question…</p>';
+  const prompt=`Write ONE new multiple-choice question for the unit.\nTopic: ${TOPICS[ti]}\nDifficulty: ${LEVELS[lv]}\nRules: exactly 4 options, exactly one correct, plausible wrong options based on common mix-ups, facts must be accurate for a high school biology class, no "all of the above". Make it different from these recent questions: ${U.recent.slice(-12).join(' || ')||'none'}.\nReturn only JSON in this shape: {"question":"...","options":["...","...","...","..."],"answer":0,"explanation":"2 or 3 sentences on why the answer is right"}`;
+  try{cur=Object.assign(parseQ(await gem(prompt,true)),{ti,lv,done:false});U.recent.push(cur.q.slice(0,90));U.recent=U.recent.slice(-20);saveU();
+    host.innerHTML=`<div class="q" id="uq"><p class="small" style="margin:0 0 4px">${esc(TOPICS[ti])} · ${['easy','medium','hard'][lv]}</p><p class="qt">${esc(cur.q)}</p><div class="opts">${cur.o.map((o,j)=>`<label><input type="radio" name="uq" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div>
+    <div class="acts"><button type="button" class="go" id="uqCheck">Check</button><button type="button" class="ai" id="uqMore">Explain more</button><button type="button" id="uqNext">Next question</button></div><div class="fb" id="uqFb"></div><div class="aiout" id="uqAi" aria-live="polite"></div></div>`;}
+  catch(e){host.innerHTML='<div class="fb show">'+gemErr(e)+'</div>'}busy=false;}
+$('#unlNew').addEventListener('click',newQ);
+$('#unlReset').addEventListener('click',()=>{U={t:TOPICS.map(()=>({r:0,n:0})),lvl:1,streak:0,recent:[]};saveU();unlStatus()});
+$('#unlQ').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!cur)return;const fb=$('#uqFb');
+  if(b.id==='uqNext')return newQ();
+  if(b.id==='uqCheck'){const c=document.querySelector('input[name="uq"]:checked');if(!c){fb.innerHTML='<span class="small">Pick an answer first, then press Check.</span>';fb.classList.add('show');return}
+    const ok=+c.value===cur.a;document.querySelectorAll('input[name="uq"]').forEach(r=>{r.parentElement.classList.remove('right','wrong');if(+r.value===cur.a)r.parentElement.classList.add('right');else if(r.checked)r.parentElement.classList.add('wrong')});
+    if(!cur.done){cur.done=true;const t=U.t[cur.ti];t.n++;if(ok){t.r++;U.streak++;if(U.streak>=2&&U.lvl<2){U.lvl++;U.streak=0}}else{U.streak=0;if(U.lvl>0)U.lvl--}saveU();unlStatus()}
+    fb.innerHTML=(ok?'<span class="tag ok">Correct</span>':'<span class="tag no">Not quite</span> The answer is <b>'+esc(cur.o[cur.a])+'</b>.')+'<br>'+esc(cur.w);fb.classList.add('show');}
+  if(b.id==='uqMore'){const out=$('#uqAi');out.classList.add('show');out.innerHTML='<span class="small">Asking Gemini…</span>';const c=document.querySelector('input[name="uq"]:checked');
+    try{out.innerHTML='<span class="who">Gemini</span>'+md(await gem(`Explain this question more fully to the student.\nQuestion: ${cur.q}\nOptions: ${cur.o.map((o,i)=>String.fromCharCode(65+i)+') '+o).join(' | ')}\nCorrect answer: ${cur.o[cur.a]}\nStudent's answer: ${c?cur.o[+c.value]:'(none yet)'}\nExplain why the right answer is right and why each wrong option is wrong, then give a one-line memory tip. Under 170 words.`,false))}catch(err){out.innerHTML=gemErr(err)}}});
+
+
+/* ---------- phone tables: label each cell from its column heading ---------- */
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(!c.dataset.l)c.dataset.l=h[i]||''}))});
+
+/* ---------- views ---------- */
+const views=VIEWS;
+function show(){const h=location.hash.slice(1);const v=views.includes(h)?h:'review';
+  views.forEach(k=>document.getElementById('v-'+k).classList.toggle('on',k===v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+document.querySelectorAll('nav.tabs a').forEach(a=>a.addEventListener('click',()=>setTimeout(show)));
+window.addEventListener('hashchange',show);show();
+
+
+/* ---------- light / dark switch (remembered across the site) ---------- */
+(function(){const b=document.createElement('button');b.type='button';b.className='thm';
+ const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ const lab=()=>{b.textContent=eff()==='dark'?'Light mode':'Dark mode'};lab();
+ b.addEventListener('click',()=>{const n=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('bioTheme',n)}catch(e){}lab();});
+ document.body.appendChild(b);})();
+
+}
+</script>
+</body>
+</html>
