@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Background options for the review site</title>
+<meta name="claude:search" content="A preview page that compares four animated background effects for a study site: drifting science symbols, falling genetic code letters, soft glowing cells with bubbles, and a molecule web. Buttons switch between them behind a mock grid of unit cards, with a light and dark mode toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f6f8,#0f1316);--surface:light-dark(#ffffff,#171c21);--ink:light-dark(#14181c,#e8ecef);
+  --muted:light-dark(#5b6670,#98a3ad);--rule:light-dark(#dfe4e9,#262d34);--accent:light-dark(#0f766e,#2dd4bf);
+  /* background colours */
+  --fx-a:light-dark(rgb(15 118 110),rgb(45 212 191));--fx-b:light-dark(rgb(109 40 217),rgb(167 139 250));--fx-c:light-dark(rgb(180 83 9),rgb(251 191 36))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;min-height:100vh}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:clamp(26px,4vw,36px);margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 20px}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.picker button,.tog{font:600 14px Lexend,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--rule);
+  background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--ink);cursor:pointer}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.desc{min-height:3em;color:var(--muted);margin:0 0 22px;max-width:70ch}
+.tog{position:fixed;top:14px;right:14px;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{border-radius:16px;overflow:hidden;border:1px solid var(--rule);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;font-size:42px;color:#fff}
+.card div.t{padding:12px 14px 14px}.card b{display:block}.card span{color:var(--muted);font-size:14px}
+.note{margin-top:26px;padding:14px 16px;border-radius:12px;border:1px solid var(--rule);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--muted);font-size:14.5px}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="tog" id="tog" type="button">Dark mode</button>
+<div class="wrap">
+  <h1>Background options</h1>
+  <p class="sub">Tap an option to see it behind a mock of the unit menu. Move the mouse or scroll to see how each one reacts.</p>
+  <div class="picker" id="picker">
+    <button type="button" data-fx="drift" aria-pressed="true">1. Science symbols</button>
+    <button type="button" data-fx="code">2. Genetic code rain</button>
+    <button type="button" data-fx="glow">3. Cell glow</button>
+    <button type="button" data-fx="web">4. Molecule web</button>
+    <button type="button" data-fx="none">No background</button>
+  </div>
+  <p class="desc" id="desc"></p>
+  <div class="grid">
+    <div class="card"><div class="thumb" style="background:#0f766e">🧪</div><div class="t"><b>Unit 1: Science as a Process</b><span>Variables, hypotheses, graphing, error</span></div></div>
+    <div class="card"><div class="thumb" style="background:#15803d">🌿</div><div class="t"><b>Unit 2: Ecology</b><span>Food webs, energy, populations, biomes</span></div></div>
+    <div class="card"><div class="thumb" style="background:#b45309">🍎</div><div class="t"><b>Unit 3: Obtaining Nutrients</b><span>Macromolecules, enzymes, digestion</span></div></div>
+    <div class="card"><div class="thumb" style="background:#6d28d9">🫧</div><div class="t"><b>Unit 4: Cell Transport</b><span>Membrane, diffusion, osmosis, pumps</span></div></div>
+  </div>
+  <div class="note">This page is only a preview. Each option is drawn on one canvas behind the page, runs at most 30 frames a second, stops while the tab is in the background, and holds still for anyone whose device asks for less motion. The real site would get just the one you pick.</div>
+  <div style="height:120vh"></div>
+</div>
+<script>
+(() => {
+const DESC = {
+  drift: "Faint science symbols (DNA helix, atom, flask, cell, leaf, ring molecule, microscope, beaker) float slowly upward and turn. They shift with scrolling and drift out of the way of the mouse, like the rice grains on your home page.",
+  code: "Columns of DNA letters (A, T, G, C) with a few chemical symbols mixed in fall slowly, each column led by one brighter letter. It is Perch's cipher background, turned into genetic code.",
+  glow: "A few large, soft, colored glows drift like cells under a microscope while tiny bubbles rise and fade. It is Perch's ember background in cool lab colors, and the calmest of the four.",
+  web: "Small atoms drift and join with bond lines when they come near each other, forming and breaking molecules. The mouse gently pulls nearby atoms toward it.",
+  none: "The plain background, for comparison."
+};
+const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const FRAME = 1000 / 30, TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
+let W = 0, H = 0, mode = 'drift', raf = 0, last = 0, lastSy = scrollY, mouse = {x: -9999, y: -9999};
+let col = {};
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+function readColors(){
+  // light-dark() resolves on a real property, so read it from a probe element
+  const p = document.createElement('i'); document.body.appendChild(p);
+  const fb = isDark() ? {a: '45,212,191', b: '167,139,250', c: '251,191,36'} : {a: '15,118,110', b: '109,40,217', c: '180,83,9'};
+  for (const k of ['a', 'b', 'c']){ p.style.color = `var(--fx-${k})`; const m = (getComputedStyle(p).color || '').match(/\d+(\.\d+)?/g); col[k] = m && m.length >= 3 ? m.slice(0, 3).join(',') : fb[k]; }
+  p.remove();
+}
+const rgba = (k, a) => `rgba(${col[k]},${a.toFixed(3)})`;
+
+/* ---------- symbols, drawn as strokes in a 24x24 box centred on 0,0 ---------- */
+const SYM = {
+  dna(c){ c.beginPath(); for (let i = 0; i <= 20; i++){ const y = -12 + i * 1.2, x = Math.sin(i / 20 * TAU) * 6; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    for (let i = 0; i <= 20; i++){ const y = -12 + i * 1.2, x = -Math.sin(i / 20 * TAU) * 6; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    for (let i = 2; i < 20; i += 3){ const y = -12 + i * 1.2, x = Math.sin(i / 20 * TAU) * 6; c.moveTo(x, y); c.lineTo(-x, y); } c.stroke(); },
+  atom(c){ c.beginPath(); c.arc(0, 0, 1.8, 0, TAU); c.fill(); for (const r of [0, 1.05, 2.1]){ c.beginPath(); c.ellipse(0, 0, 11, 4, r, 0, TAU); c.stroke(); } },
+  flask(c){ c.beginPath(); c.moveTo(-3, -11); c.lineTo(-3, -4); c.lineTo(-9, 9); c.quadraticCurveTo(-9.5, 11, -7, 11); c.lineTo(7, 11); c.quadraticCurveTo(9.5, 11, 9, 9);
+    c.lineTo(3, -4); c.lineTo(3, -11); c.moveTo(-4.5, -11); c.lineTo(4.5, -11); c.moveTo(-6.2, 4); c.lineTo(6.2, 4); c.stroke(); },
+  cell(c){ c.beginPath(); c.ellipse(0, 0, 11, 9, 0, 0, TAU); c.stroke(); c.beginPath(); c.arc(1.5, -1, 3.5, 0, TAU); c.stroke(); c.beginPath(); c.arc(1.5, -1, 1.2, 0, TAU); c.fill();
+    c.beginPath(); c.ellipse(-5, 4, 2.5, 1.2, .5, 0, TAU); c.stroke(); },
+  leaf(c){ c.beginPath(); c.moveTo(0, 11); c.quadraticCurveTo(-11, 0, 0, -11); c.quadraticCurveTo(11, 0, 0, 11); c.moveTo(0, 12); c.lineTo(0, -8);
+    for (const y of [-4, 0, 4]){ c.moveTo(0, y + 2); c.lineTo(-4, y - 1); c.moveTo(0, y + 2); c.lineTo(4, y - 1); } c.stroke(); },
+  ring(c){ c.beginPath(); for (let i = 0; i <= 6; i++){ const a = i / 6 * TAU + Math.PI / 6, x = Math.cos(a) * 8, y = Math.sin(a) * 8; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke(); c.beginPath(); c.arc(0, 0, 4.5, 0, TAU); c.stroke(); c.beginPath(); c.moveTo(0, -8); c.lineTo(0, -12); c.stroke(); },
+  scope(c){ c.beginPath(); c.moveTo(-8, 11); c.lineTo(8, 11); c.moveTo(-2, 11); c.lineTo(-2, 7); c.moveTo(-6, 7); c.lineTo(4, 7); c.moveTo(4, 7); c.quadraticCurveTo(9, 2, 4, -3);
+    c.moveTo(-1, -11); c.lineTo(3, -12); c.lineTo(6, -2); c.lineTo(2, -1); c.closePath(); c.moveTo(3, -1); c.lineTo(3, 2); c.stroke(); },
+  beaker(c){ c.beginPath(); c.moveTo(-8, -10); c.lineTo(-6, -10); c.lineTo(-6, 10); c.lineTo(6, 10); c.lineTo(6, -10); c.lineTo(8, -10); c.moveTo(-6, 1); c.lineTo(6, 1);
+    c.moveTo(-6, -4); c.lineTo(-3, -4); c.moveTo(-6, -7); c.lineTo(-3, -7); c.stroke(); c.beginPath(); c.arc(-2, 5, 1.2, 0, TAU); c.arc(2.5, 7, .9, 0, TAU); c.fill(); }
+};
+const SYMS = Object.keys(SYM), KEYS = ['a', 'b', 'c'];
+
+/* ---------- state per effect ---------- */
+let items = [];
+function build(){
+  const area = W * H;
+  if (mode === 'drift') items = Array.from({length: Math.min(70, Math.round(area / 22000))}, () => ({x: rnd(0, W), y: rnd(0, H), z: rnd(.55, 1),
+    s: SYMS[Math.random() * SYMS.length | 0], k: KEYS[Math.random() * 3 | 0], a: rnd(0, TAU), va: rnd(-.25, .25), sw: rnd(0, TAU), vx: 0, vy: 0}));
+  else if (mode === 'code') items = Array.from({length: Math.ceil(W / 18)}, (_, i) => col1(i, true));
+  else if (mode === 'glow') items = {glows: Array.from({length: 6}, (_, i) => ({x: rnd(0, W), y: rnd(0, H), r: rnd(.18, .32) * Math.max(W, H),
+      vx: rnd(-8, 8), vy: rnd(-6, 6), k: KEYS[i % 3]})),
+    bubbles: Array.from({length: Math.min(46, Math.round(area / 30000))}, () => bub(true))};
+  else if (mode === 'web') items = Array.from({length: Math.min(80, Math.round(area / 18000))}, () => ({x: rnd(0, W), y: rnd(0, H),
+    vx: rnd(-12, 12), vy: rnd(-12, 12), r: rnd(1.6, 3.4), k: KEYS[Math.random() * 3 | 0]}));
+  else items = [];
+}
+const GENE = 'ATGCATGCATGCATGCAUGC', CHEM = ['H', 'O', 'C', 'N', 'P', 'Na', 'Cl', 'CO₂', 'H₂O', 'ATP'];
+const ch = () => Math.random() < .88 ? GENE[Math.random() * GENE.length | 0] : CHEM[Math.random() * CHEM.length | 0];
+function col1(i, scatter){ const len = 5 + (Math.random() * 14 | 0);
+  return {i, x: i * 18 + 6, y: scatter ? Math.random() * (H + len * 18) : -Math.random() * H * .5, sp: rnd(10, 30), len, c: Array.from({length: len}, ch), k: Math.random() < .8 ? 'a' : 'b'}; }
+function bub(scatter){ return {x: rnd(0, W), y: scatter ? rnd(0, H) : H + 10, r: rnd(1.5, 4.5), vy: rnd(10, 26), sw: rnd(0, TAU), life: scatter ? rnd(0, 1) : 0, k: Math.random() < .7 ? 'a' : 'b'}; }
+
+/* ---------- drawing ---------- */
+function paint(dt){
+  const sy = scrollY, ds = sy - lastSy; lastSy = sy;
+  ctx.clearRect(0, 0, W, H);
+  const dark = isDark(), boost = dark ? 1 : 1.3;
+  if (mode === 'drift'){
+    ctx.lineWidth = 1.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const g of items){
+      g.y -= ds * .25 * g.z;
+      if (dt){ g.y -= 14 * g.z * dt; g.sw += dt * .6; g.a += g.va * dt;
+        const dx = g.x - mouse.x, dy = g.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 16000){ const d = Math.sqrt(d2) || 1, f = (1 - d2 / 16000) * 40; g.vx += dx / d * f * dt; g.vy += dy / d * f * dt; }
+        g.x += (g.vx + Math.sin(g.sw) * 6) * dt * 4; g.y += g.vy * dt * 4; g.vx *= .94; g.vy *= .94; }
+      if (g.y < -30) g.y += H + 60; else if (g.y > H + 30) g.y -= H + 60;
+      if (g.x < -30) g.x += W + 60; else if (g.x > W + 30) g.x -= W + 60;
+      const a = .16 * g.z * boost; ctx.strokeStyle = rgba(g.k, a); ctx.fillStyle = rgba(g.k, a);
+      ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.a); const sc = .9 + g.z * .7; ctx.scale(sc, sc); SYM[g.s](ctx); ctx.restore();
+    }
+  } else if (mode === 'code'){
+    ctx.font = '600 13px ui-monospace,"SF Mono",Menlo,Consolas,monospace'; ctx.textBaseline = 'top';
+    const base = .14 * boost;
+    for (const c of items){
+      c.y += c.sp * dt; if (c.y - c.len * 18 > H) Object.assign(c, col1(c.i, false));
+      if (dt && Math.random() < .015) c.c[Math.random() * c.len | 0] = ch();
+      for (let k = 0; k < c.len; k++){ const y = c.y - k * 18; if (y < -18 || y > H) continue;
+        ctx.fillStyle = rgba(c.k, k ? base * (1 - k / c.len) : Math.min(1, base * 2.8)); ctx.fillText(c.c[k], c.x, y); }
+    }
+  } else if (mode === 'glow'){
+    for (const g of items.glows){
+      if (dt){ g.x += g.vx * dt; g.y += g.vy * dt; if (g.x < -g.r * .3 || g.x > W + g.r * .3) g.vx *= -1; if (g.y < -g.r * .3 || g.y > H + g.r * .3) g.vy *= -1; }
+      const gr = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r), a = (dark ? .13 : .1);
+      gr.addColorStop(0, rgba(g.k, a)); gr.addColorStop(1, rgba(g.k, 0)); ctx.fillStyle = gr; ctx.fillRect(g.x - g.r, g.y - g.r, g.r * 2, g.r * 2);
+    }
+    ctx.lineWidth = 1;
+    for (const b of items.bubbles){
+      if (dt){ b.y -= b.vy * dt; b.sw += dt; b.life += dt * .12; b.x += Math.sin(b.sw) * 6 * dt; }
+      b.y -= ds * .2;
+      if (b.y < -10 || b.life > 1) Object.assign(b, bub(false));
+      const a = Math.sin(Math.min(1, b.life) * Math.PI) * (dark ? .55 : .45);
+      ctx.strokeStyle = rgba(b.k, a); ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, TAU); ctx.stroke();
+    }
+  } else if (mode === 'web'){
+    const L = 120, L2 = L * L;
+    for (const p of items){
+      if (dt){ const dx = mouse.x - p.x, dy = mouse.y - p.y, d2 = dx * dx + dy * dy;
+        if (d2 < 30000 && d2 > 400){ p.vx += dx / Math.sqrt(d2) * 14 * dt; p.vy += dy / Math.sqrt(d2) * 14 * dt; }
+        const sp = Math.hypot(p.vx, p.vy); if (sp > 22){ p.vx *= 22 / sp; p.vy *= 22 / sp; }
+        p.x += p.vx * dt; p.y += p.vy * dt; }
+      p.y -= ds * .15;
+      if (p.x < -10) p.x += W + 20; else if (p.x > W + 10) p.x -= W + 20;
+      if (p.y < -10) p.y += H + 20; else if (p.y > H + 10) p.y -= H + 20;
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++){
+      const a = items[i], b = items[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+      if (d2 < L2){ ctx.strokeStyle = rgba('a', (1 - d2 / L2) * .22 * boost); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (const p of items){ ctx.fillStyle = rgba(p.k, .4 * boost); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
+  }
+}
+function frame(t){
+  raf = 0; if (document.hidden || reduce.matches || mode === 'none'){ last = 0; return; }
+  if (last && t - last < FRAME){ raf = requestAnimationFrame(frame); return; }
+  const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t; paint(dt); raf = requestAnimationFrame(frame);
+}
+const run = () => { if (!raf && !reduce.matches && !document.hidden && mode !== 'none') raf = requestAnimationFrame(frame); };
+function resize(){ const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build(); paint(0); }
+function setMode(m){ mode = m; for (const b of document.querySelectorAll('#picker button')) b.setAttribute('aria-pressed', b.dataset.fx === m);
+  document.getElementById('desc').textContent = DESC[m]; build(); paint(0); run(); }
+document.getElementById('picker').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.fx); });
+const tog = document.getElementById('tog');
+tog.addEventListener('click', () => { document.documentElement.dataset.theme = isDark() ? 'light' : 'dark'; tog.textContent = isDark() ? 'Light mode' : 'Dark mode'; readColors(); paint(0); });
+tog.textContent = isDark() ? 'Light mode' : 'Dark mode';
+addEventListener('resize', resize);
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+addEventListener('scroll', () => { if (reduce.matches) paint(0); }, {passive: true});
+document.addEventListener('visibilitychange', run);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); paint(0); });
+readColors(); resize(); setMode('drift');
+})();
+</script>
+</body>
+</html>
