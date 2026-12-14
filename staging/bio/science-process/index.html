@@ -575,7 +575,7 @@ const R2=v=>Math.round(v*10)/10;
 
 /* ---- hero: the process of science is a loop, not a line ---- */
 (function(){
- const cx=500,cy=222,rx=370,ry=140,deg=Math.PI/180;
+ const cx=500,cy=222,rx=300,ry=140,deg=Math.PI/180;
  const P=t=>[cx+rx*Math.cos(t*deg),cy+ry*Math.sin(t*deg)];
  const N=[
   [-140,'Observe','senses and tools','eye'],
@@ -595,9 +595,9 @@ const R2=v=>Math.round(v*10)/10;
   case 'check':return g+`<path d="M-12 1 l8 8 l16 -18" stroke-width="3.4"/></g>`;
   default:return g+`<path d="M-14 -10 h28 v16 h-16 l-8 7 v-7 h-4z"/><path d="M-8 -3 h16" /></g>`;}};
  const loop=`M${cx} ${cy-ry} A${rx} ${ry} 0 1 1 ${cx-0.1} ${cy-ry} Z`;
- let s=`<svg viewBox="0 0 1000 440" role="img" aria-label="The process of science as a loop: observe, ask a question, hypothesize, experiment, analyze data, conclude, share results, which leads to new observations. A shortcut arrow from conclude back to hypothesize shows that unsupported hypotheses are revised and tested again.">
+ let s=`<svg viewBox="0 0 1000 460" role="img" aria-label="The process of science as a loop: observe, ask a question, hypothesize, experiment, analyze data, conclude, share results, which leads to new observations. A shortcut arrow from conclude back to hypothesize shows that unsupported hypotheses are revised and tested again.">
 <defs>${arrowDef('spA','var(--sea)')}${arrowDef('spR','var(--coral)')}<radialGradient id="spGlow"><stop offset="0" stop-color="color-mix(in srgb,var(--sea) 18%,var(--bg))"/><stop offset="1" stop-color="var(--bg)"/></radialGradient></defs>
-<rect width="1000" height="440" fill="url(#spGlow)"/>
+<rect width="1000" height="460" fill="url(#spGlow)"/>
 <path d="${loop}" fill="none" stroke="color-mix(in srgb,var(--sea) 45%,var(--bg))" stroke-width="5" stroke-dasharray="10 8" class="wflow"/>`;
  /* direction arrowheads half way between stops */
  N.forEach((n,i)=>{const t=(n[0]+(i<N.length-1?N[i+1][0]:N[0][0]+360))/2;const[x,y]=P(t);const a=Math.atan2(ry*Math.cos(t*deg),-rx*Math.sin(t*deg))/deg;
