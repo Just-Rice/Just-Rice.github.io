@@ -503,7 +503,7 @@ svg rect[fill="var(--prot)"],svg [fill="color-mix(in srgb,var(--prot) 55%,var(--
 {
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
-/* ================= ECOLOGY: pictures ================= */
+/* ===== shared picture helpers (all units) ===== */
 const C={g:'var(--carb)',o:'var(--coral)',y:'var(--gold)',b:'var(--sea)',p:'var(--prot)',ink:'var(--ink)',m:'var(--mut)'};
 /* small organism icons, drawn around (x,y) at scale s */
 function ico(k,x,y,s=1){
@@ -532,6 +532,16 @@ function ico(k,x,y,s=1){
   }return '';}
 const arrowDef=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
 const heat=(x,y,d=0)=>`<path class="a-flash" style="animation-delay:${d}s" d="M${x} ${y} q5 -6 0 -12 t0 -12 t0 -12" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>`;
+/* ---- reusable instant-feedback sorter ---- */
+function sorter(host,score,items,opts){
+  host.innerHTML=items.map(([t],i)=>`<div class="item"><span>${t}</span><select data-i="${i}" aria-label="${escH(t)}"><option value="">Choose…</option>${opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+  const upd=()=>{let ok=0,n=0;host.querySelectorAll('select').forEach(s=>{if(s.value==='')return;n++;const r=+s.value===items[+s.dataset.i][1];ok+=r;s.classList.toggle('right',r);s.classList.toggle('wrong',!r)});
+    score.textContent=n?`${ok} of ${n} right so far${ok===items.length?'. All correct!':''}`:''};
+  host.addEventListener('change',upd);}
+/* esc is defined later by the engine; hoisted const is not available yet, so define a local one */
+function escH(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ================= ECOLOGY: pictures ================= */
 
 /* ---- hero meadow ---- */
 $('#ecoHero').innerHTML=`<svg viewBox="0 0 1000 380" role="img" aria-label="A meadow food chain: sunlight to grass to grasshopper to frog to snake to hawk, with heat lost at each step and a mushroom decomposer returning matter to the soil">
@@ -566,14 +576,6 @@ ${heat(250,240,0)}${heat(410,240,.6)}${heat(565,240,1.2)}${heat(735,222,1.8)}
  s+=`<text x="545" y="14" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--sea)">first level with abiotic parts</text>`;
  $('#levels').innerHTML=s+'</svg>';})();
 
-/* ---- reusable instant-feedback sorter ---- */
-function sorter(host,score,items,opts){
-  host.innerHTML=items.map(([t],i)=>`<div class="item"><span>${t}</span><select data-i="${i}" aria-label="${escH(t)}"><option value="">Choose…</option>${opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
-  const upd=()=>{let ok=0,n=0;host.querySelectorAll('select').forEach(s=>{if(s.value==='')return;n++;const r=+s.value===items[+s.dataset.i][1];ok+=r;s.classList.toggle('right',r);s.classList.toggle('wrong',!r)});
-    score.textContent=n?`${ok} of ${n} right so far${ok===items.length?'. All correct!':''}`:''};
-  host.addEventListener('change',upd);}
-/* esc is defined later by the engine; hoisted const is not available yet, so define a local one */
-function escH(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 sorter($('#bioSort'),$('#bioScore'),[['Sunlight',1],['A fallen log',0],['Soil minerals',1],['Bacteria in the soil',0],['Temperature',1],['Deer droppings',0],['River water',1],['A mushroom',0]],['Biotic','Abiotic']);
 sorter($('#ldSort'),$('#ldScore'),[['A disease spreading through a crowded herd',0],['A forest fire',1],['Competition for nesting sites',0],['An early frost',1],['More predators show up where prey is crowded',0],['A hurricane',1],['Parasites passing easily between crowded hosts',0],['A flood',1]],['Density-dependent','Density-independent']);
 

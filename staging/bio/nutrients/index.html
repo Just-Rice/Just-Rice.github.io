@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obtaining Nutrients review</title>
+<meta name="description" content="A visual review sheet and self-checking practice test for a high school honors biology unit on how organisms obtain nutrients: autotrophs and heterotrophs, phototrophs and chemotrophs, CHNOPS, macro and micronutrients, plant nutrients and nitrogen, the four macromolecules, dehydration synthesis and hydrolysis, and digestion.">
+<script>try{var t=localStorage.getItem('bioTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday study: clear, confident, friendly, no clutter
+   IDEA a textbook plate of the cell membrane: outside water above, cytoplasm below, everything else hangs off that picture
+   PICTURE the labelled membrane cross-section, full width under the title
+   COLOUR sea blue (extracellular water) leads, coral phospholipid heads support, gold tails/ATP as accent
+   TYPE Lexend 700 display + Lexend 400 text
+   LAYOUT title and tabs across the top, membrane plate beneath; sections stack as bands; phone stacks everything */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08161f);--ink:light-dark(#0e1b24,#e6f0f5);--mut:light-dark(#4a5d6a,#9db3c0);
+--sea:light-dark(#0b5d8f,#58b4ea);--seaD:light-dark(#073f62,#0c2a3d);--ecf:light-dark(#dcefff,#0f3550);--cyto:light-dark(#fff0e8,#3a2220);
+--coral:light-dark(#d9503a,#ff8a72);--gold:light-dark(#d99a12,#f4c04f);--prot:light-dark(#6d4fc2,#a991ff);--carb:light-dark(#178a6a,#55d3ad);
+--panel:light-dark(#f1f6f9,#0f2533);--line:light-dark(#d3e0e8,#24404f);--ok:light-dark(#137a43,#5fd494);--bad:light-dark(#b8321f,#ff8a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}h3{font-size:18px}
+p{margin:.3em 0 .8em;max-width:70ch}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--sea);color:#fff;padding-bottom:0}
+.top h1{color:#fff;margin-bottom:.15em}
+.sub{color:color-mix(in srgb,#fff 82%,var(--sea));font-size:17px;margin:0 0 14px}
+.date{display:inline-block;background:var(--gold);color:#1b1300;font-weight:700;border-radius:8px;padding:3px 10px;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+nav.tabs a{color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px 12px 0 0;font-weight:500;background:color-mix(in srgb,#000 18%,transparent)}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.plate{background:var(--bg);padding-top:20px}
+.memwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.memwrap svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:Lexend,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cap{color:var(--mut);font-size:14px;margin-top:8px}
+section.v{display:none}section.v.on{display:block}
+.alt{background:var(--panel)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.alt .card{background:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.el{border-radius:10px;padding:8px;background:var(--sea);color:#fff}
+.el b{display:block;font-size:30px;line-height:1}.el small{font-size:13px;line-height:1.3;display:block;margin-top:4px}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:15px}
+.quad div{padding:10px;border-radius:10px;background:var(--panel)}
+.alt .quad div{background:var(--bg)}
+.quad .h{background:none!important;font-weight:700;padding:4px 6px;align-self:end}
+.quad .hi{background:color-mix(in srgb,var(--sea) 16%,var(--bg))!important}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:color-mix(in srgb,var(--sea) 12%,var(--bg))}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:500;margin:2px 3px 2px 0;white-space:nowrap;border:1px solid var(--line)}
+.c{background:color-mix(in srgb,var(--gold) 28%,var(--bg))}.pr{background:color-mix(in srgb,var(--prot) 22%,var(--bg))}.f{background:color-mix(in srgb,var(--coral) 22%,var(--bg))}.w{background:color-mix(in srgb,var(--sea) 20%,var(--bg))}.fi{background:color-mix(in srgb,var(--carb) 20%,var(--bg))}
+.route{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.route:before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:6px;border-radius:3px;background:linear-gradient(var(--coral),var(--gold),var(--sea))}
+.route li{position:relative;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.route li:before{content:"";position:absolute;left:-26px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--sea)}
+.route b{display:block}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flow .root{grid-column:1/-1;text-align:center;font-weight:700;background:var(--sea);color:#fff;border-radius:12px;padding:12px}
+.branch{border-radius:14px;padding:14px;border:2px solid var(--line)}
+.branch.p{border-color:var(--sea)}.branch.a{border-color:var(--coral)}
+.branch h3{margin-bottom:.3em}
+.leaf{background:var(--panel);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:15px}
+.alt .leaf{background:color-mix(in srgb,var(--panel) 50%,var(--bg))}
+.pump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.pump .card{padding:10px 12px}
+.pump svg{width:100%;height:auto;display:block}
+.pump p{font-size:15px;margin:.2em 0 0}
+.osmo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.osmo svg{width:100%;height:auto;display:block}
+.osmo h3{margin:.2em 0}
+.osmo ul{margin:.3em 0 0;padding-left:1.1em;font-size:15px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.warn{border-left:0;background:color-mix(in srgb,var(--gold) 20%,var(--bg));border-radius:14px;padding:14px 18px}
+.warn li{margin-bottom:6px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.jump a{flex:none;color:var(--sea);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+@media(min-width:900px){.jump{position:sticky;top:0;z-index:5}}
+ul.tight{padding-left:1.1em;margin:.3em 0}ul.tight li{margin-bottom:4px}
+/* test */
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.meter{flex:1 1 180px;height:12px;border-radius:6px;background:var(--panel);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.score{font-weight:700;white-space:nowrap}
+button{font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button.go{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:500}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.part{margin:26px 0 8px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--bg)}
+.q .n{font-weight:700;color:var(--sea);margin-right:6px}
+.q .qt{margin:0 0 10px;font-weight:500}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opts input{margin-top:5px;width:18px;height:18px;flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+select,input[type=text]{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--panel);display:none}
+.fb.show{display:block}
+.right{outline:2px solid var(--ok)}.wrong{outline:2px solid var(--bad)}
+.tag{font-weight:700}.tag.ok{color:var(--ok)}.tag.no{color:var(--bad)}
+.q .memwrap svg{min-width:680px}
+.small{font-size:14px;color:var(--mut)}
+.steps{list-style:none;counter-reset:st;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:st;display:block;position:relative;padding-left:40px;min-height:28px;font-size:15px}
+.steps li:before{content:counter(st);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps.c li:before{background:var(--coral)}.steps.c{background:none}
+.bar100{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0 6px;border:1px solid var(--line)}
+.bar100 span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pearls svg,.atp svg,.bub svg,.topv svg,.pumpbig svg{width:100%;height:auto;display:block}
+textarea.ans{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.g2,.g3,.osmo{grid-template-columns:minmax(0,1fr)}.pump{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.quad{font-size:13px}.quad div{padding:8px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700}.row{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.quad{font-size:14px}}
+.hon svg,.difbox svg{width:100%;height:auto;display:block}
+.sources ul{margin:.3em 0 1em;padding-left:1.2em}.sources li{margin:.35em 0}.sources a{color:var(--seaD)}
+.difbox .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.difbox button{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+@keyframes ionUp{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(-150px);opacity:1}65%,100%{transform:translateY(-150px);opacity:0}}
+@keyframes ionDown{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(150px);opacity:1}65%,100%{transform:translateY(150px);opacity:0}}
+@keyframes coDown{0%{transform:translateY(0);opacity:0}12%{opacity:1}70%{transform:translateY(150px);opacity:1}82%,100%{transform:translateY(150px);opacity:0}}
+.a-up{animation:ionUp 4s ease-in-out infinite}.a-k{animation:ionDown 4s ease-in-out infinite}.a-co{animation:coDown 3.2s ease-in-out infinite}
+@keyframes wflow{to{stroke-dashoffset:-12}}
+.wflow{stroke-dasharray:4 2;animation:wflow .8s linear infinite}
+@keyframes swell{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes shrink{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+.cell-hypo,.cell-hyper{transform-box:fill-box;transform-origin:center}
+.cell-hypo{animation:swell 3s ease-in-out infinite}.cell-hyper{animation:shrink 3s ease-in-out infinite}
+@keyframes lipSway{0%,100%{transform:translateX(0)}25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.lip{animation:lipSway 4s ease-in-out infinite}
+@keyframes flex{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.78)}}
+.a-flex{transform-box:fill-box;transform-origin:center;animation:flex 4s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:.35}45%,60%{opacity:1}}
+.a-flash{animation:flash 4s ease-in-out infinite}
+@keyframes pstep{0%,15%{box-shadow:0 0 0 3px var(--sea)}17%,100%{box-shadow:0 0 0 0 transparent}}
+.pump .card{animation:pstep 9s infinite}
+.pump .card:nth-child(2){animation-delay:1.5s}.pump .card:nth-child(3){animation-delay:3s}.pump .card:nth-child(4){animation-delay:4.5s}.pump .card:nth-child(5){animation-delay:6s}.pump .card:nth-child(6){animation-delay:7.5s}
+@keyframes pOff{0%,20%{transform:translateX(0)}50%,80%{transform:translateX(-110px)}100%{transform:translateX(0)}}
+@keyframes eOn{0%,35%{opacity:0}50%,80%{opacity:1}95%,100%{opacity:0}}
+.a-poff{animation:pOff 4s ease-in-out infinite}.a-eon{animation:eOn 4s ease-in-out infinite}
+@keyframes joinL{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(9px)}100%{transform:translateX(0)}}
+@keyframes joinR{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(-9px)}100%{transform:translateX(0)}}
+@keyframes h2oUp{0%,35%{opacity:0;transform:translateY(0)}55%{opacity:1}85%,100%{opacity:0;transform:translateY(-24px)}}
+@keyframes splitL{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(-10px)}100%{transform:translateX(0)}}
+@keyframes splitR{0%,20%{transform:translateX(0)}45%,80%{transform:translateX(10px)}100%{transform:translateX(0)}}
+@keyframes h2oIn{0%,10%{opacity:0;transform:translateY(-24px)}35%{opacity:1;transform:translateY(0)}50%,100%{opacity:0;transform:translateY(0)}}
+.a-jl{animation:joinL 4s ease-in-out infinite}.a-jr{animation:joinR 4s ease-in-out infinite}.a-h2o{animation:h2oUp 4s ease-in-out infinite}
+.a-sl{animation:splitL 4s ease-in-out infinite}.a-sr{animation:splitR 4s ease-in-out infinite}.a-h2i{animation:h2oIn 4s ease-in-out infinite}
+@keyframes cv{0%{transform:scale(.35)}70%{transform:scale(1)}80%,100%{transform:scale(.15)}}
+.a-cv{transform-box:fill-box;transform-origin:center;animation:cv 2.4s ease-in infinite}
+@keyframes plSwell{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes plShrink{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
+.pl-hypo,.pl-hyper{transform-box:fill-box;transform-origin:center}.pl-hypo{animation:plSwell 3s ease-in-out infinite}.pl-hyper{animation:plShrink 3s ease-in-out infinite}
+.anim svg{width:100%;height:auto;display:block}
+@keyframes laneDown{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(165px);opacity:1}65%,100%{transform:translateY(165px);opacity:0}}
+.a-down{animation:laneDown 4s ease-in-out infinite}
+p,li,td,th,h2,h3,.el small,.quad div,.leaf,.card,.branch,.flow .root{overflow-wrap:break-word}
+.fig2{margin:8px 0 6px}.fig2 svg{width:100%;height:auto;display:block}.fig2.sm{max-width:340px;margin-inline:auto}
+.swipe{display:none;font-size:13px;color:var(--mut);margin:6px 0 0}
+@media(max-width:760px){.swipe{display:block}.chip{white-space:normal}}
+@keyframes dotIn{0%{transform:translate(0,0);opacity:0}15%{opacity:1}70%{transform:translate(var(--dx),var(--dy));opacity:1}85%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.a-in{animation:dotIn 3.6s ease-in-out infinite}
+@keyframes clUp{0%{transform:translateY(0);opacity:0}12%{opacity:1}60%{transform:translateY(-80px);opacity:1}72%,100%{transform:translateY(-80px);opacity:0}}
+.a-cl{animation:clUp 3.4s ease-in-out infinite}
+@keyframes grow{0%,15%{transform:scale(1)}55%,85%{transform:scale(var(--k))}100%{transform:scale(1)}}
+.a-grow{transform-box:fill-box;transform-origin:center bottom;animation:grow 4s ease-in-out infinite}
+@keyframes clDash{to{stroke-dashoffset:0}}
+.a-draw{stroke-dasharray:600;stroke-dashoffset:600;animation:clDash 3s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.a-draw{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button.ai{background:color-mix(in srgb,var(--prot) 14%,var(--bg));border-color:color-mix(in srgb,var(--prot) 45%,var(--line))}
+.aiout{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--prot) 40%,var(--line));background:color-mix(in srgb,var(--prot) 7%,var(--bg))}
+.aiout.show{display:block}.aiout .who{font-size:13px;font-weight:700;color:var(--prot);display:block;margin-bottom:4px}
+.unl{margin-top:34px;border:2px solid var(--prot);border-radius:16px;padding:18px}
+.unl h2{margin-top:0}.unl .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.unl .ctl select{width:auto;flex:1 1 220px}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 90px 3.5em;gap:4px 10px;align-items:center;font-size:14px;margin-top:10px}
+.mast i{display:block;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}.mast i b{display:block;height:100%;background:var(--ok)}
+footer.band{border-top:1px solid var(--line)}
+details.aiset summary{cursor:pointer;color:var(--mut);font-size:14px}
+details.aiset .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:520px;margin-top:10px}
+.pcaph{display:none;font-weight:600;text-align:center;margin:8px 0 0;min-height:2.6em}
+@media(max-width:640px){.pumpbig .pcap{display:none}.pcaph{display:block}}
+/* ---- richer diagrams: shaded spheres, gradient proteins, moving particles ---- */
+svg circle[fill="var(--coral)"],svg g[fill="var(--coral)"]>circle:not([fill]){fill:url(#sCoral)}
+svg circle[fill="var(--prot)"],svg g[fill="var(--prot)"]>circle:not([fill]){fill:url(#sProt)}
+svg circle[fill="var(--gold)"],svg g[fill="var(--gold)"]>circle:not([fill]){fill:url(#sGold)}
+svg circle[fill="var(--carb)"],svg g[fill="var(--carb)"]>circle:not([fill]){fill:url(#sCarb)}
+svg circle[fill="var(--sea)"],svg g[fill="var(--sea)"]>circle:not([fill]){fill:url(#sSea)}
+svg rect[fill="var(--prot)"],svg ellipse[fill="var(--prot)"]{fill:url(#gProt)}
+svg [fill="color-mix(in srgb,var(--prot) 55%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 50%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 70%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 75%,var(--sea))"]{fill:url(#gPump)}
+svg rect[fill="var(--ecf)"]{fill:url(#gEcf)}
+svg rect[fill="var(--cyto)"]{fill:url(#gCyto)}
+svg rect[fill="var(--prot)"],svg [fill="color-mix(in srgb,var(--prot) 55%,var(--sea))"],svg [fill="color-mix(in srgb,var(--prot) 50%,var(--sea))"],.pshadow{filter:drop-shadow(0 2px 2px rgb(0 0 0/.22))}
+.svgdefs{position:absolute;width:0;height:0;overflow:hidden}
+@keyframes rockL{0%,30%{transform:rotate(-7deg)}42%,66%{transform:rotate(7deg)}80%,100%{transform:rotate(-7deg)}}
+@keyframes rockR{0%,30%{transform:rotate(7deg)}42%,66%{transform:rotate(-7deg)}80%,100%{transform:rotate(7deg)}}
+.cL,.cR{transform-box:view-box;animation:rockL 6s ease-in-out infinite}.cR{animation-name:rockR}
+.cL{transform-origin:421px 220px}.cR{transform-origin:469px 220px}
+.wL{transform-origin:363px 140px}.wR{transform-origin:387px 140px}
+@keyframes gluM{0%{transform:translateY(-130px);opacity:0}8%{opacity:1}28%,44%{transform:translateY(0)}62%{transform:translateY(118px);opacity:1}74%,100%{transform:translateY(118px);opacity:0}}
+@keyframes gluS{0%{transform:translateY(-100px);opacity:0}8%{opacity:1}28%,44%{transform:translateY(0)}62%{transform:translateY(95px);opacity:1}74%,100%{transform:translateY(95px);opacity:0}}
+.glu{animation:gluM 6s ease-in-out infinite}.gluS{animation:gluS 6s ease-in-out infinite}
+@keyframes thruDown{0%{transform:translateY(-150px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(150px);opacity:0}}
+@keyframes thruUp{0%{transform:translateY(150px);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+.o2{animation:thruDown 5s linear infinite}.co2{animation:thruUp 5s linear infinite}.ionCh{animation:thruDown 4.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.mv:not(.glu){display:none}}
+.ways{overflow-x:auto}.ways svg{min-width:720px}
+.abl{position:fixed;right:14px;bottom:14px;z-index:60;font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.18);opacity:.88}
+.abl:hover,.abl:focus-visible{opacity:1}
+@media print{.abl{display:none}}
+@media print{.bar,nav.tabs,.jump,.acts{display:none}section.v{display:block!important}.fb{display:block!important}}
+/* ---- shared site additions: home link, theme switch ---- */
+.home{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:500;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#000 20%,transparent)}
+.home:hover{background:color-mix(in srgb,#000 32%,transparent)}
+.thm{position:fixed;right:14px;bottom:56px;z-index:60;font:inherit;font-size:13px;padding:7px 13px;min-height:0;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgb(0 0 0/.15)}
+@media print{.thm{display:none}}
+.top{background:linear-gradient(135deg,var(--sea),color-mix(in srgb,var(--sea) 70%,#000))}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.tool label{font-weight:500}
+.tool input[type=range]{width:100%;accent-color:var(--sea)}
+.tool .out{font-weight:700;color:var(--sea)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--sea) 16%,var(--bg));color:var(--ink)}
+.big{font-size:20px;font-weight:700}
+.sortbox{display:grid;gap:8px}
+.sortbox .item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.diag svg{width:100%;height:auto;display:block}
+.wide{overflow-x:auto}.wide svg{min-width:640px}
+.sources a{color:var(--sea)}
+.top{background:linear-gradient(135deg,light-dark(var(--sea),color-mix(in srgb,var(--sea) 45%,#000)),light-dark(color-mix(in srgb,var(--sea) 70%,#000),color-mix(in srgb,var(--sea) 28%,#000)))}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.seg button{min-height:0;padding:7px 12px;border-radius:999px;font-size:14px}.seg button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.note{font-weight:600;min-height:1.4em;margin:8px 0 0}
+:root{--sea:light-dark(#b4500f,#f59e57);--seaD:light-dark(#7c3609,#3a1c08);--ecf:light-dark(#fff1e4,#3a2412)}
+</style>
+
+</head>
+<body>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs><radialGradient id="sCoral" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--coral) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--coral)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--coral) 72%,#000)"/></radialGradient><radialGradient id="sProt" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--prot)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 72%,#000)"/></radialGradient><radialGradient id="sGold" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 72%,#000)"/></radialGradient><radialGradient id="sCarb" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--carb) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--carb)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--carb) 72%,#000)"/></radialGradient><radialGradient id="sSea" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sea) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sea) 72%,#000)"/></radialGradient><radialGradient id="sOk" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ok) 45%,#fff)"/><stop offset=".55" style="stop-color:var(--ok)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ok) 72%,#000)"/></radialGradient><linearGradient id="gProt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 70%,#fff)"/><stop offset=".45" style="stop-color:var(--prot)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 78%,#000)"/></linearGradient><linearGradient id="gCarrier" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--sea))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 75%,var(--sea))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 60%,#0a1030)"/></linearGradient><linearGradient id="gPump" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,color-mix(in srgb,var(--prot) 55%,var(--sea)) 70%,#fff)"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--sea))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 55%,#10183a)"/></linearGradient><linearGradient id="gPeri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--prot) 55%,var(--coral))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--prot) 60%,var(--coral))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--prot) 70%,#300)"/></linearGradient><linearGradient id="gChol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 55%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 80%,#000)"/></linearGradient><linearGradient id="gEcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ecf) 70%,var(--bg))"/><stop offset="1" style="stop-color:var(--ecf)"/></linearGradient><linearGradient id="gCyto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cyto)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--cyto) 70%,var(--bg))"/></linearGradient><linearGradient id="gCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 14%,var(--bg))"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--gold) 28%,var(--bg))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 14%,var(--bg))"/></linearGradient><pattern id="bil" width="12" height="60" patternUnits="userSpaceOnUse" y="110"><rect width="12" height="60" fill="color-mix(in srgb,var(--gold) 22%,var(--bg))"/><path d="M4 10 v13 M8 10 v13 M4 37 v13 M8 37 v13" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="6" r="5.2" fill="var(--coral)"/><circle cx="6" cy="54" r="5.2" fill="var(--coral)"/></pattern></defs></svg>
+<header class="band top">
+<div class="in">
+<a class="home" href="/">← All units</a>
+<h1>Obtaining Nutrients review</h1>
+<p class="sub">Biology, Period 5 · Unit 3: How Organisms Obtain and Meet Nutritional Needs · On the <span class="date">Wed, Dec 16</span> test with cell transport</p>
+<nav class="tabs" aria-label="Views"><a href="#review" data-v="review">Review sheet</a><a href="#test" data-v="test">Practice test</a><a href="#sources" data-v="sources">Sources</a></nav>
+</div>
+</header>
+
+<!-- ================= REVIEW ================= -->
+<section class="v" id="v-review">
+<div class="band plate"><div class="in">
+<div class="memwrap wide" id="nutHero"></div>
+<p class="swipe">Swipe the diagram sideways to see every label.</p>
+<p class="cap">The whole unit in one picture. Every living thing needs an <b>energy source</b> and a <b>carbon source</b>. The plant gets energy from sunlight and carbon from CO₂ in the air, plus water and minerals (like N and P) through its roots. The rabbit gets both by eating the plant. The mushroom (a decomposer) breaks down waste and dead matter and returns the minerals to the soil. Watch the dots: <b style="color:var(--gold)">energy</b> flows one way and leaves as heat, but <b style="color:var(--carb)">matter</b> goes round and round.</p>
+</div></div>
+<nav class="jump" aria-label="Sections"><a href="#s-types">Energy &amp; carbon</a><a href="#s-chn">CHNOPS</a><a href="#s-plant">Plants &amp; nitrogen</a><a href="#s-mac">Macromolecules</a><a href="#s-react">Build &amp; break</a><a href="#s-menu">On the menu</a><a href="#s-dig">Digestion</a><a href="#s-cyc">Cycles</a><a href="#s-skill">Skills</a><a href="#s-trap">Watch out</a></nav>
+
+<div class="band" id="s-types"><div class="in">
+<h2>Two questions sort every organism: where does its energy come from, and where does its carbon come from?</h2>
+<div class="g2">
+<div>
+<div class="quad">
+<div class="h"></div><div class="h">Carbon from CO₂ (auto-)</div><div class="h">Carbon from food (hetero-)</div>
+<div class="h">Energy from sunlight (photo-)</div><div class="hi"><b>Photoautotroph</b><br>plants, algae</div><div>Photoheterotroph<br><span class="small">rare, some bacteria</span></div>
+<div class="h">Energy from chemicals (chemo-)</div><div>Chemoautotroph<br><span class="small">some bacteria, like those at deep-sea vents</span></div><div class="hi"><b>Chemoheterotroph</b><br>animals, fungi</div>
+</div>
+<ul class="tight" style="margin-top:12px">
+<li><b>Auto</b> = self, <b>hetero</b> = other, <b>troph</b> = feeding. <b>Photo</b> = light, <b>chemo</b> = chemical.</li>
+<li><b>Autotrophs</b> (producers) turn inorganic CO₂ into organic molecules. <b>Heterotrophs</b> (consumers) have to eat organic molecules someone else made.</li>
+<li>The two you'll see most: plants are <b>photoautotrophs</b>; animals and fungi are <b>chemoheterotrophs</b> (they get energy from the chemicals in their food).</li>
+</ul>
+</div>
+<div class="tool">
+<h3 style="margin-top:0">Name the nutrition type</h3>
+<p class="small" style="margin-top:0">Pick an energy source and a carbon source.</p>
+<div><b>Energy from…</b><div class="seg" id="ntE"><button type="button" data-v="photo" aria-pressed="true">Sunlight</button><button type="button" data-v="chemo" aria-pressed="false">Chemicals</button></div></div>
+<div><b>Carbon from…</b><div class="seg" id="ntC"><button type="button" data-v="auto" aria-pressed="true">CO₂ in the air or water</button><button type="button" data-v="hetero" aria-pressed="false">Organic molecules (food)</button></div></div>
+<div class="diag" id="ntPic"></div>
+<p class="big" id="ntName" style="margin:6px 0 2px"></p>
+<p id="ntEx" style="margin:0"></p>
+</div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Sort these organisms</h3>
+<div class="sortbox" id="typeSort"></div><p class="note" id="typeScore"></p></div>
+</div></div>
+
+<div class="band alt" id="s-chn"><div class="in">
+<h2>CHNOPS: six elements build almost everything alive</h2>
+<div class="g2">
+<div class="tool">
+<h3 style="margin-top:0">Tap an element</h3>
+<div class="seg" id="chnBtns"></div>
+<div class="diag" id="chnPic"></div>
+<p class="note" id="chnTxt"></p>
+</div>
+<div>
+<h3>Essential nutrients</h3>
+<ul class="tight">
+<li>An <b>essential nutrient</b> is something an organism can't make (or can't make enough of), so it must come from the environment or food.</li>
+<li><b>Macronutrients</b> are needed in large amounts (CHNOPS, plus K, Ca and Mg in plants). <b>Micronutrients</b> are needed in tiny (trace) amounts, like iron for the proteins that carry oxygen in your blood.</li>
+<li>Too little of a nutrient causes a <b>deficiency</b>; too much can be <b>toxic</b>. More is not always better.</li>
+</ul>
+<div class="card"><h3>Macronutrient vs. macromolecule</h3>
+<div class="diag" id="vennPic"></div>
+<p class="small" style="margin:6px 0 0">Macronutrients are <b>elements</b> (C, H, N…). Macromolecules are <b>big molecules</b> built from them (proteins, DNA…). Class rule: all macromolecules are made of macronutrients, but not all macronutrients are macromolecules.</p></div>
+</div>
+</div>
+<div class="g2" style="margin-top:18px">
+<div class="card"><h3>What a dried plant is made of</h3>
+<div class="bar100" role="img" aria-label="Dried plant: oxygen 45 percent, carbon 44 percent, hydrogen 6.3 percent, other macronutrients 3.5 percent, micronutrients 0.04 percent">
+<span style="flex:45;background:var(--sea)">O 45%</span><span style="flex:44;background:color-mix(in srgb,var(--ink) 70%,var(--bg))">C 44%</span><span style="flex:6.3;background:var(--carb)" title="H 6.3%">H</span><span style="flex:3.5;background:var(--coral)" title="Other macronutrients 3.5%"></span><span style="flex:.6;background:var(--gold)" title="Micronutrients 0.04%"></span></div>
+<div class="key"><span><i style="background:var(--carb)"></i>H 6.3%</span><span><i style="background:var(--coral)"></i>Other macronutrients 3.5%</span><span><i style="background:var(--gold)"></i>Micronutrients 0.04% (widened so you can see it)</span></div>
+<p class="small">C, H and O come from air and water and make up about 95% of a plant. Everything else comes from the soil.</p></div>
+<div class="card"><h3>Macro or micro? (plant nutrients)</h3>
+<div class="sortbox" id="mmSort"></div><p class="note" id="mmScore"></p></div>
+</div>
+</div></div>
+
+<div class="band" id="s-plant"><div class="in">
+<h2>Plants: photoautotrophs that still need minerals from the soil</h2>
+<div class="g2">
+<div class="card"><h3>The nitrogen problem</h3>
+<div class="diag" id="nfixPic"></div>
+<ul class="tight">
+<li>Air is about 78% nitrogen gas (N₂), but plants can't use N₂ directly.</li>
+<li><b>Bacteria</b> in the soil and in root nodules of plants like beans and peas convert N₂ into forms roots can absorb (ammonium and nitrate).</li>
+<li>Plants use that nitrogen to build <b>proteins</b> and <b>nucleic acids</b>. Animals get their nitrogen by eating plants (or other animals).</li>
+<li>Nitrogen and phosphorus are often the nutrients that <b>limit</b> how much plants can grow.</li>
+</ul></div>
+<div class="tool">
+<h3 style="margin-top:0">Fertilizer test</h3>
+<p class="small" style="margin-top:0">Fertilizer bags list three numbers: <b>N-P-K</b> (nitrogen, phosphorus, potassium). Slide to change how much nitrogen the plant gets.</p>
+<label for="fN">Nitrogen: <span class="out" id="fNv"></span></label><input type="range" id="fN" min="0" max="10" step="1" value="5">
+<div class="diag" id="fPic"></div>
+<p class="note" id="fTxt"></p>
+</div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-mac"><div class="in">
+<h2>The four macromolecules: monomers (pearls) join into polymers (necklaces)</h2>
+<div class="tool">
+<div class="seg" id="macBtns" role="group" aria-label="Choose a macromolecule"><button type="button" data-m="0" aria-pressed="true">Carbohydrates</button><button type="button" data-m="1" aria-pressed="false">Lipids</button><button type="button" data-m="2" aria-pressed="false">Proteins</button><button type="button" data-m="3" aria-pressed="false">Nucleic acids</button></div>
+<div class="g2">
+<div class="diag" id="macPic"></div>
+<div id="macInfo"></div>
+</div>
+</div>
+<div class="scroll" style="margin-top:18px"><table class="stack">
+<thead><tr><th>Macromolecule</th><th>Elements</th><th>Monomer</th><th>Polymer</th><th>Main job</th><th>Foods</th></tr></thead>
+<tbody>
+<tr><td data-l="Molecule"><span class="chip c">Carbohydrates</span></td><td data-l="Elements">C, H, O</td><td data-l="Monomer">Monosaccharide (simple sugar, like glucose)</td><td data-l="Polymer">Polysaccharide (starch, glycogen, cellulose)</td><td data-l="Job">Quick energy; cellulose gives plants structure</td><td data-l="Foods">Pasta, rice, bread, fruit, strawberries</td></tr>
+<tr><td data-l="Molecule"><span class="chip f">Lipids</span></td><td data-l="Elements">C, H, O (phospholipids add P)</td><td data-l="Monomer">Glycerol + fatty acids (not a true repeating chain)</td><td data-l="Polymer">Fats and oils (triglycerides), phospholipids, steroids, waxes</td><td data-l="Job">Long-term energy storage, insulation, cell membranes</td><td data-l="Foods">Oils, butter, nuts, avocado</td></tr>
+<tr><td data-l="Molecule"><span class="chip pr">Proteins</span></td><td data-l="Elements">C, H, O, N (some S)</td><td data-l="Monomer">Amino acids (20 kinds)</td><td data-l="Polymer">Polypeptide, folded into a protein</td><td data-l="Job">Build and repair tissue; enzymes speed up reactions</td><td data-l="Foods">Beans, eggs, fish, dairy, tofu</td></tr>
+<tr><td data-l="Molecule"><span class="chip w">Nucleic acids</span></td><td data-l="Elements">C, H, O, N, P</td><td data-l="Monomer">Nucleotide (sugar + phosphate + base)</td><td data-l="Polymer">DNA, RNA</td><td data-l="Job">Store and pass on genetic information</td><td data-l="Foods">Any food made of cells</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="band" id="s-react"><div class="in">
+<h2>Build and break: dehydration synthesis and hydrolysis</h2>
+<div class="tool">
+<div class="g2">
+<div>
+<label for="rxN">Number of monomers: <span class="out" id="rxNv"></span></label><input type="range" id="rxN" min="2" max="8" step="1" value="4">
+<div class="acts"><button type="button" class="go" id="rxJoin">Join them (dehydration synthesis)</button><button type="button" id="rxBreak">Break it (hydrolysis)</button></div>
+<p class="note" id="rxTxt"></p>
+</div>
+<div class="diag" id="rxPic"></div>
+</div></div>
+<div class="g2" style="margin-top:18px">
+<div class="card"><h3>Dehydration synthesis = building</h3><p><b>De-hydration</b> = water removed; <b>synthesis</b> = making. Two monomers bond; an H comes off one and an OH off the other, and they leave together as H₂O. Joining <b>n</b> monomers releases <b>n − 1</b> waters.</p></div>
+<div class="card"><h3>Hydrolysis = breaking</h3><p><b>Hydro</b> = water, <b>lysis</b> = to split. Adding water breaks the bond between monomers. This is what digestion does to your food: polymers in, monomers out. Breaking <b>n</b> monomers apart uses <b>n − 1</b> waters.</p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-menu"><div class="in">
+<h2>Biomolecules on the menu</h2>
+<div class="g2">
+<div class="card"><h3>Which macromolecule is this food mostly?</h3>
+<div class="sortbox" id="foodSort"></div><p class="note" id="foodScore"></p>
+<p class="small">Most real foods are a mix. Beans have both protein and carbohydrate; this sort goes by the biggest part.</p></div>
+<div>
+<div class="diag" id="platePic"></div>
+<p class="cap">Spaghetti (about 42 g carbohydrate per serving) digests mostly into <b>glucose</b>. A steak (about 20 g protein and 16 g fat) digests into <b>amino acids</b> and <b>fatty acids</b>. Runners "carb-load" on pasta so the extra glucose gets stored as <b>glycogen</b> in muscles and the liver, fuel for a long race.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band" id="s-dig"><div class="in">
+<h2>Digestion: hydrolysis on a big scale</h2>
+<div class="tool">
+<h3 style="margin-top:0">Follow a nutrient through the body</h3>
+<div class="seg" id="digBtns" role="group" aria-label="Choose a nutrient"><button type="button" data-d="starch" aria-pressed="true">Starch</button><button type="button" data-d="protein" aria-pressed="false">Protein</button><button type="button" data-d="fat" aria-pressed="false">Fat</button><button type="button" data-d="fiber" aria-pressed="false">Fiber</button></div>
+<div class="g2">
+<div class="diag" id="digPic"></div>
+<ol class="route" id="digSteps"></ol>
+</div></div>
+<div class="g2" style="margin-top:18px">
+<div class="card"><h3>Absorption: getting into the blood</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Nutrient</th><th>How it enters intestine cells</th></tr></thead>
+<tbody>
+<tr><td data-l="Nutrient">Fatty acids, monoglycerides</td><td data-l="How">Simple diffusion (nonpolar, slips through the bilayer)</td></tr>
+<tr><td data-l="Nutrient">Fructose</td><td data-l="How">Facilitated diffusion (carrier protein, high → low)</td></tr>
+<tr><td data-l="Nutrient">Glucose, amino acids</td><td data-l="How">Active transport, riding in with Na⁺ (the Na/K pump keeps Na⁺ crowded outside)</td></tr>
+</tbody></table></div>
+<p class="small">The inside of the small intestine is folded into millions of tiny fingers (villi), which give it a huge surface area for absorbing nutrients.</p></div>
+<div class="card"><h3>Why your cells need it</h3>
+<p>After absorption, the <b>blood</b> carries monomers to every cell. Cells use them two ways:</p>
+<ul class="tight"><li><b>Energy</b>: glucose (and fats) are broken down in cellular respiration to make ATP.</li><li><b>Building</b>: amino acids, sugars and fatty acids are joined (by dehydration synthesis) into the cell's own proteins, membranes and stores.</li></ul>
+<p class="small">So the same monomers get taken apart in your gut and rebuilt in your cells.</p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-cyc"><div class="in">
+<h2>Matter cycles, energy flows</h2>
+<div class="g2">
+<div class="diag" id="cycPic"></div>
+<div>
+<ul class="tight">
+<li>When an animal eats, it takes in the producer's <b>matter</b> (carbon, nitrogen, phosphorus) and the <b>energy</b> stored in its bonds.</li>
+<li><b>Decomposers</b> (bacteria and fungi) break down dead organisms and waste, returning nutrients to the soil and CO₂ to the air for plants to use again. Matter is <b>recycled</b>.</li>
+<li>Energy is <b>not</b> recycled. At each step organisms use energy for life processes and lose it as <b>heat</b>, so an ecosystem needs a constant new supply of energy from the sun (or chemicals, for chemoautotrophs).</li>
+</ul>
+<p class="small">This links straight back to the Ecology unit's 10% rule.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band" id="s-skill"><div class="in">
+<h2>Skills the test checks</h2>
+<div class="g3">
+<div class="card"><h3>Break down the word</h3><p>Photo/chemo, auto/hetero, mono/poly, macro/micro, hydro/lysis. If you know the parts, you can work out a term you've forgotten: <b>chemoautotroph</b> = energy from chemicals, makes its own food from CO₂.</p></div>
+<div class="card"><h3>Count the waters</h3><p>A polysaccharide of 50 glucose monomers took <b>49</b> dehydration reactions to build and releases 49 waters. Digesting it completely uses 49 waters.</p></div>
+<div class="card"><h3>Read a food label</h3><p>Carbohydrate grams → glucose for quick energy; protein grams → amino acids for building; fat grams → fatty acids and glycerol for stored energy and membranes.</p></div>
+</div>
+</div></div>
+
+<div class="band alt" id="s-trap"><div class="in">
+<h2>Watch out for these mix-ups</h2>
+<ul class="tight">
+<li>Autotroph is about <b>carbon</b> (makes organic molecules from CO₂). Phototroph is about <b>energy</b> (from light). A plant is both.</li>
+<li>Animals are <b>chemo</b>heterotrophs: their energy comes from chemical bonds in food, not from light.</li>
+<li><b>Macronutrient</b> (an element needed in large amounts) is not the same as <b>macromolecule</b> (a big molecule).</li>
+<li>Micronutrients are still essential. "Trace amount" doesn't mean "optional".</li>
+<li>Dehydration synthesis <b>removes</b> water to build; hydrolysis <b>adds</b> water to break.</li>
+<li>Lipids are not made of a long chain of identical monomers the way the other three are.</li>
+<li>Plants can't use N₂ straight from the air; bacteria have to convert it first.</li>
+<li>Fiber is a carbohydrate (cellulose) that humans can't digest, which is why it leaves as waste.</li>
+<li>Decomposers recycle <b>matter</b>, never energy.</li>
+</ul>
+</div></div>
+</section>
+
+<!-- ================= TEST ================= -->
+<section class="v" id="v-test">
+<div class="bar"><span class="score" id="score">0 / 0 points</span><div class="meter"><i id="meterI"></i></div><button type="button" id="showAll">Show all answers</button><button type="button" id="reset">Reset</button></div>
+<div class="band"><div class="in">
+<h2>Practice test</h2>
+<p>New questions built from the unit's objectives and readings. Answer, then press <b>Check</b>. For written answers, write yours first, then reveal the model answer and mark yourself honestly.</p>
+<div id="quiz"></div>
+<section class="unl" id="unlimited" aria-labelledby="unlH">
+<h2 id="unlH">Unlimited practice mode</h2>
+<p>Gemini writes a fresh nutrients question every time. It adapts as you go: topics you miss come up more often, and questions get harder after a streak and easier after a miss.</p>
+<div class="ctl"><select id="unlTopic" aria-label="Topic"></select><button type="button" class="go" id="unlNew">New question</button><button type="button" id="unlReset">Reset progress</button></div>
+<p class="small" id="unlStat" style="margin:8px 0 0"></p>
+<div id="unlQ"></div>
+<details style="margin-top:12px"><summary class="small" style="cursor:pointer">How you're doing by topic</summary><div class="mast" id="unlMast"></div></details>
+</section>
+</div></div>
+</section>
+
+<section class="v" id="v-sources">
+<div class="band"><div class="in sources">
+<h2>Sources</h2>
+<p>The review follows the class materials first. Facts that go beyond them were checked against the references below.</p>
+<h3>From Google Classroom (Biology)</h3>
+<ul>
+<li>How Organisms Obtain and Meet Nutritional Needs: the unit objectives and the reading (adapted from Georgia Tech's Organismal Biology)</li>
+<li>Life's Building Blocks &amp; Macromolecules: the "Life's Building Blocks" slides (CHNOPS, monomers and polymers, the four macromolecules, hydrolysis)</li>
+<li>Biomolecules on the Menu and A Trip Through Digestion</li>
+</ul>
+<h3>Outside references</h3>
+<ul id="nutRefs"></ul>
+</div></div>
+</section>
+
+<footer class="band"><div class="in">
+<details class="aiset" id="aiset"><summary>Gemini settings</summary>
+<div class="grid">
+<p class="small" style="margin:0">Paste a Gemini API key from Google AI Studio. It is saved only in this browser on this device, is never part of the file, and goes only to Google's Gemini service when you press a Gemini button.</p>
+<label for="gemKey">API key</label><input type="password" id="gemKey" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+<label for="gemModel">Model</label><input type="text" id="gemModel" autocomplete="off" spellcheck="false" value="gemini-3.5-flash-lite">
+<div class="acts" style="margin-top:0"><button type="button" class="go" id="gemSave">Save</button><button type="button" id="gemForget">Forget key</button></div>
+<p class="small" id="gemStat" aria-live="polite" style="margin:0"></p>
+</div></details>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+/* ===== shared picture helpers (all units) ===== */
+const C={g:'var(--carb)',o:'var(--coral)',y:'var(--gold)',b:'var(--sea)',p:'var(--prot)',ink:'var(--ink)',m:'var(--mut)'};
+/* small organism icons, drawn around (x,y) at scale s */
+function ico(k,x,y,s=1){
+  const T=`transform="translate(${x} ${y}) scale(${s})"`;
+  const brown='color-mix(in srgb,var(--gold) 45%,#5a3a1a)',fur='color-mix(in srgb,var(--mut) 70%,#8a6a4a)';
+  switch(k){
+  case 'grass':return `<g ${T}><path d="M-18 14 q2 -22 -6 -34 q10 12 10 34z M-6 14 q0 -30 4 -42 q4 16 2 42z M6 14 q2 -24 12 -32 q-6 14 -4 32z M14 14 q4 -16 14 -20 q-8 10 -6 20z" fill="var(--carb)"/></g>`;
+  case 'bush':return `<g ${T}><circle cx="-10" cy="0" r="13" fill="color-mix(in srgb,var(--carb) 80%,#063)"/><circle cx="8" cy="-4" r="15" fill="color-mix(in srgb,var(--carb) 80%,#063)"/><circle cx="0" cy="8" r="12" fill="color-mix(in srgb,var(--carb) 70%,#063)"/><g fill="var(--coral)"><circle cx="-8" cy="-2" r="3"/><circle cx="6" cy="-10" r="3"/><circle cx="12" cy="4" r="3"/><circle cx="-2" cy="10" r="3"/></g></g>`;
+  case 'tree':return `<g ${T}><rect x="-4" y="4" width="8" height="18" fill="${brown}"/><circle cx="0" cy="-8" r="18" fill="color-mix(in srgb,var(--carb) 85%,#063)"/></g>`;
+  case 'rabbit':return `<g ${T}><ellipse cx="0" cy="4" rx="16" ry="11" fill="${fur}"/><circle cx="14" cy="-6" r="8" fill="${fur}"/><ellipse cx="12" cy="-20" rx="3" ry="9" fill="${fur}"/><ellipse cx="18" cy="-19" rx="3" ry="9" fill="${fur}"/><circle cx="-16" cy="2" r="4" fill="#fff"/><circle cx="17" cy="-7" r="1.6" fill="#111"/></g>`;
+  case 'mouse':return `<g ${T}><ellipse cx="0" cy="4" rx="12" ry="8" fill="color-mix(in srgb,var(--mut) 80%,#777)"/><circle cx="11" cy="-1" r="6" fill="color-mix(in srgb,var(--mut) 80%,#777)"/><circle cx="9" cy="-7" r="4" fill="color-mix(in srgb,var(--coral) 40%,#bbb)"/><path d="M-12 6 q-12 2 -14 -8" fill="none" stroke="color-mix(in srgb,var(--mut) 80%,#777)" stroke-width="2"/><circle cx="14" cy="-2" r="1.3" fill="#111"/></g>`;
+  case 'hopper':return `<g ${T}><ellipse cx="0" cy="0" rx="15" ry="5" fill="color-mix(in srgb,var(--carb) 70%,#9c3)"/><circle cx="14" cy="-2" r="4" fill="color-mix(in srgb,var(--carb) 70%,#9c3)"/><path d="M-4 3 l-8 10 M4 3 l10 -12 l6 16" fill="none" stroke="color-mix(in srgb,var(--carb) 60%,#360)" stroke-width="2"/></g>`;
+  case 'frog':return `<g ${T}><ellipse cx="0" cy="4" rx="14" ry="10" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="-7" cy="-6" r="5" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="7" cy="-6" r="5" fill="color-mix(in srgb,var(--carb) 85%,#0a5)"/><circle cx="-7" cy="-7" r="2" fill="#111"/><circle cx="7" cy="-7" r="2" fill="#111"/></g>`;
+  case 'snake':return `<g ${T}><path d="M-22 8 q8 -16 16 0 t16 0 t14 -6" fill="none" stroke="color-mix(in srgb,var(--gold) 70%,#463)" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="2" r="1.5" fill="#111"/></g>`;
+  case 'fox':return `<g ${T}><ellipse cx="-2" cy="4" rx="16" ry="9" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><path d="M-16 4 q-16 -2 -18 12 q12 2 18 -6z" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><circle cx="-31" cy="13" r="3" fill="#fff"/><path d="M8 0 l14 -4 l-4 12z" fill="color-mix(in srgb,var(--coral) 85%,#e60)"/><path d="M10 -2 l2 -10 l5 8 M15 -4 l4 -8 l2 9" fill="color-mix(in srgb,var(--coral) 70%,#a30)"/><circle cx="16" cy="0" r="1.4" fill="#111"/></g>`;
+  case 'hawk':return `<g ${T}><path d="M-28 -2 q14 -14 28 2 q14 -16 28 -2 q-14 0 -22 10 l-6 8 l-6 -8 q-8 -10 -22 -10z" fill="color-mix(in srgb,var(--gold) 40%,#5a3418)"/><circle cx="0" cy="2" r="4" fill="color-mix(in srgb,var(--gold) 60%,#fff)"/></g>`;
+  case 'deer':return `<g ${T}><ellipse cx="0" cy="2" rx="18" ry="9" fill="${brown}"/><rect x="-14" y="8" width="3" height="14" fill="${brown}"/><rect x="10" y="8" width="3" height="14" fill="${brown}"/><path d="M14 -2 l6 -12 l6 2 l-4 12z" fill="${brown}"/><path d="M20 -14 l-4 -10 M20 -14 l6 -10 M24 -20 l4 -2" stroke="${brown}" stroke-width="2" fill="none"/></g>`;
+  case 'wolf':return `<g ${T}><ellipse cx="0" cy="2" rx="19" ry="9" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><path d="M14 -4 l14 2 l-6 10z" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><path d="M15 -4 l2 -10 l5 8" fill="color-mix(in srgb,var(--mut) 70%,#333)"/><path d="M-18 0 q-12 4 -14 14" stroke="color-mix(in srgb,var(--mut) 85%,#555)" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-12" y="8" width="3" height="12" fill="color-mix(in srgb,var(--mut) 85%,#555)"/><rect x="10" y="8" width="3" height="12" fill="color-mix(in srgb,var(--mut) 85%,#555)"/></g>`;
+  case 'mush':return `<g ${T}><rect x="-4" y="-2" width="8" height="16" rx="3" fill="color-mix(in srgb,var(--gold) 20%,#eee)"/><path d="M-16 0 q16 -26 32 0z" fill="var(--coral)"/><g fill="#fff"><circle cx="-6" cy="-7" r="2.5"/><circle cx="5" cy="-10" r="2"/><circle cx="9" cy="-4" r="2"/></g></g>`;
+  case 'otter':return `<g ${T}><ellipse cx="0" cy="0" rx="20" ry="7" fill="${brown}"/><circle cx="20" cy="-3" r="7" fill="${brown}"/><circle cx="23" cy="-4" r="1.4" fill="#111"/></g>`;
+  case 'urchin':return `<g ${T}><circle r="9" fill="var(--prot)"/>${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return `<line x1="${(9*Math.cos(a)).toFixed(1)}" y1="${(9*Math.sin(a)).toFixed(1)}" x2="${(17*Math.cos(a)).toFixed(1)}" y2="${(17*Math.sin(a)).toFixed(1)}" stroke="var(--prot)" stroke-width="2"/>`}).join('')}</g>`;
+  case 'kelp':return `<g ${T}><path d="M0 20 q-10 -20 0 -40 q10 -20 0 -40" fill="none" stroke="color-mix(in srgb,var(--gold) 60%,#253)" stroke-width="4"/><g fill="color-mix(in srgb,var(--gold) 55%,#364)"><ellipse cx="6" cy="0" rx="7" ry="3"/><ellipse cx="-7" cy="-20" rx="7" ry="3"/><ellipse cx="6" cy="-40" rx="7" ry="3"/></g></g>`;
+  case 'willow':return `<g ${T}><path d="M0 20 v-26" stroke="${brown}" stroke-width="4"/><path d="M0 -6 q-16 6 -20 22 M0 -6 q16 6 20 22 M0 -8 q-8 10 -10 26 M0 -8 q8 10 10 26" fill="none" stroke="var(--carb)" stroke-width="3"/></g>`;
+  case 'elk':return ico('deer',x,y,s);
+  case 'sun':return `<g ${T}><circle r="20" fill="var(--gold)"/>${Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2;return `<line x1="${(26*Math.cos(a)).toFixed(1)}" y1="${(26*Math.sin(a)).toFixed(1)}" x2="${(36*Math.cos(a)).toFixed(1)}" y2="${(36*Math.sin(a)).toFixed(1)}" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>`}).join('')}</g>`;
+  }return '';}
+const arrowDef=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+const heat=(x,y,d=0)=>`<path class="a-flash" style="animation-delay:${d}s" d="M${x} ${y} q5 -6 0 -12 t0 -12 t0 -12" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>`;
+/* ---- reusable instant-feedback sorter ---- */
+function sorter(host,score,items,opts){
+  host.innerHTML=items.map(([t],i)=>`<div class="item"><span>${t}</span><select data-i="${i}" aria-label="${escH(t)}"><option value="">Choose…</option>${opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+  const upd=()=>{let ok=0,n=0;host.querySelectorAll('select').forEach(s=>{if(s.value==='')return;n++;const r=+s.value===items[+s.dataset.i][1];ok+=r;s.classList.toggle('right',r);s.classList.toggle('wrong',!r)});
+    score.textContent=n?`${ok} of ${n} right so far${ok===items.length?'. All correct!':''}`:''};
+  host.addEventListener('change',upd);}
+/* esc is defined later by the engine; hoisted const is not available yet, so define a local one */
+function escH(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ================= OBTAINING NUTRIENTS: pictures ================= */
+const leafG='color-mix(in srgb,var(--carb) 80%,#063)';
+const mv=(path,dur,begin,col,r=6,extra='')=>`<circle r="${r}" fill="${col}" opacity="0"${extra}><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${path}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></circle>`;
+const hex=(x,y,r,fill,stroke)=>{let p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>`};
+const tailP=(x,y,n=6,w=12)=>{let s=`${x},${y}`;for(let i=1;i<=n;i++)s+=` ${x+i*w},${y+(i%2?10:0)}`;return `<polyline points="${s}" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`};
+const AA=['var(--prot)','var(--coral)','var(--sea)','var(--gold)','var(--carb)'];
+
+/* ---- hero: energy flows, matter cycles ---- */
+(function(){
+ const ePath='M95 95 L300 175 L560 255 L600 120';
+ const mPath='M300 200 C400 250 480 270 560 268 C650 268 740 290 800 300 C760 345 520 350 330 335 C300 300 300 240 300 200 Z';
+ let s=`<svg viewBox="0 0 1000 400" role="img" aria-label="Energy and matter in a meadow: sunlight and carbon dioxide feed a tree, a rabbit eats the plant, a mushroom decomposes waste and returns minerals to the soil; energy leaves as heat while matter cycles">
+<defs>${arrowDef('nh','var(--ink)')}${arrowDef('ng','var(--gold)')}${arrowDef('nc','var(--carb)')}<linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="color-mix(in srgb,var(--sea) 14%,var(--bg))"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+<rect width="1000" height="310" fill="url(#nsky)"/><rect y="300" width="1000" height="100" fill="color-mix(in srgb,var(--gold) 30%,#6b4a2a)" opacity=".55"/>
+<path d="M0 302 q120 -14 250 -4 t250 -4 t260 4 t240 -6 v12 h-1000z" fill="color-mix(in srgb,var(--carb) 55%,var(--bg))"/>
+${ico('sun',80,75,1.2)}
+<line x1="104" y1="96" x2="250" y2="160" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6" class="wflow" marker-end="url(#ng)"/>
+<text x="120" y="150" font-size="14" style="fill:color-mix(in srgb,var(--gold) 70%,var(--ink))">light energy</text>
+<g font-size="16" font-weight="700" style="fill:var(--mut)"><text x="40" y="225">CO₂</text><text x="70" y="262">CO₂</text></g>
+<path d="M88 228 q80 -10 160 -40" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-dasharray="5 5" class="wflow" marker-end="url(#nh)"/>
+<text x="96" y="285" font-size="13" style="fill:var(--mut)">carbon from the air</text>
+<g transform="translate(300 230)"><rect x="-9" y="0" width="18" height="72" rx="4" fill="color-mix(in srgb,var(--gold) 45%,#5a3a1a)"/><circle cx="0" cy="-30" r="58" fill="${leafG}"/><circle cx="-44" cy="0" r="34" fill="${leafG}"/><circle cx="44" cy="-4" r="36" fill="${leafG}"/></g>
+<g stroke="color-mix(in srgb,var(--gold) 45%,#5a3a1a)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M300 302 q-10 30 -40 50"/><path d="M300 302 q4 34 -6 70"/><path d="M300 302 q16 30 44 44"/></g>
+<g class="a-flash"><path d="M262 372 v-50 M300 384 v-56 M342 362 v-46" stroke="var(--sea)" stroke-width="2.5" stroke-dasharray="4 5" marker-end="url(#nh)"/></g>
+<text x="120" y="388" font-size="13" style="fill:var(--ink)">water + minerals (N, P, K)</text>
+<line x1="372" y1="245" x2="510" y2="268" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#nh)" class="wflow" stroke-dasharray="7 5"/>
+${ico('rabbit',560,272,2.4)}
+<path d="M610 290 q90 4 160 12" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5" class="wflow" marker-end="url(#nh)"/>
+<text x="618" y="282" font-size="13" style="fill:var(--mut)">waste, dead matter</text>
+<circle cx="770" cy="318" r="6" fill="color-mix(in srgb,var(--gold) 45%,#5a3a1a)"/><path d="M744 322 q10 -10 22 -4 q-8 10 -22 4z" fill="color-mix(in srgb,var(--gold) 60%,#8a5a20)"/>
+${ico('mush',820,296,2)}
+<path d="M790 340 q-200 46 -440 12" fill="none" stroke="var(--carb)" stroke-width="3" stroke-dasharray="7 6" class="wflow" marker-end="url(#nc)"/>
+<text x="470" y="384" font-size="13" font-weight="700" style="fill:var(--carb)">minerals back to the soil (matter recycled)</text>
+${heat(330,110,0)}${heat(575,215,.7)}${heat(840,240,1.4)}
+<text x="600" y="150" font-size="13" style="fill:var(--coral)">energy lost as heat</text>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="300" y="30">Plant</text><text x="560" y="200">Rabbit</text><text x="840" y="200">Mushroom</text></g>
+<g font-size="12.5" text-anchor="middle" style="fill:var(--mut)"><text x="300" y="48">photoautotroph (producer)</text><text x="560" y="218">chemoheterotroph (consumer)</text><text x="840" y="218">decomposer</text></g>
+<g font-size="13" font-weight="700"><circle cx="890" cy="34" r="6" fill="var(--gold)"/><text x="902" y="39">energy</text><circle cx="890" cy="58" r="6" fill="var(--carb)"/><text x="902" y="63">matter</text></g>
+${mv(ePath,6,0,'var(--gold)')}${mv(ePath,6,2,'var(--gold)')}${mv(ePath,6,4,'var(--gold)')}
+${mv(mPath,9,0,'var(--carb)')}${mv(mPath,9,3,'var(--carb)')}${mv(mPath,9,6,'var(--carb)')}
+</svg>`;
+ const h=$('#nutHero');h.classList.add('smil');h.innerHTML=s;})();
+
+/* ---- nutrition type picker ---- */
+(function(){
+ const D={'photo-auto':['Photoautotroph','Plants, algae and cyanobacteria. Light gives the energy; CO₂ gives the carbon to build sugars by photosynthesis.'],
+  'photo-hetero':['Photoheterotroph','Rare: a few kinds of bacteria. They capture light energy but take their carbon from organic molecules made by others.'],
+  'chemo-auto':['Chemoautotroph','Some bacteria and archaea, like those at deep-sea hydrothermal vents. They get energy from chemicals such as hydrogen sulfide and build sugars from CO₂ in total darkness.'],
+  'chemo-hetero':['Chemoheterotroph','Animals (including you), fungi and most bacteria. Food supplies both the energy (in its chemical bonds) and the carbon.']};
+ const st={e:'photo',c:'auto'};
+ function pic(){const sun=st.e==='photo';const co2=st.c==='auto';
+  let s=`<svg viewBox="0 0 420 150" role="img" aria-label="${sun?'Sunlight':'Chemical energy'} plus ${co2?'carbon dioxide':'organic food molecules'} feeding the organism"><defs>${arrowDef('nt','var(--ink)')}</defs>`;
+  s+=sun?ico('sun',60,52,1.1):`<g transform="translate(60 52)"><path d="M-14 -26 h28 M-8 -26 v18 l-16 30 q-3 8 6 8 h36 q9 0 6 -8 l-16 -30 v-18" fill="color-mix(in srgb,var(--prot) 25%,var(--bg))" stroke="var(--prot)" stroke-width="3" stroke-linejoin="round"/><circle cx="-4" cy="18" r="4" fill="var(--prot)"><animate attributeName="cy" values="20;0;20" dur="2s" repeatCount="indefinite"/></circle><circle cx="7" cy="14" r="3" fill="var(--prot)"><animate attributeName="cy" values="18;-2;18" dur="2.6s" repeatCount="indefinite"/></circle></g>`;
+  s+=`<text x="60" y="120" text-anchor="middle" font-size="13">${sun?'sunlight':'chemical bonds'}</text>`;
+  s+=co2?`<g transform="translate(60 0)"></g><g font-weight="700" font-size="20" text-anchor="middle"><circle cx="190" cy="52" r="10" fill="var(--mut)"/><circle cx="168" cy="52" r="9" fill="var(--coral)"/><circle cx="212" cy="52" r="9" fill="var(--coral)"/></g><text x="190" y="120" text-anchor="middle" font-size="13">CO₂ (inorganic)</text>`
+   :`${hex(178,52,18,'color-mix(in srgb,var(--gold) 30%,var(--bg))','var(--gold)')}${hex(208,52,18,'color-mix(in srgb,var(--gold) 30%,var(--bg))','var(--gold)')}<text x="193" y="120" text-anchor="middle" font-size="13">food (organic molecules)</text>`;
+  s+=`<line x1="96" y1="52" x2="148" y2="52" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" class="wflow"/><line x1="236" y1="52" x2="300" y2="52" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#nt)" class="wflow" stroke-dasharray="7 4"/>`;
+  const k=st.e+'-'+st.c;const org=k==='photo-auto'?ico('tree',350,52,1.6):k==='chemo-hetero'?ico('rabbit',350,58,1.8):`<g transform="translate(350 52)"><ellipse rx="26" ry="14" fill="color-mix(in srgb,${k==='chemo-auto'?'var(--coral)':'var(--prot)'} 60%,var(--bg))" stroke="${k==='chemo-auto'?'var(--coral)':'var(--prot)'}" stroke-width="2.5"/><path d="M26 0 q12 -6 18 4" fill="none" stroke="var(--ink)" stroke-width="2"/></g>`;
+  s+=org+`<text x="350" y="120" text-anchor="middle" font-size="13">${k==='photo-auto'?'plant':k==='chemo-hetero'?'animal':'bacterium'}</text></svg>`;
+  const w=$('#ntPic');w.classList.add('smil');w.innerHTML=s;$('#ntName').textContent=D[k][0];$('#ntEx').textContent=D[k][1];}
+ [['#ntE','e'],['#ntC','c']].forEach(([sel,key])=>{$(sel).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;st[key]=b.dataset.v;$(sel).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pic();})});
+ pic();})();
+sorter($('#typeSort'),$('#typeScore'),[['An oak tree',0],['A mushroom',3],['A human',3],['Seaweed (algae)',0],['Bacteria at a deep-sea vent that get energy from hydrogen sulfide and build sugars from CO₂',2],['Bacteria that capture light energy but take in organic carbon',1],['A cow',3],['Moss',0]],['Photoautotroph','Photoheterotroph','Chemoautotroph','Chemoheterotroph']);
+
+/* ---- CHNOPS explorer ---- */
+(function(){
+ const M=['Carbohydrates','Lipids','Proteins','Nucleic acids'];
+ const E={C:[[1,1,1,1],'Carbon is the backbone of every macromolecule. It can bond to four other atoms, so it forms long chains and rings.'],
+  H:[[1,1,1,1],'Hydrogen is in water and in almost every organic molecule.'],
+  N:[[0,0,1,1],'Nitrogen is in every amino acid (so every protein) and in the bases of DNA and RNA. Carbohydrates and most lipids have none.'],
+  O:[[1,1,1,1],'Oxygen is in water and in almost every organic molecule.'],
+  P:[[0,.5,0,1],'Phosphorus is in the backbone of DNA and RNA, in ATP (the cell\'s energy carrier) and in phospholipids, the lipids that make cell membranes.'],
+  S:[[0,0,1,0],'Sulfur is in a couple of amino acids, so it shows up in some proteins. It helps proteins hold their folded shape.']};
+ const icon=i=>i===0?hex(0,0,18,'color-mix(in srgb,var(--gold) 30%,var(--bg))','var(--gold)')+hex(31,0,18,'color-mix(in srgb,var(--gold) 30%,var(--bg))','var(--gold)')
+  :i===1?`<rect x="-14" y="-22" width="14" height="44" rx="5" fill="var(--coral)"/>${tailP(2,-18,4,9)}${tailP(2,-2,4,9)}${tailP(2,14,4,9)}`
+  :i===2?[0,1,2,3,4].map(j=>`<circle cx="${-14+j*12}" cy="${Math.sin(j)*8}" r="7" fill="${AA[j]}"/>`).join('')
+  :`<path d="M-14 -22 q14 22 0 44 M18 -22 q-14 22 0 44" fill="none" stroke="var(--sea)" stroke-width="4"/><g stroke="var(--prot)" stroke-width="3"><line x1="-8" y1="-12" x2="12" y2="-12"/><line x1="-6" y1="0" x2="10" y2="0"/><line x1="-8" y1="12" x2="12" y2="12"/></g>`;
+ const btns=$('#chnBtns');btns.innerHTML=Object.keys(E).map((k,i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}" style="font-weight:700;min-width:44px">${k}</button>`).join('');
+ function show(k){const [has,t]=E[k];let s=`<svg viewBox="0 0 440 130" role="img" aria-label="${k} is found in: ${M.filter((_,i)=>has[i]).join(', ')}">`;
+  M.forEach((m,i)=>{const x=55+i*110,v=has[i];s+=`<g opacity="${v?1:.25}" style="transition:opacity .4s"><rect x="${x-50}" y="8" width="100" height="100" rx="14" fill="var(--panel)" stroke="${v?'var(--sea)':'var(--line)'}" stroke-width="${v?3:1.5}"/><g transform="translate(${x-6} 50)">${icon(i)}</g><text x="${x}" y="96" text-anchor="middle" font-size="12.5" font-weight="700">${m}</text>${v===.5?`<text x="${x}" y="124" text-anchor="middle" font-size="11" style="fill:var(--mut)">phospholipids only</text>`:''}${v===1?`<circle cx="${x+38}" cy="20" r="10" fill="var(--ok)"/><path d="M${x+33} 20 l4 4 l7 -8" stroke="#fff" stroke-width="2.5" fill="none"/>`:''}</g>`});
+  $('#chnPic').innerHTML=s+'</svg>';$('#chnTxt').textContent=t;}
+ btns.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;btns.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.k)});
+ show('C');
+ $('#vennPic').innerHTML=`<svg viewBox="0 0 440 150" role="img" aria-label="Macronutrient elements such as carbon, hydrogen, nitrogen, oxygen, phosphorus and sulfur are built into macromolecules: carbohydrates, lipids, proteins and nucleic acids"><defs>${arrowDef('vb','var(--ink)')}</defs>
+<rect x="6" y="14" width="170" height="122" rx="16" fill="color-mix(in srgb,var(--sea) 12%,var(--bg))" stroke="var(--sea)" stroke-width="2"/><text x="91" y="38" text-anchor="middle" font-size="13" font-weight="700">Macronutrients</text><text x="91" y="54" text-anchor="middle" font-size="11.5" style="fill:var(--mut)">elements, large amounts</text>
+${['C','H','N','O','P','S','K','Ca','Mg'].map((e,i)=>`<g><circle cx="${36+(i%5)*30}" cy="${80+Math.floor(i/5)*32}" r="12" fill="var(--sea)"/><text x="${36+(i%5)*30}" y="${85+Math.floor(i/5)*32}" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff;stroke:none">${e}</text></g>`).join('')}
+<line x1="182" y1="75" x2="250" y2="75" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#vb)" class="wflow" stroke-dasharray="7 4"/><text x="216" y="66" text-anchor="middle" font-size="12">build</text>
+<rect x="256" y="14" width="178" height="122" rx="16" fill="color-mix(in srgb,var(--gold) 14%,var(--bg))" stroke="var(--gold)" stroke-width="2"/><text x="345" y="38" text-anchor="middle" font-size="13" font-weight="700">Macromolecules</text><text x="345" y="54" text-anchor="middle" font-size="11.5" style="fill:var(--mut)">big molecules</text>
+<g font-size="12.5" text-anchor="middle"><text x="345" y="78">carbohydrates</text><text x="345" y="96">lipids</text><text x="345" y="114">proteins</text><text x="345" y="132">nucleic acids</text></g></svg>`;
+})();
+sorter($('#mmSort'),$('#mmScore'),[['Nitrogen (N)',0],['Iron (Fe)',1],['Potassium (K)',0],['Zinc (Zn)',1],['Phosphorus (P)',0],['Copper (Cu)',1],['Calcium (Ca)',0],['Manganese (Mn)',1]],['Macronutrient','Micronutrient']);
+
+/* ---- nitrogen fixation ---- */
+(function(){
+ const n2=(x,y,d)=>`<g><animateTransform attributeName="transform" type="translate" values="0 0;10 -4;0 0" dur="${4+d}s" repeatCount="indefinite"/><circle cx="${x}" cy="${y}" r="9" fill="var(--prot)"/><circle cx="${x+15}" cy="${y}" r="9" fill="var(--prot)"/><text x="${x+7}" y="${y+4}" text-anchor="middle" font-size="9" font-weight="700" style="fill:#fff;stroke:none">N≡N</text></g>`;
+ let s=`<svg viewBox="0 0 480 270" role="img" aria-label="Nitrogen gas in the air cannot be used by the plant directly. Bacteria in the soil and in root nodules convert it to ammonium and nitrate, which the roots absorb to build proteins and DNA"><defs>${arrowDef('nf','var(--ink)')}${arrowDef('nfo','var(--carb)')}</defs>
+<rect width="480" height="150" fill="color-mix(in srgb,var(--sea) 8%,var(--bg))"/><rect y="150" width="480" height="120" fill="color-mix(in srgb,var(--gold) 30%,#6b4a2a)" opacity=".5"/>
+${n2(30,40,0)}${n2(90,80,1)}${n2(40,112,.5)}${n2(140,34,1.5)}<text x="20" y="18" font-size="12.5" font-weight="700">N₂ gas: about 78% of air</text>
+<path d="M170 80 q60 -20 120 0" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#nf)"/><g stroke="var(--bad)" stroke-width="4" stroke-linecap="round"><line x1="220" y1="58" x2="240" y2="78"/><line x1="240" y1="58" x2="220" y2="78"/></g><text x="230" y="104" text-anchor="middle" font-size="11.5" style="fill:var(--bad)">plants can't use N₂</text>
+<g transform="translate(350 96)"><path d="M0 54 v-60" stroke="${leafG}" stroke-width="5"/><ellipse cx="-22" cy="-8" rx="22" ry="10" fill="${leafG}" transform="rotate(-25 -22 -8)"/><ellipse cx="22" cy="-22" rx="22" ry="10" fill="${leafG}" transform="rotate(25 22 -22)"/><ellipse cx="-18" cy="-36" rx="18" ry="8" fill="${leafG}" transform="rotate(-30 -18 -36)"/></g>
+<g stroke="color-mix(in srgb,var(--gold) 45%,#5a3a1a)" stroke-width="3" fill="none"><path d="M350 150 q-20 40 -60 70"/><path d="M350 150 q6 50 -4 100"/><path d="M350 150 q30 30 70 50"/></g>
+<g fill="color-mix(in srgb,var(--coral) 55%,var(--bg))" stroke="var(--coral)" stroke-width="2"><circle cx="318" cy="196" r="9"/><circle cx="352" cy="218" r="8"/><circle cx="392" cy="182" r="9"/></g>
+<text x="410" y="230" font-size="11.5">root nodules</text><text x="410" y="244" font-size="11.5">full of bacteria</text>
+<path d="M120 130 q30 60 140 70" fill="none" stroke="var(--prot)" stroke-width="2.5" stroke-dasharray="6 5" class="wflow" marker-end="url(#nf)"/>
+<g transform="translate(150 196)">${[0,1,2,3].map(i=>`<rect x="${i*16-28}" y="${i%2*8-6}" width="12" height="6" rx="3" fill="var(--carb)"/>`).join('')}</g><text x="40" y="232" font-size="12" font-weight="700">soil bacteria</text><text x="40" y="248" font-size="11.5" style="fill:var(--mut)">N₂ → ammonium, nitrate</text>
+<path d="M200 214 q50 6 92 -2" fill="none" stroke="var(--carb)" stroke-width="3" class="wflow" stroke-dasharray="7 4" marker-end="url(#nfo)"/>
+<text x="350" y="20" text-anchor="middle" font-size="12" font-weight="700">→ proteins and DNA</text>
+<path d="M350 140 v-100" stroke="var(--carb)" stroke-width="2.5" stroke-dasharray="4 5" class="a-flash" marker-end="url(#nfo)"/>
+</svg>`;
+ const w=$('#nfixPic');w.classList.add('smil');w.innerHTML=s;})();
+
+/* ---- fertilizer test ---- */
+(function(){
+ function draw(){const n=+$('#fN').value;$('#fNv').textContent=n===0?'none':n<=2?'too little':n<=7?'about right':'too much';
+  const grow=n<=6?0.45+n*0.09:1-(n-6)*0.06;const h=Math.round(130*grow);
+  const leaf=n<=2?'color-mix(in srgb,var(--gold) 75%,var(--carb))':n<=7?leafG:'color-mix(in srgb,var(--carb) 55%,#7a4a1a)';
+  const tip=n>=8?'#7a3a10':leaf;
+  let s=`<svg viewBox="0 0 440 210" role="img" aria-label="Plant growth with ${$('#fNv').textContent} nitrogen"><rect y="180" width="160" height="30" fill="color-mix(in srgb,var(--gold) 30%,#6b4a2a)" opacity=".55"/>`;
+  s+=`<g style="transition:all .4s"><path d="M80 180 v-${h}" stroke="${leafG}" stroke-width="5"/>`;
+  const leaves=Math.max(2,Math.round(h/26));for(let i=0;i<leaves;i++){const y=180-14-i*(h-14)/leaves,side=i%2?1:-1;const droop=n>=9?12:0;
+   s+=`<ellipse cx="${80+side*20}" cy="${y+droop/2}" rx="20" ry="8" fill="${leaf}" transform="rotate(${side*(-22)+(droop?side*30:0)} ${80+side*20} ${y})"/><circle cx="${80+side*38}" cy="${y+droop/2+side*(-6)}" r="3.5" fill="${tip}"/>`}
+  s+=`</g>`;
+  // response curve
+  const X=v=>200+v*22,Y=g=>170-g*140;let pts=[];for(let v=0;v<=10;v+=.5){const g=v<=6?0.45+v*0.09:1-(v-6)*0.06;pts.push(`${X(v).toFixed(1)},${Y(g).toFixed(1)}`)}
+  s+=`<rect x="${X(3)}" y="24" width="${X(7)-X(3)}" height="146" fill="color-mix(in srgb,var(--ok) 12%,transparent)"/><text x="${(X(3)+X(7))/2}" y="40" text-anchor="middle" font-size="11.5" style="fill:var(--ok)">best range</text>`;
+  s+=`<line x1="200" y1="170" x2="425" y2="170" stroke="var(--mut)"/><line x1="200" y1="170" x2="200" y2="20" stroke="var(--mut)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--sea)" stroke-width="3"/>`;
+  s+=`<circle cx="${X(n)}" cy="${Y(grow)}" r="8" fill="var(--coral)" stroke="var(--bg)" stroke-width="2"/><text x="312" y="192" text-anchor="middle" font-size="12">nitrogen added →</text><text x="190" y="96" text-anchor="middle" font-size="12" transform="rotate(-90 190 96)">growth</text>`;
+  s+=`<text x="${X(1)}" y="62" text-anchor="middle" font-size="11" style="fill:var(--bad)">deficiency</text><text x="${X(9)}" y="62" text-anchor="middle" font-size="11" style="fill:var(--bad)">toxic</text></svg>`;
+  $('#fPic').innerHTML=s;
+  $('#fTxt').textContent=n<=2?'Deficiency: short plant with yellowing leaves. Without enough nitrogen it can\'t make enough proteins (or chlorophyll).':n<=7?'Healthy: enough nitrogen to build proteins and nucleic acids, so the plant grows tall and green.':'Too much: extra fertilizer can "burn" roots and leaves (brown tips, wilting). More is not always better.';}
+ $('#fN').addEventListener('input',draw);draw();})();
+
+/* ---- macromolecule explorer ---- */
+(function(){
+ const info=[
+  {n:'Carbohydrates',el:'C, H, O (about 1 C : 2 H : 1 O)',mono:'Monosaccharide (simple sugar), like glucose',poly:'Polysaccharide: starch (plant energy store), glycogen (animal energy store), cellulose (plant cell walls, fiber)',job:'Quick energy; cellulose gives plants structure',food:'Pasta, rice, bread, fruit',tip:'Sugars end in "-ose": glucose, fructose, sucrose.'},
+  {n:'Lipids',el:'C, H, O (phospholipids also have P)',mono:'Glycerol + fatty acids (lipids are not long chains of one repeating unit)',poly:'Fats and oils (triglycerides: glycerol + 3 fatty acids), phospholipids, steroids such as cholesterol, waxes',job:'Long-term energy storage, insulation and the cell membrane',food:'Oils, butter, nuts, avocado',tip:'Lipids are hydrophobic: they don\'t mix with water.'},
+  {n:'Proteins',el:'C, H, O, N (some have S)',mono:'Amino acids (20 kinds)',poly:'Polypeptide chain, which folds into a protein with a specific shape',job:'Build and repair tissue; enzymes speed up reactions; antibodies, hemoglobin, muscle',food:'Beans, lentils, eggs, dairy, tofu, fish',tip:'Shape is everything: if a protein loses its shape (from heat or acid), it stops working.'},
+  {n:'Nucleic acids',el:'C, H, O, N, P',mono:'Nucleotide: a sugar, a phosphate and a nitrogen base',poly:'DNA (double strand) and RNA (single strand)',job:'Store and pass on genetic information; instructions for making proteins',food:'Any food made of cells',tip:'ATP, the cell\'s energy carrier, is a modified nucleotide.'}];
+ const anim=(dx,i)=>`<animateTransform attributeName="transform" type="translate" values="${dx} 0;0 0;0 0;${dx} 0" keyTimes="0;.35;.8;1" dur="5s" repeatCount="indefinite"/>`;
+ const water=(x,y)=>`<g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.3;.4;.7;1" dur="5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -6;0 -34;0 -34" keyTimes="0;.3;.4;.7;1" dur="5s" repeatCount="indefinite"/><circle cx="${x}" cy="${y}" r="6" fill="var(--sea)"/><circle cx="${x-7}" cy="${y-5}" r="3.5" fill="var(--sea)" opacity=".7"/><circle cx="${x+7}" cy="${y-5}" r="3.5" fill="var(--sea)" opacity=".7"/></g>`;
+ function pic(m){let s=`<svg viewBox="0 0 420 220" role="img" aria-label="${info[m].n}: monomers joining into a polymer, releasing water">`;
+  if(m===0){for(let i=0;i<5;i++){const x=60+i*62;s+=`<g>${anim((i-2)*18,i)}${hex(x,100,26,'color-mix(in srgb,var(--gold) 30%,var(--bg))','var(--gold)')}<text x="${x}" y="104" text-anchor="middle" font-size="10">glucose</text></g>`;if(i<4)s+=water(x+31,80)}
+   s+=`<text x="210" y="170" text-anchor="middle" font-size="13" font-weight="700">monosaccharides → polysaccharide (starch)</text>`}
+  if(m===1){s+=`<rect x="80" y="48" width="38" height="120" rx="10" fill="var(--coral)"/><text x="99" y="186" text-anchor="middle" font-size="12">glycerol</text>`;
+   [70,108,146].forEach((y,i)=>{s+=`<g>${anim(50,i)}${tailP(124,y,8,22)}</g>`+water(124,y-12)});
+   s+=`<text x="262" y="196" text-anchor="middle" font-size="12">3 fatty acids</text><text x="210" y="24" text-anchor="middle" font-size="13" font-weight="700">glycerol + 3 fatty acids → triglyceride (fat)</text>`}
+  if(m===2){for(let i=0;i<7;i++){const x=40+i*52;s+=`<g>${anim((i-3)*16,i)}<circle cx="${x}" cy="100" r="20" fill="${AA[i%5]}"/><text x="${x}" y="104" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:#fff;stroke:none">amino</text></g>`;if(i<6)s+=water(x+26,76)}
+   s+=`<path d="M60 170 q30 -26 60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="var(--prot)" stroke-width="4" class="wflow" stroke-dasharray="10 4"/><text x="210" y="208" text-anchor="middle" font-size="13" font-weight="700">amino acids → polypeptide → folded protein</text>`}
+  if(m===3){for(let i=0;i<4;i++){const x=70+i*90;s+=`<g>${anim((i-1.5)*22,i)}<circle cx="${x-24}" cy="80" r="12" fill="var(--sea)"/><text x="${x-24}" y="84" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff;stroke:none">P</text><polygon points="${x},64 ${x+18},76 ${x+11},96 ${x-11},96 ${x-18},76" fill="color-mix(in srgb,var(--gold) 40%,var(--bg))" stroke="var(--gold)" stroke-width="2.5"/><rect x="${x-9}" y="100" width="18" height="44" rx="4" fill="${AA[i%4]}"/><text x="${x}" y="126" text-anchor="middle" font-size="10" font-weight="700" style="fill:#fff;stroke:none">${'ATGC'[i]}</text></g>`;if(i<3)s+=water(x+40,70)}
+   s+=`<text x="210" y="176" text-anchor="middle" font-size="12">phosphate · sugar · base</text><text x="210" y="200" text-anchor="middle" font-size="13" font-weight="700">nucleotides → DNA or RNA strand</text>`}
+  s+=`<text x="410" y="18" text-anchor="end" font-size="11" style="fill:var(--sea)">● water leaves as they join</text></svg>`;
+  const w=$('#macPic');w.classList.add('smil');w.innerHTML=s;const d=info[m];
+  $('#macInfo').innerHTML=`<h3 style="margin-top:0">${d.n}</h3><ul class="tight"><li><b>Elements:</b> ${d.el}</li><li><b>Monomer:</b> ${d.mono}</li><li><b>Polymer:</b> ${d.poly}</li><li><b>Job:</b> ${d.job}</li><li><b>Foods:</b> ${d.food}</li></ul><p class="small">${d.tip}</p>`;}
+ $('#macBtns').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;$('#macBtns').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pic(+b.dataset.m)});
+ pic(0);})();
+
+/* ---- build and break tool ---- */
+(function(){let joined=false;
+ function draw(anim){const n=+$('#rxN').value;$('#rxNv').textContent=n;const gap=joined?40:62,W=420;const x0=(W-(n-1)*gap)/2;
+  let s=`<svg viewBox="0 0 ${W} 170" role="img" aria-label="${n} monomers ${joined?'joined into a polymer':'separate'}">`;
+  if(joined)s+=`<line x1="${x0}" y1="100" x2="${x0+(n-1)*gap}" y2="100" stroke="var(--ink)" stroke-width="4"/>`;
+  for(let i=0;i<n;i++)s+=`<circle cx="${x0+i*gap}" cy="100" r="17" fill="${AA[i%5]}"/>`;
+  for(let i=0;i<n-1;i++){const x=x0+i*gap+gap/2;s+=`<g class="rxw" data-x="${x}" style="opacity:0;transition:transform 1.4s ease .3s,opacity 1.4s ease .3s"><circle cx="${x}" cy="100" r="7" fill="var(--sea)"/><circle cx="${x-8}" cy="94" r="4" fill="var(--sea)"/><circle cx="${x+8}" cy="94" r="4" fill="var(--sea)"/><text x="${x}" y="80" text-anchor="middle" font-size="10" font-weight="700">H₂O</text></g>`}
+  s+=`<text x="${W/2}" y="150" text-anchor="middle" font-size="13" font-weight="700">${joined?'1 polymer':n+' monomers'}</text></svg>`;
+  $('#rxPic').innerHTML=s;
+  const ws=[...$('#rxPic').querySelectorAll('.rxw')];
+  if(anim==='join'){ws.forEach(w=>{w.style.transform='translate(0,0)';w.style.opacity='1'});requestAnimationFrame(()=>requestAnimationFrame(()=>ws.forEach(w=>{w.style.transform='translate(0,-70px)';w.style.opacity='0'})))}
+  if(anim==='break'){ws.forEach(w=>{w.style.transform='translate(0,-70px)';w.style.opacity='1'});requestAnimationFrame(()=>requestAnimationFrame(()=>ws.forEach(w=>{w.style.transform='translate(0,0)';w.style.opacity='0'})))}
+  $('#rxTxt').innerHTML=anim==='join'?`<b>Dehydration synthesis:</b> ${n} monomers → 1 polymer + <b>${n-1}</b> H₂O released.`:anim==='break'?`<b>Hydrolysis:</b> 1 polymer + <b>${n-1}</b> H₂O → ${n} monomers.`:`${n} separate monomers. Press Join.`;
+  $('#rxJoin').disabled=joined;$('#rxBreak').disabled=!joined;}
+ $('#rxN').addEventListener('input',()=>{joined=false;draw()});
+ $('#rxJoin').addEventListener('click',()=>{joined=true;draw('join')});
+ $('#rxBreak').addEventListener('click',()=>{joined=false;draw('break')});
+ draw();})();
+
+/* ---- menu ---- */
+sorter($('#foodSort'),$('#foodScore'),[['Spaghetti',0],['Olive oil',1],['Egg whites',2],['Rice',0],['Butter',1],['Tofu',2],['Honey',0],['Avocado',1]],['Carbohydrate','Lipid','Protein']);
+(function(){let s=`<svg viewBox="0 0 440 230" role="img" aria-label="A plate of pasta, tofu and olive oil digesting into glucose, amino acids, and fatty acids with glycerol"><defs>${arrowDef('pl','var(--ink)')}</defs>
+<ellipse cx="120" cy="115" rx="108" ry="96" fill="var(--panel)" stroke="var(--line)" stroke-width="3"/><ellipse cx="120" cy="115" rx="84" ry="72" fill="none" stroke="var(--line)"/>
+<g stroke="color-mix(in srgb,var(--gold) 70%,#c90)" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M70 80 q20 -18 40 0 t40 0"/><path d="M66 94 q22 -16 44 2 t40 -2"/><path d="M74 108 q18 -14 36 0 t36 0"/></g>
+<g fill="color-mix(in srgb,var(--prot) 25%,#f5f0e0)" stroke="var(--prot)" stroke-width="1.5"><rect x="82" y="128" width="22" height="22" rx="4"/><rect x="108" y="134" width="22" height="22" rx="4"/><rect x="134" y="126" width="22" height="22" rx="4"/></g>
+<ellipse cx="170" cy="100" rx="14" ry="9" fill="color-mix(in srgb,var(--coral) 40%,#fc6)" opacity=".8"/>
+<g font-size="12" text-anchor="middle"><text x="110" y="64">pasta</text><text x="120" y="176">tofu</text><text x="184" y="84">oil</text></g>
+<g stroke="var(--ink)" stroke-width="2" marker-end="url(#pl)" class="wflow" stroke-dasharray="6 4" fill="none"><path d="M200 70 q40 -40 80 -36"/><path d="M215 115 h65"/><path d="M200 165 q40 40 80 36"/></g>
+${hex(300,34,13,'color-mix(in srgb,var(--gold) 30%,var(--bg))','var(--gold)')}<text x="320" y="39" font-size="13" font-weight="700">glucose</text>
+${[0,1,2].map(i=>`<circle cx="${296+i*16}" cy="115" r="7" fill="${AA[i]}"/>`).join('')}<text x="350" y="120" font-size="13" font-weight="700">amino acids</text>
+<rect x="290" y="190" width="10" height="24" rx="3" fill="var(--coral)"/>${tailP(304,194,4,8)}<text x="342" y="207" font-size="13" font-weight="700">fatty acids</text><text x="342" y="222" font-size="12" style="fill:var(--mut)">+ glycerol</text>
+<text x="240" y="140" text-anchor="middle" font-size="11" style="fill:var(--mut)">hydrolysis</text></svg>`;
+ $('#platePic').innerHTML=s;})();
+
+/* ---- digestion follower ---- */
+(function(){
+ const full='M150 30 L150 124 C150 150 128 162 146 186 C162 204 200 198 210 198 C234 212 226 252 196 254 C150 258 112 254 112 272 C112 292 208 280 208 300 C208 322 112 312 112 330 C112 344 96 346 82 340 L80 248 Q80 236 92 236 L228 236 Q240 236 240 248 L240 352 Q240 366 226 368 L172 372 L156 390';
+ const toSI='M150 30 L150 124 C150 150 128 162 146 186 C162 204 200 198 210 198 C234 212 226 252 196 254 C150 258 112 254 112 272 C112 292 208 280 208 300 C208 322 112 312 112 330';
+ const N={starch:{col:'var(--gold)',st:['b','p','p','ba','n'],steps:['Chewing plus saliva: an enzyme in saliva (amylase) starts breaking starch into sugars.','Muscles squeeze the food down. No digestion here.','Stomach acid; no starch digestion happens here.','Enzymes from the pancreas finish the job: starch becomes glucose, which is absorbed into the blood (active transport with Na⁺).','Nothing left to digest.']},
+  protein:{col:'var(--prot)',st:['p','p','b','ba','n'],steps:['Chewing breaks food into smaller pieces, but no chemical digestion of protein.','Muscles squeeze the food down.','Protein digestion begins: stomach acid unfolds proteins and the enzyme pepsin cuts them into shorter chains.','Pancreatic enzymes finish: amino acids are absorbed into the blood (active transport with Na⁺).','Nothing left to digest.']},
+  fat:{col:'var(--coral)',st:['p','p','p','ba','n'],steps:['Chewed and mixed, but fat isn\'t chemically digested yet.','Muscles squeeze the food down.','Churned into smaller blobs.','Bile from the liver breaks fat into tiny droplets; lipase from the pancreas splits it into fatty acids and glycerol, which diffuse into intestine cells.','Nothing left to digest.']},
+  fiber:{col:'var(--carb)',st:['p','p','p','p','a'],steps:['Chewed into smaller pieces.','Muscles squeeze the food down.','Churned, but not digested.','Humans have no enzyme that breaks cellulose, so fiber passes straight through.','Water is absorbed here. Gut bacteria break down a little fiber; the rest leaves as waste and helps keep food moving.']}};
+ const names=['Mouth','Esophagus','Stomach','Small intestine','Large intestine'];
+ const tag={b:'<span class="chip f">broken down</span>',a:'<span class="chip w">absorbed</span>',ba:'<span class="chip f">broken down</span> <span class="chip w">absorbed</span>',p:'<span class="chip">passes through</span>',n:'<span class="chip">nothing happens</span>'};
+ function show(k){const d=N[k];const hi=i=>d.st[i].includes('b')?'var(--coral)':d.st[i].includes('a')?'var(--sea)':'var(--line)';const sw=i=>d.st[i]==='p'||d.st[i]==='n'?2:5;
+  let s=`<svg viewBox="0 0 340 400" role="img" aria-label="Path of ${k} through the digestive system">
+<path d="M80 340 L80 248 Q80 236 92 236 L228 236 Q240 236 240 248 L240 352 Q240 366 226 368 L172 372 L156 390" fill="none" stroke="${hi(4)}" stroke-width="${sw(4)+20}" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+<path d="M80 340 L80 248 Q80 236 92 236 L228 236 Q240 236 240 248 L240 352 Q240 366 226 368 L172 372 L156 390" fill="none" stroke="color-mix(in srgb,var(--carb) 55%,var(--bg))" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="150" cy="34" rx="28" ry="15" fill="color-mix(in srgb,var(--coral) 45%,var(--bg))" stroke="${hi(0)}" stroke-width="${sw(0)}"/>
+<rect x="143" y="48" width="14" height="82" rx="7" fill="color-mix(in srgb,var(--coral) 30%,var(--bg))" stroke="${hi(1)}" stroke-width="${sw(1)}"/>
+<path d="M150 124 C150 150 118 150 120 180 C122 214 204 216 216 178 C228 142 198 116 172 128 C162 133 157 128 157 120 Z" fill="color-mix(in srgb,var(--coral) 45%,var(--bg))" stroke="${hi(2)}" stroke-width="${sw(2)}"/>
+<path d="M210 198 C234 212 226 252 196 254 C150 258 112 254 112 272 C112 292 208 280 208 300 C208 322 112 312 112 330 C112 344 96 346 82 340" fill="none" stroke="${hi(3)}" stroke-width="${sw(3)+12}" stroke-linecap="round" opacity=".6"/>
+<path d="M210 198 C234 212 226 252 196 254 C150 258 112 254 112 272 C112 292 208 280 208 300 C208 322 112 312 112 330 C112 344 96 346 82 340" fill="none" stroke="color-mix(in srgb,var(--gold) 60%,var(--bg))" stroke-width="11" stroke-linecap="round"/>
+<g font-size="13"><text x="186" y="39">Mouth</text><text x="166" y="94">Esophagus</text><text x="232" y="160">Stomach</text><text x="252" y="300" font-size="12">Large</text><text x="252" y="315" font-size="12">intestine</text><text x="8" y="392" font-size="12">Small intestine</text></g>
+<line x1="58" y1="380" x2="110" y2="334" stroke="var(--ink)" stroke-width="1.2"/>
+${mv(k==='fiber'?full:toSI,7,0,d.col,8,' stroke="var(--bg)" stroke-width="2"')}${mv(k==='fiber'?full:toSI,7,3.5,d.col,8,' stroke="var(--bg)" stroke-width="2"')}
+</svg>`;
+  const w=$('#digPic');w.classList.add('smil');w.innerHTML=s;
+  $('#digSteps').innerHTML=names.map((n,i)=>`<li><b>${n}</b>${tag[d.st[i]]} ${d.steps[i]}</li>`).join('');}
+ $('#digBtns').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;$('#digBtns').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.d)});
+ show('starch');})();
+
+/* ---- cycle picture ---- */
+(function(){const loop='M120 70 C220 20 330 40 360 120 C380 190 300 250 210 250 C110 250 40 200 50 130 C55 100 80 85 120 70 Z';
+ let s=`<svg viewBox="0 0 440 290" role="img" aria-label="Matter cycles from plant to animal to decomposer to soil and back to the plant, while energy enters from the sun and leaves as heat"><defs>${arrowDef('cy','var(--carb)')}${arrowDef('cg','var(--gold)')}</defs>
+<path d="${loop}" fill="none" stroke="var(--carb)" stroke-width="4" stroke-dasharray="10 6" class="wflow"/>
+${ico('tree',110,72,1.3)}${ico('rabbit',350,118,1.4)}${ico('mush',230,246,1.4)}
+<g transform="translate(60 172)"><rect x="-26" y="-12" width="52" height="24" rx="8" fill="color-mix(in srgb,var(--gold) 30%,#6b4a2a)" opacity=".7"/><text y="5" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff;stroke:none">soil</text></g>
+<g font-size="12" font-weight="700"><text x="64" y="30">producer</text><text x="372" y="160">consumer</text><text x="262" y="276">decomposer</text></g>
+<text x="210" y="150" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--carb)">matter cycles</text>
+<text x="210" y="168" text-anchor="middle" font-size="12" style="fill:var(--mut)">C, N, P used again and again</text>
+${ico('sun',30,30,.8)}<line x1="46" y1="44" x2="90" y2="60" stroke="var(--gold)" stroke-width="3" marker-end="url(#cg)"/>
+${heat(150,46,0)}${heat(392,96,.7)}${heat(262,222,1.4)}
+<text x="410" y="40" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--coral)">energy flows one way:</text><text x="410" y="56" text-anchor="end" font-size="12" style="fill:var(--coral)">in as light, out as heat</text>
+${mv(loop,8,0,'var(--carb)')}${mv(loop,8,2.7,'var(--carb)')}${mv(loop,8,5.4,'var(--carb)')}</svg>`;
+ const w=$('#cycPic');w.classList.add('smil');w.innerHTML=s;})();
+
+/* ---- outside references ---- */
+$('#nutRefs').innerHTML=[
+ ['https://organismalbio.biosci.gatech.edu/?p=6029','Organismal Biology (Georgia Tech): Nutrient Acquisition by Animals','the textbook the class reading was adapted from; animals as chemoheterotrophs, digestion and absorption.'],
+ ['https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules','OpenStax Biology 2e, 3.1 Synthesis of Biological Macromolecules','monomers, polymers, dehydration synthesis and hydrolysis.'],
+ ['https://openstax.org/books/biology-2e/pages/31-1-nutritional-requirements-of-plants','OpenStax Biology 2e, 31.1 Nutritional Requirements of Plants','plant macronutrients and micronutrients.'],
+ ['https://openstax.org/books/biology-2e/pages/31-3-nutritional-adaptations-of-plants','OpenStax Biology 2e, 31.3 Nutritional Adaptations of Plants','why plants can\'t use N₂ and how bacteria in root nodules fix nitrogen.'],
+ ['https://openstax.org/books/biology-2e/pages/34-1-digestive-systems','OpenStax Biology 2e, 34.1 Digestive Systems','the path of food through the human digestive system.']
+].map(([u,t,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a>: ${d}</li>`).join('');
+
+/* ================= PRACTICE TEST ================= */
+const Q=[
+{p:'Part 1: Energy and carbon sources'},
+{t:'mc',q:'A plant gets its energy from sunlight and its carbon from CO₂. It is a…',o:['Photoautotroph','Chemoautotroph','Photoheterotroph','Chemoheterotroph'],a:0,w:'Photo = light energy; auto = makes organic molecules from CO₂.'},
+{t:'mc',q:'You get both energy and carbon from the food you eat. That makes you a…',o:['Photoautotroph','Chemoautotroph','Photoheterotroph','Chemoheterotroph'],a:3,w:'Energy from chemical bonds in food (chemo) and carbon from organic molecules (hetero).'},
+{t:'mc',q:'Bacteria near deep-sea vents live in total darkness. They get energy from hydrogen sulfide and build sugars from CO₂. They are…',o:['Photoautotrophs','Chemoautotrophs','Photoheterotrophs','Chemoheterotrophs'],a:1,w:'Chemical energy (chemo) plus carbon from CO₂ (auto).'},
+{t:'sel',q:'Match each word part to what it tells you.',it:[['photo-',0],['chemo-',1],['auto-',2],['hetero-',3]],opts:['Energy comes from light','Energy comes from chemicals','Builds its own organic molecules from CO₂','Gets organic molecules by eating others'],w:'Photo/chemo answer the energy question. Auto/hetero answer the carbon question.'},
+{t:'mc',q:'What do all organisms need to get from their environment?',o:['Sunlight and CO₂','An energy source and a carbon source','Oxygen only','Proteins from other organisms'],a:1,w:'The reading starts here: every organism needs a source of energy and a source of carbon.'},
+{t:'mc',q:'Which statement about autotrophs is true?',o:['They must eat other organisms','They make organic molecules from inorganic carbon such as CO₂','They never need anything from the soil','They are always animals'],a:1,w:'Autotrophs make their own food from CO₂, but plants still need water and minerals from the soil.'},
+{p:'Part 2: Elements and nutrients'},
+{t:'mc',q:'Which element forms the backbone of all four macromolecules?',o:['Nitrogen','Carbon','Phosphorus','Sulfur'],a:1,keep:1,w:'Carbon can bond to four atoms, forming chains and rings.'},
+{t:'sel',q:'Match each description to the element.',it:[['Backbone of DNA and RNA; part of ATP and phospholipids',2],['Found in a couple of amino acids',3],['In every amino acid and in the bases of nucleic acids',1],['Backbone of every macromolecule',0],['A micronutrient used in oxygen-carrying proteins',4]],opts:['Carbon','Nitrogen','Phosphorus','Sulfur','Iron'],w:'P: nucleic acids, ATP, phospholipids. S: some amino acids. N: proteins and nucleic acids. C: everything. Fe: trace amounts, oxygen transport.'},
+{t:'mc',q:'Iron is needed only in trace amounts, for proteins that carry oxygen. Iron is a…',o:['Macronutrient','Macromolecule','Micronutrient','Monomer'],a:2,w:'Trace amount = micronutrient. It is still essential.'},
+{t:'mc',q:'Which statement is correct?',o:['All macronutrients are macromolecules','All macromolecules are made of macronutrients, but not all macronutrients are macromolecules','Macronutrients are large molecules like proteins','Micronutrients are small macromolecules'],a:1,w:'Macronutrients are elements (C, N…). Macromolecules are the big molecules built from them.'},
+{t:'mc',q:'A plant has plenty of light and water, but the soil is low in nitrogen. Which molecules will it struggle to make?',o:['Carbohydrates only','Proteins and nucleic acids','Lipids only','Water'],a:1,w:'Nitrogen is in amino acids and in the bases of DNA and RNA.'},
+{t:'mc',q:'Air is mostly nitrogen gas. Why do plants still run short of nitrogen?',o:['The nitrogen in air is toxic','Plants can\'t use N₂ directly; bacteria have to convert it into forms roots can absorb','Leaves are too small to absorb it','Nitrogen is only found in animals'],a:1,w:'Bacteria in soil and root nodules convert N₂ into ammonium and nitrate.'},
+{t:'fill',q:'A fertilizer bag is labeled 10-5-5. Which nutrient does each number stand for, in order? (Element name or symbol)',b:[['First number',['nitrogen','n']],['Second number',['phosphorus','p']],['Third number',['potassium','k']]],w:'N-P-K: nitrogen, phosphorus, potassium.'},
+{t:'mc',q:'A gardener uses four times the recommended fertilizer and the leaves turn brown at the tips. The best explanation is…',o:['The plant had a deficiency','Too much of a nutrient can be toxic','Fertilizer has no effect on plants','The plant switched to being a heterotroph'],a:1,w:'Too little causes deficiency; too much can be toxic.'},
+{p:'Part 3: Macromolecules'},
+{t:'sel',q:'Match each monomer to the macromolecule it builds.',it:[['Amino acids',2],['Monosaccharides',0],['Nucleotides',3],['Glycerol and fatty acids',1]],opts:['Carbohydrates','Lipids','Proteins','Nucleic acids'],w:'Monosaccharides → carbs; glycerol + fatty acids → lipids; amino acids → proteins; nucleotides → nucleic acids.'},
+{t:'mc',q:'Which macromolecule stores genetic information?',o:['Carbohydrates','Lipids','Proteins','Nucleic acids'],a:3,w:'DNA and RNA are nucleic acids.'},
+{t:'mc',q:'Which macromolecule stores energy long-term and makes up the cell membrane?',o:['Carbohydrates','Lipids','Proteins','Nucleic acids'],a:1,w:'Fats store energy; phospholipids make the membrane.'},
+{t:'mc',q:'Enzymes that speed up digestion are made of…',o:['Carbohydrates','Lipids','Proteins','Nucleic acids'],a:2,w:'Enzymes are proteins.'},
+{t:'mc',q:'Which element is in proteins but not in carbohydrates?',o:['Nitrogen','Carbon','Hydrogen','Oxygen'],a:0,w:'Carbohydrates are only C, H and O. Every amino acid has nitrogen.'},
+{t:'mc',q:'Which pair shows a monomer and its polymer?',o:['Glucose and starch','Amino acid and DNA','Fatty acid and glycogen','Nucleotide and protein'],a:0,w:'Starch is a chain of glucose.'},
+{p:'Part 4: Building and breaking'},
+{t:'mc',q:'During dehydration synthesis…',o:['Water is added to break a bond','Water is removed as two monomers bond','A polymer is digested','Energy is recycled'],a:1,w:'De-hydration = water out; synthesis = building.'},
+{t:'fill',q:'Twelve glucose monomers are joined into one chain.',b:[['Water molecules released while building it',['11']],['Water molecules needed to break it back into glucose',['11']]],w:'n monomers → n − 1 bonds, so 11 waters out to build and 11 waters in to break.'},
+{t:'mc',q:'In the small intestine, starch is broken into glucose. This reaction is…',o:['Dehydration synthesis','Hydrolysis','Photosynthesis','Nitrogen fixation'],a:1,w:'Digestion splits polymers by adding water: hydrolysis.'},
+{t:'mc',q:'A classmate says, "Hydrolysis builds polymers." Which correction is right?',o:['Hydrolysis breaks polymers into monomers by adding water','Hydrolysis builds polymers by removing water','Hydrolysis only happens in plants','Hydrolysis is another name for diffusion'],a:0,w:'Hydro = water, lysis = split.'},
+{p:'Part 5: Digestion and cycling'},
+{t:'sel',q:'Match each event to where it mainly happens.',it:[['Starch digestion begins',0],['Protein digestion begins',2],['Most nutrients are absorbed into the blood',3],['Remaining water is absorbed and fiber leaves as waste',4],['Muscles push food down; no digestion',1]],opts:['Mouth','Esophagus','Stomach','Small intestine','Large intestine'],w:'Mouth starts starch, stomach starts protein, small intestine finishes and absorbs, large intestine takes back water.'},
+{t:'mc',q:'Why does fiber leave the body undigested?',o:['It is a protein','Humans don\'t have an enzyme that breaks down cellulose','It dissolves in stomach acid','It is absorbed in the mouth'],a:1,w:'Fiber is mostly cellulose, a carbohydrate humans can\'t break down.'},
+{t:'mc',q:'How does glucose get into the cells lining the small intestine?',o:['Simple diffusion through the bilayer','Active transport, riding in with sodium','Osmosis','Phagocytosis'],a:1,w:'Glucose and amino acids enter with Na⁺ through a cotransporter; the Na/K pump keeps that gradient going, so it counts as active transport.'},
+{t:'mc',q:'What do decomposers recycle?',o:['Energy only','Matter (nutrients) but not energy','Both matter and energy','Neither'],a:1,keep:1,w:'Matter cycles; energy leaves as heat.'},
+{t:'mc',q:'Why does an ecosystem need a constant input of sunlight but not a constant input of new carbon atoms?',o:['Carbon is destroyed in respiration','Energy is lost as heat at each step, while matter is recycled','Plants don\'t need carbon','Sunlight is a kind of matter'],a:1,w:'Energy flows one way; matter goes round.'},
+{t:'short',q:'A runner eats a big plate of pasta the night before a race. Describe what happens to the starch, from the mouth to the muscles. Use the words hydrolysis, glucose and glycogen.',m:'In the mouth, saliva starts the hydrolysis of starch into sugars. In the small intestine, pancreatic enzymes finish breaking it into glucose, which is absorbed into the blood (by active transport) and carried to the muscles and liver. Extra glucose is joined into glycogen (by dehydration synthesis) and stored. During the race, glycogen is broken back down into glucose for energy.',w:'Key ideas: hydrolysis to glucose, absorbed in the small intestine, carried by blood, stored as glycogen.'},
+{t:'short',q:'Compare how a plant and a rabbit each get the energy and carbon they need. Use autotroph, heterotroph, phototroph and chemotroph.',m:'The plant is a photoautotroph: it gets energy from sunlight (phototroph) and builds organic molecules from CO₂ (autotroph). The rabbit is a chemoheterotroph: it eats the plant and gets energy from the chemical bonds in that food (chemotroph) and carbon from its organic molecules (heterotroph).',w:'Both parts for each organism: energy source and carbon source.'},
+{t:'short',q:'Explain the difference between a macronutrient and a macromolecule. Give one example of each.',m:'A macronutrient is an element an organism needs in large amounts, such as carbon or nitrogen. A macromolecule is a large molecule built from many smaller units, such as a protein or DNA. Macromolecules are made of macronutrients.',w:'Element vs. big molecule, with an example of each.'}
+];
+const ECO=[];
+const GSYS='You are a friendly, accurate biology tutor for a 9th-grade honors student reviewing the unit "How Organisms Obtain and Meet Nutritional Needs". The unit covers: every organism needs an energy source and a carbon source; phototrophs (light) vs chemotrophs (chemicals); autotrophs (carbon from CO2) vs heterotrophs (carbon from organic molecules); photoautotrophs (plants, algae), chemoheterotrophs (animals, fungi), chemoautotrophs and photoheterotrophs; essential nutrients; macronutrients vs micronutrients (iron as a micronutrient); CHNOPS and where each element is found; plant nutrition: CO2 from air, water and minerals from soil, nitrogen fixation by bacteria, N and P often limiting, NPK fertilizer, deficiency vs toxicity; the four macromolecules with monomers and polymers (monosaccharides/polysaccharides, glycerol and fatty acids, amino acids/polypeptides, nucleotides/DNA and RNA); macronutrient vs macromolecule; dehydration synthesis vs hydrolysis (n monomers, n-1 waters); digestion (mouth starts starch, stomach starts protein, small intestine finishes and absorbs, bile and lipase for fats, large intestine absorbs water, fiber not digested) and absorption (fatty acids by diffusion, fructose by facilitated diffusion, glucose and amino acids by active transport with sodium); decomposers recycle matter but energy is lost as heat. Use plain words and the class terms. Keep answers short unless asked for more.';
+const TOPICS=['Energy source and carbon source: phototroph, chemotroph, autotroph, heterotroph','Naming nutrition types from examples','CHNOPS and where each element is found','Macronutrients vs micronutrients, essential nutrients','Macronutrient vs macromolecule','Plant nutrition: nitrogen fixation, NPK, deficiency vs toxicity','Carbohydrates: monomers, polymers, jobs','Lipids: glycerol, fatty acids, types, jobs','Proteins: amino acids, polypeptides, enzymes','Nucleic acids: nucleotides, DNA, RNA, ATP','Dehydration synthesis vs hydrolysis, counting waters','Digestion: where each macromolecule is broken down','Absorption in the small intestine','Matter cycles, energy flows, decomposers'];
+const UKEY='unlStats-nutrients';
+const VIEWS=['review','test','sources'];
+
+/* ---------- open in about:blank ---------- */
+(function(){let top=true;try{top=window.top===window.self}catch(e){top=false}if(!top)return;
+const b=document.createElement('button');b.type='button';b.className='abl';b.textContent='Open in about:blank';b.title='Open this guide in a new about:blank tab';
+b.addEventListener('click',()=>{const w=window.open('about:blank','_blank');if(!w)return;const u=location.href.split('#')[0].replace(/"/g,'%22');const t=document.title.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;');
+w.document.open();w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+t+'</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}iframe{border:0;width:100%;height:100%;display:block}</style></head><body><iframe src="'+u+'" allow="microphone; clipboard-write"></iframe></body></html>');w.document.close();});
+document.body.appendChild(b);})();
+
+/* ---------- SMIL animations follow the reduced-motion setting ---------- */
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.smil svg').forEach(v=>{try{v.pauseAnimations();v.setCurrentTime(+(v.dataset.still||0))}catch(e){}});
+
+const SEQ=[0,2,1,3,3,0,2,1,1,3,0,2,2,1,0,3];
+function spread(list){let k=0;list.forEach(x=>{if(x.t!=='mc')return;const t=SEQ[k++%SEQ.length]%x.o.length;if(x.keep||t===x.a)return;const o=x.o.slice();[o[t],o[x.a]]=[o[x.a],o[t]];x.o=o;x.a=t;});}
+spread(Q);spread(ECO);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const state={};
+function render(list,host,prefix){
+  let n=0;
+  host.innerHTML=list.map((x,i)=>{
+    if(x.p)return `<h3 class="part">${x.p}</h3>`;
+    n++;const id=prefix+i;let body='';
+    if(x.fig==='mem')body+=`<div class="memwrap">${membrane('num')}</div><p class="swipe">Swipe the diagram sideways to see every number.</p>`;
+    if(x.fig==='veg2')body+=`<div class="scroll"><table><thead><tr><th>Sucrose (M)</th><th>0</th><th>0.2</th><th>0.4</th><th>0.6</th><th>0.8</th></tr></thead><tbody><tr><td>% change in mass</td><td>+15</td><td>+5</td><td>−5</td><td>−13</td><td>−20</td></tr></tbody></table></div>`;
+    if(x.t==='mc')body+=`<div class="opts">${x.o.map((o,j)=>`<label><input type="radio" name="${id}" value="${j}"><span>${o}</span></label>`).join('')}</div>`;
+    if(x.t==='sel')body+=x.it.map(([l],j)=>`<div class="row"><span>${l}</span><select id="${id}_${j}" aria-label="${esc(l)}"><option value="">Choose…</option>${x.opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+    if(x.t==='fill')body+=x.b.map(([l],j)=>`<div class="row"><label for="${id}_${j}">${l}</label><input type="text" id="${id}_${j}" autocomplete="off" spellcheck="false"></div>`).join('');
+    if(x.t==='short')body+=`<textarea class="ans" id="${id}_t" rows="3" aria-label="Your answer" placeholder="Write your answer here first"></textarea>`;
+    const btn=(x.t==='short'?`<button type="button" class="go" data-r="${id}">Reveal model answer</button>`:`<button type="button" class="go" data-c="${id}">Check</button><button type="button" data-s="${id}">Show answer</button>`)+`<button type="button" class="ai" data-ai="${id}">Explain with Gemini</button>`;
+    const fb=x.t==='short'?`<div class="fb" id="${id}_fb"><b>Model answer:</b> ${x.m}${x.fig==='veg2ans'?`<div class="fig" style="min-height:240px;margin-top:10px"><svg id="${id}_svg"></svg></div>`:''}<div class="acts"><button type="button" data-y="${id}">I got it</button><button type="button" data-no="${id}">Not yet</button></div></div>`:`<div class="fb" id="${id}_fb"></div>`;
+    return `<div class="q" id="${id}"><p class="qt"><span class="n">${n}.</span>${x.q}</p>${body}<div class="acts">${btn}</div>${fb}<div class="aiout" id="${id}_ai" aria-live="polite"></div></div>`;
+  }).join('');
+  list.forEach((x,i)=>{if(x.fig==='veg2ans')vegChart(document.getElementById(prefix+i+'_svg'),[[0,15],[0.2,5],[0.4,-5],[0.6,-13],[0.8,-20]]);});
+}
+const ALL={};
+function maxPts(x){return x.t==='sel'?x.it.length:x.t==='fill'?x.b.length:1}
+const num=v=>{const m=v.replace(/,/g,'').match(/^\+?(-?\d*\.?\d+)/);return m?parseFloat(m[1]):NaN};
+function answered(x,id){if(x.t==='mc')return !!document.querySelector(`input[name="${id}"]:checked`);
+  const n=x.t==='sel'?x.it.length:x.b.length;for(let j=0;j<n;j++){const e=document.getElementById(`${id}_${j}`);if(e&&e.value.trim()!=='')return true}return false}
+function grade(list,prefix,i,reveal){
+  const x=list[i],id=prefix+i,fb=document.getElementById(id+'_fb');let got=0,mx=maxPts(x),lines=[];
+  if(!reveal&&!answered(x,id)){fb.innerHTML='<span class="small">Pick or type an answer first, then press Check.</span>';fb.classList.add('show');return;}
+  if(x.t==='mc'){const c=document.querySelector(`input[name="${id}"]:checked`);
+    document.querySelectorAll(`input[name="${id}"]`).forEach(r=>{r.parentElement.classList.remove('right','wrong');if(+r.value===x.a)r.parentElement.classList.add('right');else if(r.checked)r.parentElement.classList.add('wrong')});
+    got=c&&+c.value===x.a?1:0;if(reveal)lines.push('Answer: '+x.o[x.a]);}
+  if(x.t==='sel')x.it.forEach(([l,a],j)=>{const s=document.getElementById(`${id}_${j}`);const ok=s.value!==''&&+s.value===a;got+=ok;s.classList.toggle('right',ok);s.classList.toggle('wrong',!ok);if(!ok)lines.push(`${l}: <b>${x.opts[a]}</b>`)});
+  if(x.t==='fill')x.b.forEach(([l,acc,tol],j)=>{const s=document.getElementById(`${id}_${j}`);const v=s.value.trim().toLowerCase().replace(/\s+/g,' ');const ok=v!==''&&(acc.includes(v)||(tol!=null&&Math.abs(num(v)-parseFloat(acc[0]))<=tol+1e-9));got+=ok;s.classList.toggle('right',ok);s.classList.toggle('wrong',!ok);if(!ok)lines.push(`${l}: <b>${acc[0]}</b>`)});
+  let note='';const prev=state[id];
+  if(reveal){if(!prev)state[id]={got:0,mx,seen:true};}
+  else if(prev&&prev.seen)note='<br><span class="small">You looked at the answer first, so this one stays at 0 points. Try it fresh after a Reset.</span>';
+  else state[id]={got,mx};
+  const checked=!reveal||(prev&&!prev.seen);const g=reveal?(prev?prev.got:0):got;
+  const tag=g===mx?'<span class="tag ok">Correct</span>':`<span class="tag no">${g} of ${mx}</span>`;
+  fb.innerHTML=(checked?tag+note+'<br>':'')+(lines.length?lines.join('<br>')+'<br>':'')+x.w;fb.classList.add('show');tally();
+}
+function tally(){let g=0,m=0;for(const k in state){if(k.startsWith('t')){g+=state[k].got;m+=state[k].mx}}
+  const tot=Q.filter(x=>!x.p).reduce((a,x)=>a+maxPts(x),0);
+  $('#score').textContent=`${g} / ${m} points checked · ${tot} total`;$('#meterI').style.width=(m?g/m*100:0)+'%';}
+function wire(list,host,prefix){
+  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    const idx=id=>+id.slice(prefix.length);
+    if(d.c&&d.c.startsWith(prefix))grade(list,prefix,idx(d.c),false);
+    if(d.s&&d.s.startsWith(prefix))grade(list,prefix,idx(d.s),true);
+    if(d.r&&d.r.startsWith(prefix)){document.getElementById(d.r+'_fb').classList.add('show');}
+    if(d.y&&d.y.startsWith(prefix)){state[d.y]={got:1,mx:1};b.textContent='Marked correct';b.nextElementSibling.textContent='Not yet';tally();}
+    if(d.no&&d.no.startsWith(prefix)){state[d.no]={got:0,mx:1};b.textContent='Marked to review';b.previousElementSibling.textContent='I got it';tally();}
+  });
+}
+render(Q,$('#quiz'),'t');wire(Q,$('#quiz'),'t');
+if($('#ecoQuiz')){render(ECO,$('#ecoQuiz'),'e');wire(ECO,$('#ecoQuiz'),'e');}
+tally();
+$('#showAll').addEventListener('click',()=>{Q.forEach((x,i)=>{if(x.p)return;if(x.t==='short')document.getElementById('t'+i+'_fb').classList.add('show');else grade(Q,'t',i,true)})});
+$('#reset').addEventListener('click',()=>{for(const k in state)if(k.startsWith('t'))delete state[k];render(Q,$('#quiz'),'t');tally();window.scrollTo(0,0)});
+
+
+/* ---------- Gemini: explanations and unlimited practice ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return store.m[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){store.m[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete store.m[k]}},m:{}};
+const gemModel=()=>((store.get('gemModel')||$('#gemModel').value||'gemini-3.5-flash-lite').trim().replace(/[^a-z0-9.\-]/gi,''))||'gemini-3.5-flash-lite';
+async function gem(prompt,json){
+  const k=(store.get('gemKey')||'').trim();if(!k)throw new Error('NOKEY');
+  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gemModel()}:generateContent?key=${encodeURIComponent(k)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({systemInstruction:{parts:[{text:GSYS}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:json?1:0.4,maxOutputTokens:1200},json?{responseMimeType:'application/json'}:{})})})}
+  catch(e){throw new Error('NET')}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('Gemini answered with error '+r.status));
+  const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('Gemini sent back an empty answer. Try again.');return t;}
+function gemErr(e){const m=e.message;
+  if(m==='NOKEY')return 'Add your Gemini API key in <a href="#aiset" data-open-ai>Gemini settings</a> at the bottom of the page first.';
+  if(m==='NET')return "Couldn't reach Gemini. Check your internet connection. If you're viewing this page inside Claude, open the downloaded file in your web browser instead, because Claude's viewer blocks outside connections.";
+  return 'Gemini error: '+esc(m);}
+function md(t){const lines=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').split('\n');let o='',inL=false;
+  for(const l of lines){const m=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);if(m){if(!inL){o+='<ul class="tight">';inL=true}o+=`<li>${m[1]}</li>`}else{if(inL){o+='</ul>';inL=false}if(l.trim())o+=`<p style="margin:.2em 0 .5em">${l}</p>`}}
+  return o+(inL?'</ul>':'');}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+function studentAnswer(x,id){
+  if(x.t==='mc'){const c=document.querySelector(`input[name="${id}"]:checked`);return c?plain(x.o[+c.value]):'(no answer yet)'}
+  if(x.t==='sel')return x.it.map(([l],j)=>{const e=document.getElementById(`${id}_${j}`);return plain(l)+' → '+(e&&e.value!==''?plain(x.opts[+e.value]):'(blank)')}).join('; ');
+  if(x.t==='fill')return x.b.map(([l],j)=>{const e=document.getElementById(`${id}_${j}`);return plain(l)+' → '+((e&&e.value.trim())||'(blank)')}).join('; ');
+  const e=document.getElementById(id+'_t');return (e&&e.value.trim())||'(no answer yet)';}
+function correctAnswer(x){
+  if(x.t==='mc')return plain(x.o[x.a]);
+  if(x.t==='sel')return x.it.map(([l,a])=>plain(l)+' → '+plain(x.opts[a])).join('; ');
+  if(x.t==='fill')return x.b.map(([l,acc])=>plain(l)+' → '+acc[0]).join('; ');
+  return plain(x.m);}
+async function explain(list,id,out){
+  const x=list[+id.slice(1)];out.classList.add('show');out.innerHTML='<span class="small">Asking Gemini…</span>';
+  const opts=x.t==='mc'?'\nOptions: '+x.o.map((o,i)=>String.fromCharCode(65+i)+') '+plain(o)).join(' | '):'';
+  const prompt=`Explain this practice test question to the student.\nQuestion: ${plain(x.q)}${opts}\nCorrect answer: ${correctAnswer(x)}\nStudent's answer: ${studentAnswer(x,id)}\nTeacher's note: ${plain(x.w||'')}\nSay whether the student's answer is right (if they gave one), explain why the correct answer is correct and why a likely wrong choice is wrong, and end with a one-line memory tip. Under 150 words.`;
+  try{const t=await gem(prompt,false);out.innerHTML='<span class="who">Gemini</span>'+md(t)}catch(e){out.innerHTML=gemErr(e)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(b){const id=b.dataset.ai,list=id[0]==='t'?Q:ECO;explain(list,id,document.getElementById(id+'_ai'));return}
+  const o=e.target.closest('[data-open-ai]');if(o){e.preventDefault();$('#aiset').open=true;$('#aiset').scrollIntoView({behavior:'smooth',block:'center'});$('#gemKey').focus()}});
+/* settings */
+(function(){const st=$('#gemStat');const show=()=>{st.textContent=store.get('gemKey')?'A key is saved in this browser.':'No key saved yet.'};
+  if(store.get('gemModel'))$('#gemModel').value=store.get('gemModel');show();
+  $('#gemSave').addEventListener('click',()=>{const k=$('#gemKey').value.trim();if(k)store.set('gemKey',k);store.set('gemModel',gemModel());$('#gemKey').value='';st.textContent=k?'Saved. The Gemini buttons are ready.':(store.get('gemKey')?'Model saved.':'Paste a key first.')});
+  $('#gemForget').addEventListener('click',()=>{store.del('gemKey');$('#gemKey').value='';st.textContent='Key removed from this browser.'});})();
+/* unlimited, adaptive */
+const LEVELS=['easy (recall a fact or term)','medium (apply the idea to a new example)','hard (multi-step reasoning, a data or percent problem, or a tricky distractor)'];
+let U=JSON.parse(store.get(UKEY)||'null')||{t:TOPICS.map(()=>({r:0,n:0})),lvl:1,streak:0,recent:[]};
+if(!U.t||U.t.length!==TOPICS.length)U.t=TOPICS.map(()=>({r:0,n:0}));
+const saveU=()=>store.set(UKEY,JSON.stringify(U));
+$('#unlTopic').innerHTML='<option value="-1">All topics, adaptive (recommended)</option>'+TOPICS.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
+function pickTopic(){const sel=+$('#unlTopic').value;if(sel>=0)return sel;
+  const w=U.t.map(({r,n})=>{const miss=n-r;return Math.max(.4,1+miss*1.5-r*.4)+(n===0?1:0)});const tot=w.reduce((a,b)=>a+b,0);let x=Math.random()*tot;
+  for(let i=0;i<w.length;i++){x-=w[i];if(x<=0)return i}return w.length-1;}
+function unlStatus(){const r=U.t.reduce((a,b)=>a+b.r,0),n=U.t.reduce((a,b)=>a+b.n,0);
+  $('#unlStat').textContent=`${r} right out of ${n} so far · level: ${['easy','medium','hard'][U.lvl]}`+(U.streak>1?` · streak ${U.streak}`:'');
+  $('#unlMast').innerHTML=TOPICS.map((t,i)=>{const {r,n}=U.t[i];const p=n?Math.round(r/n*100):0;return `<span>${esc(t)}</span><i><b style="width:${p}%"></b></i><span>${n?p+'%':'new'}</span>`}).join('');}
+unlStatus();
+function parseQ(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');const o=JSON.parse(t.slice(a,b+1));
+  if(typeof o.question!=='string'||!Array.isArray(o.options)||o.options.length!==4||!o.options.every(v=>typeof v==='string'))throw new Error('Gemini sent a question in the wrong format. Press New question to try again.');
+  const ans=+o.answer;if(!(ans>=0&&ans<=3))throw new Error('Gemini sent a question without a clear answer. Press New question to try again.');
+  const idx=[0,1,2,3].sort(()=>Math.random()-.5);return {q:o.question,o:idx.map(i=>o.options[i]),a:idx.indexOf(ans),w:String(o.explanation||'')}}
+let cur=null,busy=false;
+async function newQ(){if(busy)return;busy=true;const host=$('#unlQ');const ti=pickTopic(),lv=U.lvl;host.innerHTML='<p class="small">Gemini is writing a question…</p>';
+  const prompt=`Write ONE new multiple-choice question for the unit.\nTopic: ${TOPICS[ti]}\nDifficulty: ${LEVELS[lv]}\nRules: exactly 4 options, exactly one correct, plausible wrong options based on common mix-ups, facts must be accurate for a high school biology class, no "all of the above". Make it different from these recent questions: ${U.recent.slice(-12).join(' || ')||'none'}.\nReturn only JSON in this shape: {"question":"...","options":["...","...","...","..."],"answer":0,"explanation":"2 or 3 sentences on why the answer is right"}`;
+  try{cur=Object.assign(parseQ(await gem(prompt,true)),{ti,lv,done:false});U.recent.push(cur.q.slice(0,90));U.recent=U.recent.slice(-20);saveU();
+    host.innerHTML=`<div class="q" id="uq"><p class="small" style="margin:0 0 4px">${esc(TOPICS[ti])} · ${['easy','medium','hard'][lv]}</p><p class="qt">${esc(cur.q)}</p><div class="opts">${cur.o.map((o,j)=>`<label><input type="radio" name="uq" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div>
+    <div class="acts"><button type="button" class="go" id="uqCheck">Check</button><button type="button" class="ai" id="uqMore">Explain more</button><button type="button" id="uqNext">Next question</button></div><div class="fb" id="uqFb"></div><div class="aiout" id="uqAi" aria-live="polite"></div></div>`;}
+  catch(e){host.innerHTML='<div class="fb show">'+gemErr(e)+'</div>'}busy=false;}
+$('#unlNew').addEventListener('click',newQ);
+$('#unlReset').addEventListener('click',()=>{U={t:TOPICS.map(()=>({r:0,n:0})),lvl:1,streak:0,recent:[]};saveU();unlStatus()});
+$('#unlQ').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!cur)return;const fb=$('#uqFb');
+  if(b.id==='uqNext')return newQ();
+  if(b.id==='uqCheck'){const c=document.querySelector('input[name="uq"]:checked');if(!c){fb.innerHTML='<span class="small">Pick an answer first, then press Check.</span>';fb.classList.add('show');return}
+    const ok=+c.value===cur.a;document.querySelectorAll('input[name="uq"]').forEach(r=>{r.parentElement.classList.remove('right','wrong');if(+r.value===cur.a)r.parentElement.classList.add('right');else if(r.checked)r.parentElement.classList.add('wrong')});
+    if(!cur.done){cur.done=true;const t=U.t[cur.ti];t.n++;if(ok){t.r++;U.streak++;if(U.streak>=2&&U.lvl<2){U.lvl++;U.streak=0}}else{U.streak=0;if(U.lvl>0)U.lvl--}saveU();unlStatus()}
+    fb.innerHTML=(ok?'<span class="tag ok">Correct</span>':'<span class="tag no">Not quite</span> The answer is <b>'+esc(cur.o[cur.a])+'</b>.')+'<br>'+esc(cur.w);fb.classList.add('show');}
+  if(b.id==='uqMore'){const out=$('#uqAi');out.classList.add('show');out.innerHTML='<span class="small">Asking Gemini…</span>';const c=document.querySelector('input[name="uq"]:checked');
+    try{out.innerHTML='<span class="who">Gemini</span>'+md(await gem(`Explain this question more fully to the student.\nQuestion: ${cur.q}\nOptions: ${cur.o.map((o,i)=>String.fromCharCode(65+i)+') '+o).join(' | ')}\nCorrect answer: ${cur.o[cur.a]}\nStudent's answer: ${c?cur.o[+c.value]:'(none yet)'}\nExplain why the right answer is right and why each wrong option is wrong, then give a one-line memory tip. Under 170 words.`,false))}catch(err){out.innerHTML=gemErr(err)}}});
+
+
+/* ---------- phone tables: label each cell from its column heading ---------- */
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(!c.dataset.l)c.dataset.l=h[i]||''}))});
+
+/* ---------- views ---------- */
+const views=VIEWS;
+function show(){const h=location.hash.slice(1);const v=views.includes(h)?h:'review';
+  views.forEach(k=>document.getElementById('v-'+k).classList.toggle('on',k===v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+document.querySelectorAll('nav.tabs a').forEach(a=>a.addEventListener('click',()=>setTimeout(show)));
+window.addEventListener('hashchange',show);show();
+
+
+/* ---------- light / dark switch (remembered across the site) ---------- */
+(function(){const b=document.createElement('button');b.type='button';b.className='thm';
+ const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ const lab=()=>{b.textContent=eff()==='dark'?'Light mode':'Dark mode'};lab();
+ b.addEventListener('click',()=>{const n=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('bioTheme',n)}catch(e){}lab();});
+ document.body.appendChild(b);})();
+
+}
+</script>
+</body>
+</html>
