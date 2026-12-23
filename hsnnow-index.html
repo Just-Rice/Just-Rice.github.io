@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HSN Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&display=swap">
+<style>
+/* A road trip to the next day off. Hero: a landscape that matches the coming break, with a bus on the road.
+   The bus's position and the lane dashes count the school days since the last day off.
+   Then the period schedule on the asphalt, the year and days off, the news, and the notes.
+   Type is Overpass, drawn from US highway signs. */
+
+/* --lt / --dk switch: a value written var(--lt, light) var(--dk, dark) resolves to one of the two. */
+:root { --lt: initial; --dk: ; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lt: ; --dk: initial; color-scheme: dark; } }
+:root[data-theme="dark"] { --lt: ; --dk: initial; color-scheme: dark; }
+
+:root {
+  --page: var(--lt, #ffffff) var(--dk, #0f1620);
+  --text: var(--lt, #14202e) var(--dk, #eef3f8);
+  --quiet: var(--lt, #3a4857) var(--dk, #c0cbd8);
+  --rule: var(--lt, rgba(20,32,46,.2)) var(--dk, rgba(255,255,255,.2));
+  --bus: #ffc20e; --asphalt: var(--lt, #2a2f36) var(--dk, #1c2128); --asphalt-quiet: #c3cad2;
+  --font: "Overpass", "Highway Gothic", "Helvetica Neue", Arial, sans-serif;
+  --gut: max(16px, 5vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+/* One palette per season: sky top and bottom, far, middle and near ground, hero ink, then the three hills (g1-g3) the page runs down, and the accent on them. */
+:root, :root[data-scene="winter"] {
+  --sky1: var(--lt, #74bcee) var(--dk, #0a1730); --sky2: var(--lt, #e6f4fc) var(--dk, #34588c);
+  --far: var(--lt, #b4d6ec) var(--dk, #2a4a78); --mid: var(--lt, #dcecf6) var(--dk, #6f8fb8); --near: var(--lt, #ffffff) var(--dk, #a9c0dc);
+  --leaf: var(--lt, #1f5a4c) var(--dk, #12352f); --leaf2: var(--lt, #2d7360) var(--dk, #1a473f); --orb: var(--lt, #fff6cf) var(--dk, #f2f0dc);
+  --hero: var(--lt, #08213a) var(--dk, #ffffff); --g1: var(--lt, #e3f1fa) var(--dk, #213d66); --g2: var(--lt, #c4e1f5) var(--dk, #1a3257); --g3: var(--lt, #a9d3f0) var(--dk, #142848); --acc: var(--lt, #0b548f) var(--dk, #8cc8f5);
+}
+:root[data-scene="autumn"] {
+  --sky1: var(--lt, #f9b45c) var(--dk, #2a1224); --sky2: var(--lt, #ffe9c4) var(--dk, #8a3d2c);
+  --far: var(--lt, #e39a55) var(--dk, #5d2c2c); --mid: var(--lt, #c9702f) var(--dk, #47221f); --near: var(--lt, #a5551f) var(--dk, #331a17);
+  --leaf: var(--lt, #b2381c) var(--dk, #6e2415); --leaf2: var(--lt, #dc7a1d) var(--dk, #94501a); --orb: var(--lt, #fff3d0) var(--dk, #ffdca3);
+  --hero: var(--lt, #35130a) var(--dk, #ffffff); --g1: var(--lt, #ffe3b8) var(--dk, #4a2420); --g2: var(--lt, #f9cf98) var(--dk, #3c1d1c); --g3: var(--lt, #f3bb7c) var(--dk, #2f1718); --acc: var(--lt, #842c0a) var(--dk, #ffb27a);
+}
+:root[data-scene="evening"] {
+  --sky1: var(--lt, #b9a5ea) var(--dk, #170f33); --sky2: var(--lt, #ffdccb) var(--dk, #6b4685);
+  --far: var(--lt, #a992cf) var(--dk, #47306b); --mid: var(--lt, #7d69ad) var(--dk, #33224f); --near: var(--lt, #5a4a88) var(--dk, #251a3c);
+  --leaf: var(--lt, #493b75) var(--dk, #1c1330); --leaf2: var(--lt, #5f4f91) var(--dk, #2a1d45); --orb: var(--lt, #fffbe8) var(--dk, #fff3c4);
+  --hero: var(--lt, #22123f) var(--dk, #ffffff); --g1: var(--lt, #e6dcfa) var(--dk, #3a2a5c); --g2: var(--lt, #d5c7f3) var(--dk, #2f214d); --g3: var(--lt, #c3b2ea) var(--dk, #241940); --acc: var(--lt, #4c2d8c) var(--dk, #cbb4ff);
+}
+:root[data-scene="spring"] {
+  --sky1: var(--lt, #86d0ee) var(--dk, #0c2136); --sky2: var(--lt, #fdeaf2) var(--dk, #4a5f86);
+  --far: var(--lt, #a5d9a0) var(--dk, #2b5a55); --mid: var(--lt, #7cc46f) var(--dk, #24504a); --near: var(--lt, #57a84d) var(--dk, #1b3f36);
+  --leaf: var(--lt, #f08fb4) var(--dk, #a85a83); --leaf2: var(--lt, #f9b9d0) var(--dk, #c77ba0); --orb: var(--lt, #fff4b8) var(--dk, #f5f1da);
+  --hero: var(--lt, #0b2a35) var(--dk, #ffffff); --g1: var(--lt, #d3f0c8) var(--dk, #23493f); --g2: var(--lt, #b9e4ab) var(--dk, #1c3d35); --g3: var(--lt, #9dd78e) var(--dk, #16322c); --acc: var(--lt, #86184a) var(--dk, #ffa9cc);
+}
+:root[data-scene="summer"] {
+  --sky1: var(--lt, #45c1e6) var(--dk, #08203a); --sky2: var(--lt, #fff0c2) var(--dk, #b0587a);
+  --far: var(--lt, #1c9cc4) var(--dk, #184f78); --mid: var(--lt, #37b5d3) var(--dk, #216590); --near: var(--lt, #f6d592) var(--dk, #8a7058);
+  --leaf: var(--lt, #5f9e58) var(--dk, #3b5c44); --leaf2: var(--lt, #78b56b) var(--dk, #4a7052); --orb: var(--lt, #fff2a8) var(--dk, #ffd9a0);
+  --hero: var(--lt, #06283a) var(--dk, #ffffff); --g1: var(--lt, #fbe7b8) var(--dk, #4d4350); --g2: var(--lt, #b4e5ee) var(--dk, #17486c); --g3: var(--lt, #8fd6e4) var(--dk, #123a5a); --acc: var(--lt, #074c65) var(--dk, #7fd8f0);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.5 var(--font); overflow-x: hidden; overflow-x: clip; }
+h1, h2, h3, p, ol { margin: 0; }
+ol { list-style: none; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.band { padding-inline: var(--gut); }
+.wrap { position: relative; z-index: 1; max-width: 1180px; margin-inline: auto; }
+
+/* Snow, in winter only. A fixed layer over the section grounds and under all text and controls. */
+.snow { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; opacity: var(--lt, .95) var(--dk, .34); }
+[data-scene="winter"] .snow { display: block; }
+.snow i { position: absolute; inset: 0 -30px; } .snow b { position: absolute; inset: -900px 0 0; }
+/* Text keeps a soft edge in its own ground color, so a passing flake never blurs a letter. */
+[data-scene="winter"] :is(.hero, .road, .hill) { text-shadow: 0 0 2px var(--halo), 0 0 5px var(--halo); }
+.hero { --halo: var(--lt, transparent) var(--dk, #0a1730); } .road { --halo: var(--asphalt); }
+button, .letter, .sign, .bus, .soon, .blocks .now { text-shadow: none; }
+/* White text on asphalt gets a solid backing: white flakes pass behind it. */
+.trip { background: var(--asphalt); width: fit-content; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+
+/* Hero */
+.hero { position: relative; color: var(--hero); background: linear-gradient(var(--sky1), var(--sky2) 74%); padding-top: 18px; padding-bottom: 236px; }
+.hero :focus-visible { outline-color: var(--hero); }
+.land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 28px; }
+.mast h1 { font-weight: 900; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
+.mast p { font-size: 15px; font-weight: 600; }
+.mast .where { flex: 1 1 260px; }
+.big { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font-weight: 900; line-height: .86;
+  font-size: clamp(120px, 21vw, 248px); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.big small { font-size: clamp(27px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -.02em; font-weight: 900; }
+.big.words { font-size: clamp(50px, 9.4vw, 116px); line-height: .98; letter-spacing: -.035em; }
+.goal { margin-top: 6px; font-weight: 900; font-size: clamp(27px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.sub { margin-top: 8px; font-weight: 600; max-width: 52ch; }
+.clock { margin-top: 12px; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+.clock:empty { display: none; }
+.clock small { font-size: 15px; font-weight: 600; margin-left: 1px; }
+.clock .lbl { font-size: 16px; font-weight: 600; }
+.pick { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pick + .pick { margin-top: 8px; }
+.pick button { min-height: 44px; padding: 8px 14px 6px; border: 2px solid var(--hero); border-radius: 6px; background: var(--sky2); font-size: 16px; font-weight: 700; line-height: 1.2; }
+.pick button[aria-pressed="true"] { background: var(--hero); color: var(--sky1); }
+
+/* Road sign and bus */
+.hero { --edge: max(var(--gut), (100% - 1180px) / 2); }
+.sign { position: absolute; z-index: 1; right: var(--edge); bottom: 98px; width: max-content; max-width: 230px; background: #0b6a3b; color: #fff; border-radius: 9px; padding: 5px; }
+.sign::before, .sign::after { content: ""; position: absolute; top: 100%; height: 66px; width: 6px; background: #77818c; }
+.sign::before { left: 18%; } .sign::after { right: 18%; }
+.sign ol { border: 2px solid #fff; border-radius: 6px; padding: 7px 10px 4px; font-weight: 700; font-size: 16px; line-height: 1.3; }
+.sign li { display: flex; justify-content: space-between; gap: 18px; }
+.sign li:last-child { font-size: 13px; font-weight: 600; justify-content: flex-end; }
+.sign[hidden] { display: none; }
+.track { position: absolute; left: var(--edge); right: var(--edge); bottom: -13px; height: 0; z-index: 2; pointer-events: none; }
+.bus { position: absolute; bottom: 0; width: 118px; left: calc(var(--at, 0) * (100% - 118px)); }
+.bus svg { display: block; width: 100%; height: auto; overflow: visible; }
+.beam { opacity: var(--lt, 0) var(--dk, .55); }
+.stars { opacity: .6; }
+/* A break's name fills the sky, so the sun or moon steps aside. */
+.hero:has(.words) .orb { transform: translateX(150px); opacity: var(--lt, 1) var(--dk, .3); }
+.pane { fill: var(--lt, #cfe6f2) var(--dk, #ffe9a6); }
+.cap { display: none; } [data-scene="winter"] .cap { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .bus { transition: left .7s cubic-bezier(.3,.7,.3,1); animation: drive 1.7s cubic-bezier(.2,.7,.25,1) both; }
+  @keyframes drive { from { transform: translateX(-100vw); } to { transform: none; } }
+  .snow b { animation: fall 26s linear infinite; } .snow i { animation: sway 7s ease-in-out infinite alternate; }
+  .snow i:nth-child(2) { animation-duration: 9s; animation-direction: alternate-reverse; } .snow i:nth-child(2) b { animation-duration: 38s; } .snow i:nth-child(3) b { animation-duration: 56s; }
+  @keyframes fall { to { transform: translate3d(0, 900px, 0); } }
+  @keyframes sway { from { transform: translate3d(-14px, 0, 0); } to { transform: translate3d(14px, 0, 0); } }
+}
+
+/* Road: lane dashes. The schedule stands on the first hill below it. */
+.road { background: var(--asphalt); color: #fff; padding-top: 28px; padding-bottom: 62px; }
+.lane { display: flex; gap: min(6px, 1%); height: 6px; }
+.lane i { flex: 1; background: #69727d; border-radius: 1px; }
+.lane i.did { background: #fff; }
+.trip { margin-top: 10px; color: var(--asphalt-quiet); font-size: 15px; }
+.trip:empty { display: none; }
+.day { display: flex; align-items: center; gap: 16px; }
+.letter { flex: none; width: 72px; height: 72px; border-radius: 10px; background: var(--bus); color: #14161a; display: grid; place-items: center; font-weight: 900; font-size: 50px; line-height: 1; padding-top: 7px; }
+.letter[hidden] { display: none; }
+.day h2 { font-weight: 900; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.02em; }
+.day p { color: var(--quiet); }
+.blocks { margin-top: 18px; display: grid; }
+.blocks li { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; padding: 9px 12px 7px; border-top: 1px solid var(--rule); }
+.blocks .t { font-variant-numeric: tabular-nums; color: var(--quiet); font-size: 16px; }
+.blocks .p { font-weight: 700; font-size: 18px; }
+.blocks .lunch .p { font-weight: 400; }
+.blocks .now { background: var(--bus); color: #14161a; border-radius: 6px; border-color: transparent; }
+.blocks .now .t { color: #14161a; }
+.blocks.plain li { grid-template-columns: minmax(0, 1fr); }
+.early { margin-top: 16px; font-weight: 600; }
+@media (min-width: 820px) {
+  .blocks { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .blocks li, .blocks.plain li { display: flex; flex-direction: column; align-items: flex-start; border-top: 3px solid var(--rule); padding: 12px 10px 10px; }
+  .blocks .p { order: -1; font-size: 21px; }
+  .blocks .t { font-size: 15px; white-space: nowrap; }
+  .blocks .now { border-color: var(--bus); }
+}
+
+/* Hills: every part below the road stands on its own hill, and the next hill's crest and trees rise over its foot. */
+.hill { --g: var(--g1); --halo: var(--g); position: relative; background: var(--g); padding-top: 20px; padding-bottom: 190px; }
+.hill.k1 { --g: var(--g2); } .hill.k2 { --g: var(--g3); }
+.crest { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 150px; pointer-events: none; }
+.hill[hidden] { display: none; }
+.crest svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Year and days off */
+.year h2, .news-top h2 { font-weight: 900; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; }
+.bar { margin-top: 18px; height: 16px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--acc); }
+.under { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; color: var(--quiet); }
+.year h3 { margin-top: 36px; font-weight: 900; font-size: 24px; line-height: 1.2; }
+.offs { margin-top: 8px; }
+.offs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 0 12px; border-bottom: 1px solid var(--rule); }
+.offs b { display: block; font-weight: 700; font-size: 19px; line-height: 1.25; }
+.offs span { color: var(--quiet); font-size: 16px; }
+.offs .n { text-align: right; line-height: 1.1; }
+.offs .n b { font-weight: 900; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+@media (min-width: 820px) { .offs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } }
+
+/* News */
+.cats { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.cats button { min-height: 44px; padding: 8px 14px 6px; border: 2px solid var(--acc); border-radius: 6px; background: transparent; color: var(--acc); font-size: 16px; font-weight: 700; line-height: 1.2; }
+.cats button[aria-pressed="true"] { background: var(--acc); color: var(--lt, #fff) var(--dk, #0f1620); }
+.month { padding-bottom: 6px; border-bottom: 3px solid var(--text); font-weight: 900; font-size: 22px; line-height: 1.2; }
+.items { display: grid; gap: 0 40px; }
+.item { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); align-content: start; }
+.cal { line-height: 1.15; font-size: 15px; color: var(--quiet); }
+.cal .d { display: block; font-weight: 900; font-size: 38px; line-height: 1; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.item h4 { margin: 0; font-weight: 700; font-size: 20px; line-height: 1.25; }
+.item a { color: inherit; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.item a:hover { color: var(--acc); }
+.meta { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 15px; color: var(--quiet); }
+.meta .tag { font-weight: 700; color: var(--acc); }
+.meta .soon { font-weight: 700; color: #14161a; background: var(--bus); border-radius: 3px; padding: 2px 7px 0; line-height: 1.35; }
+.item p { margin-top: 6px; font-size: 16px; max-width: 64ch; }
+.past summary { cursor: pointer; font-weight: 700; padding: 12px 0 10px; color: var(--acc); width: max-content; max-width: 100%; }
+@media (min-width: 900px) { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.hill.foot { padding-bottom: 48px; font-size: 15px; }
+.foot p { max-width: 86ch; }
+
+@media (min-width: 1500px) { .orb { transform: translateY(110px); } }
+@media (min-width: 820px) {
+  .hero { padding-bottom: 250px; }
+  .mast h1 { font-size: 36px; } .mast p { font-size: 17px; }
+  .sign { max-width: 340px; bottom: 122px; } .sign::before, .sign::after { height: 92px; width: 8px; }
+  .sign ol { font-size: 23px; padding: 12px 18px 8px; } .sign li { gap: 40px; } .sign li:last-child { font-size: 15px; }
+  .bus { width: 208px; left: calc(var(--at, 0) * (100% - 208px)); }
+  .track { bottom: -16px; }
+  .road { padding-top: 34px; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="hero band" aria-label="Countdown to the next day off">
+    <svg class="land" id="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="wrap">
+      <header class="mast">
+        <h1>HSN Now</h1>
+        <p class="where">West Windsor-Plainsboro High School North</p>
+        <p><span id="dl-date"></span>, <span id="dl-day"></span></p>
+      </header>
+      <p class="big" id="big"></p>
+      <h2 class="goal" id="headline" aria-live="polite">Loading…</h2>
+      <p class="sub" id="sub"></p>
+      <p class="clock" id="clock"></p>
+      <div class="pick seg" role="group" aria-label="Count in">
+        <button type="button" data-u="school" aria-pressed="true">School days</button>
+        <button type="button" data-u="cal" aria-pressed="false">Calendar days</button>
+      </div>
+      <div class="pick chips" role="group" aria-label="Count down to">
+        <button type="button" data-f="any" aria-pressed="true">Anything</button>
+        <button type="button" data-f="off" aria-pressed="false">Day off</button>
+        <button type="button" data-f="long" aria-pressed="false">Long weekend</button>
+        <button type="button" data-f="break" aria-pressed="false">Break</button>
+        <button type="button" data-f="late" aria-pressed="false">Early dismissal</button>
+      </div>
+    </div>
+    <div class="sign" id="sign" aria-hidden="true"><ol id="sign-list"></ol></div>
+    <div class="track" aria-hidden="true"><div class="bus" id="bus">
+      <svg viewBox="0 0 220 104">
+        <linearGradient id="beam"><stop stop-color="#fff3b0"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient><path class="beam" d="M214 58 L400 36 V88 H214Z" fill="url(#beam)"/>
+        <path d="M6 16q0-9 9-9h149q9 0 11 9l5 24h24q11 0 11 11v33H6z" fill="#ffc20e"/>
+        <path d="M6 72h209v12H6z" fill="#e39f00"/>
+        <path d="M6 46h170v4H6zM6 64h209v4H6z" fill="#1b1d21"/>
+        <g class="pane"><rect x="15" y="19" width="23" height="21" rx="3"/><rect x="43" y="19" width="23" height="21" rx="3"/><rect x="71" y="19" width="23" height="21" rx="3"/><rect x="99" y="19" width="23" height="21" rx="3"/><path d="M147 19h15q4 0 5 4l5 21h-25z"/></g>
+        <rect x="126" y="19" width="16" height="59" rx="2" fill="#e8ab00"/><rect class="pane" x="129" y="22" width="10" height="34" rx="1"/>
+        <text x="66" y="61" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-weight="900" font-size="11" fill="#1b1d21" textLength="92">SCHOOL BUS</text>
+        <rect x="208" y="54" width="8" height="9" rx="2" fill="#fff6cf"/><rect x="3" y="54" width="5" height="9" rx="1" fill="#c8281e"/>
+        <path d="M2 80h216v7H2z" fill="#1b1d21"/>
+        <g fill="#1b1d21"><circle cx="46" cy="86" r="17"/><circle cx="182" cy="86" r="17"/></g><g fill="#c9d0d7"><circle cx="46" cy="86" r="7"/><circle cx="182" cy="86" r="7"/></g>
+        <path class="cap" d="M9 11q0-10 12-9 20-5 38 0 24-5 46 0 22-5 40 0 24-2 26 9-12 5-24 1-20 6-42 1-24 5-46 0-24 6-50-2z" fill="#fff"/>
+      </svg></div></div>
+  </section>
+
+  <div class="road band"><div class="wrap">
+    <div class="lane" id="lane" aria-hidden="true"></div>
+    <p class="trip" id="trip"></p>
+  </div></div>
+
+  <section class="hill k0 band" aria-label="Period schedule"><div class="crest low" data-k="0" aria-hidden="true"></div><div class="wrap">
+    <div class="day">
+      <div class="letter" id="t-letter" aria-hidden="true"></div>
+      <div><h2 id="t-title"></h2><p id="t-when"></p></div>
+    </div>
+    <p class="early" id="t-early" hidden></p>
+    <ol class="blocks" id="t-blocks"></ol>
+  </div></section>
+
+  <section class="year hill k1 band" aria-label="School year progress and days off"><div class="crest" data-k="1" aria-hidden="true"></div><div class="wrap">
+    <h2 id="y-done"></h2>
+    <div class="bar" aria-hidden="true"><i id="y-bar"></i></div>
+    <p class="under"><span id="y-pct"></span><span id="y-left"></span></p>
+    <h3>Days off this year</h3>
+    <ol class="offs" id="offs"></ol>
+  </div></section>
+
+  <section class="news" aria-label="News and events">
+    <div class="news-top hill k2 band"><div class="crest" data-k="2" aria-hidden="true"></div><div class="wrap">
+      <h2>News and events</h2>
+      <div class="cats" id="cats" role="group" aria-label="Show"></div>
+    </div></div>
+    <div id="feed"></div>
+    <div class="hill band" id="past-hill"><div class="crest" aria-hidden="true"></div><div class="wrap">
+      <details class="past" id="past-wrap"><summary id="past-sum">Earlier news</summary><div class="items" id="past"></div></details>
+    </div></div>
+  </section>
+
+  <footer class="foot hill band" id="foot"><div class="crest" aria-hidden="true"></div><div class="wrap"><p id="note">Days off and early dismissals are from the WW-P 2026–27 district calendar and Genesis. Today counts as a school day until the 2:50 PM bell (12:05 PM on early dismissal days). Mar 29, Apr 23 and May 28 are snow make-up days: each snow day used turns the next one into a school day. Letter days after Dec 2 are projected and shift after a snow day. News is gathered from school, district and local sources; check the source before relying on a date.</p></div></footer>
+  <div class="snow" id="snow" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</main>
+
+<script>
+// ---------- Data. Edit here. Dates are school-local (America/New_York).
+// kind: "break" (3+ weekdays off), "long" (weekday off next to a weekend), "off" (single midweek day), "late" (early dismissal; at = release time)
+const EVENTS = [
+  { name: "Thanksgiving early dismissal", start: "2026-11-25", end: "2026-11-25", kind: "late", at: "12:05", note: "Out at 12:05 PM, no lunch served" },
+  { name: "Thanksgiving break", start: "2026-11-26", end: "2026-11-29", kind: "long", note: "Thu–Sun, back Mon Nov 30" },
+  { name: "Winter break early dismissal", start: "2026-12-23", end: "2026-12-23", kind: "late", at: "12:05", note: "Out at 12:05 PM" },
+  { name: "Winter break", start: "2026-12-24", end: "2027-01-03", kind: "break", note: "Back Mon Jan 4" },
+  { name: "Martin Luther King Jr. Day", start: "2027-01-16", end: "2027-01-18", kind: "long", note: "Sat–Mon, back Tue Jan 19" },
+  { name: "Presidents' Day weekend", start: "2027-02-12", end: "2027-02-15", kind: "long", note: "Fri (staff training) – Mon, back Tue Feb 16" },
+  { name: "Eid al-Fitr", start: "2027-03-10", end: "2027-03-10", kind: "off", note: "Wednesday, schools closed" },
+  { name: "Spring break", start: "2027-03-20", end: "2027-03-29", kind: "break", note: "Back Tue Mar 30. Mon Mar 29 is a snow make-up day" },
+  { name: "Passover long weekend", start: "2027-04-22", end: "2027-04-25", kind: "long", note: "Thu–Sun. Fri Apr 23 is a snow make-up day" },
+  { name: "Memorial Day weekend", start: "2027-05-28", end: "2027-05-31", kind: "long", note: "Fri–Mon, back Tue Jun 1. Fri May 28 is a snow make-up day" },
+  { name: "Last day of school", start: "2027-06-17", end: "2027-06-17", kind: "late", at: "12:05", note: "Out at 12:05 PM" },
+  { name: "Summer break", start: "2027-06-18", end: "2027-09-01", kind: "break", note: "Last day of school is Thu Jun 17" },
+];
+const OFF_DAYS = ["2026-11-26","2026-11-27","2026-12-24","2026-12-25","2026-12-28","2026-12-29","2026-12-30","2026-12-31",
+  "2027-01-01","2027-01-18","2027-02-12","2027-02-15","2027-03-10","2027-03-22","2027-03-23","2027-03-24","2027-03-25",
+  "2027-03-26","2027-03-29","2027-04-22","2027-04-23","2027-05-28","2027-05-31"];
+const LAST_DAY = "2027-06-17";
+const TOTAL_DAYS = 180; // days done = 180 minus days left
+const LETTERS = {"2026-11-09":"A","2026-11-10":"B","2026-11-11":"C","2026-11-12":"D","2026-11-13":"A","2026-11-16":"B","2026-11-17":"C","2026-11-18":"D","2026-11-19":"A","2026-11-20":"B","2026-11-23":"C","2026-11-24":"D","2026-11-25":"A","2026-11-30":"B","2026-12-01":"C","2026-12-02":"D","2026-12-03":"A","2026-12-04":"B","2026-12-07":"C","2026-12-08":"D","2026-12-09":"A","2026-12-10":"B","2026-12-11":"C","2026-12-14":"D","2026-12-15":"A","2026-12-16":"B","2026-12-17":"C","2026-12-18":"D","2026-12-21":"A","2026-12-22":"B","2026-12-23":"C","2027-01-04":"D","2027-01-05":"A","2027-01-06":"B","2027-01-07":"C","2027-01-08":"D","2027-01-11":"A","2027-01-12":"B","2027-01-13":"C","2027-01-14":"D","2027-01-15":"A","2027-01-19":"B","2027-01-20":"C","2027-01-21":"D","2027-01-22":"A","2027-01-25":"B","2027-01-26":"C","2027-01-27":"D","2027-01-28":"A","2027-01-29":"B","2027-02-01":"C","2027-02-02":"D","2027-02-03":"A","2027-02-04":"B","2027-02-05":"C","2027-02-08":"D","2027-02-09":"A","2027-02-10":"B","2027-02-11":"C","2027-02-16":"D","2027-02-17":"A","2027-02-18":"B","2027-02-19":"C","2027-02-22":"D","2027-02-23":"A","2027-02-24":"B","2027-02-25":"C","2027-02-26":"D","2027-03-01":"A","2027-03-02":"B","2027-03-03":"C","2027-03-04":"D","2027-03-05":"A","2027-03-08":"B","2027-03-09":"C","2027-03-11":"D","2027-03-12":"A","2027-03-15":"B","2027-03-16":"C","2027-03-17":"D","2027-03-18":"A","2027-03-19":"B","2027-03-30":"C","2027-03-31":"D","2027-04-01":"A","2027-04-02":"B","2027-04-05":"C","2027-04-06":"D","2027-04-07":"A","2027-04-08":"B","2027-04-09":"C","2027-04-12":"D","2027-04-13":"A","2027-04-14":"B","2027-04-15":"C","2027-04-16":"D","2027-04-19":"A","2027-04-20":"B","2027-04-21":"C","2027-04-26":"D","2027-04-27":"A","2027-04-28":"B","2027-04-29":"C","2027-04-30":"D","2027-05-03":"A","2027-05-04":"B","2027-05-05":"C","2027-05-06":"D","2027-05-07":"A","2027-05-10":"B","2027-05-11":"C","2027-05-12":"D","2027-05-13":"A","2027-05-14":"B","2027-05-17":"C","2027-05-18":"D","2027-05-19":"A","2027-05-20":"B","2027-05-21":"C","2027-05-24":"D","2027-05-25":"A","2027-05-26":"B","2027-05-27":"C","2027-06-01":"D","2027-06-02":"A","2027-06-03":"B","2027-06-04":"C","2027-06-07":"D","2027-06-08":"A","2027-06-09":"B","2027-06-10":"C","2027-06-11":"D","2027-06-14":"A","2027-06-15":"B","2027-06-16":"C","2027-06-17":"D"};
+// Which of the 8 periods meets in each of the 6 blocks, by letter day (from the Zero Day period list + rotation).
+const PERIODS = { A: [4,1,2,8,5,6], B: [3,4,1,7,8,5], C: [2,3,4,6,7,8], D: [1,2,3,5,6,7] };
+const BLOCKS = [["7:40","8:40"],["8:45","9:45"],["9:50","10:50"],["11:40","12:40"],["12:45","1:45"],["1:50","2:50"]];
+const NEWS = [
+ {
+  "title": "Girls volleyball in BCSL tournament",
+  "date": "2026-10-26",
+  "end": "2026-10-29",
+  "time": "4:00 PM",
+  "category": "athletics",
+  "summary": "Girls varsity volleyball opened the conference tournament at home in the HSN main gym, with more rounds set for Oct 28 and 29.",
+  "source": "WW-P North Athletics",
+  "url": "https://wwpnknights.digitalsports.com/2026/10/26/all-teams-schedule-week-of-october-26-november-01/"
+ },
+ {
+  "title": "Fall theater season announced",
+  "date": "2026-10-30",
+  "category": "arts",
+  "summary": "The district posted its fall play lineup, with HSN staging Puffs and HSS staging Almost, Maine in mid-November.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/article/3224602"
+ },
+ {
+  "title": "Cross country sectionals",
+  "date": "2026-10-31",
+  "category": "athletics",
+  "summary": "Boys and girls varsity cross country were scheduled to run their sectional meet at Thompson Park.",
+  "source": "WW-P North Athletics",
+  "url": "https://wwpnknights.digitalsports.com/2026/10/26/all-teams-schedule-week-of-october-26-november-01/"
+ },
+ {
+  "title": "Winter sports registration closed",
+  "date": "2026-11-05",
+  "category": "athletics",
+  "summary": "Registration for high school winter sports closed Nov 5. The season covers basketball, fencing, indoor track, swimming and diving, cheerleading, wrestling and co-op ice hockey.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/article/3226212"
+ },
+ {
+  "title": "Cross country at Group 3 state championships",
+  "date": "2026-11-07",
+  "category": "athletics",
+  "summary": "Boys and girls varsity cross country were scheduled for the NJSIAA Group 3 championships at Holmdel Park.",
+  "source": "WW-P North Athletics",
+  "url": "https://wwpnknights.digitalsports.com/2026/11/02/all-teams-schedule-week-of-november-02-november-08/"
+ },
+ {
+  "title": "Marking period 1 ends",
+  "date": "2026-11-09",
+  "category": "academics",
+  "summary": "Monday is the last day of MP1. Marking period 2 starts Tuesday, Nov 10, and runs to Jan 25.",
+  "source": "WW-P 9-12 Report Card Calendar",
+  "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/965d2455-72fb-4974-b60b-430dba7881d2/2026-2027-9-12-Report-Card-Calendar-%281%29.pdf"
+ },
+ {
+  "title": "HSN Kristallnacht Commemoration",
+  "date": "2026-11-11",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "HSN's Kristallnacht remembrance program, held at Congregation Beth Chaim.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN fall play: Puffs",
+  "date": "2026-11-12",
+  "end": "2026-11-14",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "HSN Theater stages Puffs for three evenings at HSN. Tickets are sold online through the HSN theater site or for $10 cash at the door.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/article/3224602"
+ },
+ {
+  "title": "Cross country at Meet of Champions",
+  "date": "2026-11-14",
+  "category": "athletics",
+  "summary": "Boys and girls varsity cross country are listed for the NJSIAA Meet of Champions at Holmdel Park; start time to be announced.",
+  "source": "WW-P North Athletics",
+  "url": "https://wwpnknights.digitalsports.com/pages/schedule/schedule.php"
+ },
+ {
+  "title": "American Education Week",
+  "date": "2026-11-16",
+  "end": "2026-11-20",
+  "category": "district",
+  "summary": "Families are invited into elementary and middle school classrooms this week; high schools are not part of the visits.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/article/3226212"
+ },
+ {
+  "title": "Board of Education meeting",
+  "date": "2026-11-17",
+  "time": "6:30 PM",
+  "category": "district",
+  "summary": "Regular November board meeting. Starts with an open session at 6:30 PM; the meeting itself is listed at 7:30 PM.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "MP1 report cards posted",
+  "date": "2026-11-18",
+  "time": "3:00 PM",
+  "category": "academics",
+  "summary": "First marking period grades for grades 9-12 go live in the parent portal at 3 PM.",
+  "source": "WW-P 9-12 Report Card Calendar",
+  "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/965d2455-72fb-4974-b60b-430dba7881d2/2026-2027-9-12-Report-Card-Calendar-%281%29.pdf"
+ },
+ {
+  "title": "HSN Band Concert",
+  "date": "2026-12-10",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Winter concert by the HSN bands in the school auditorium.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Board of Education meeting",
+  "date": "2026-12-15",
+  "category": "district",
+  "summary": "Regular December board meeting. Starts with an open session at 6:30 PM; the meeting itself is listed at 7:30 PM.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/events",
+  "time": "6:30 PM"
+ },
+ {
+  "title": "HSN A Cappella Concert",
+  "date": "2026-12-16",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Winter showcase from HSN's a cappella groups.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Orchestra Concert",
+  "date": "2026-12-17",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Winter concert by the HSN orchestras.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Special Board of Education meeting",
+  "date": "2026-12-17",
+  "time": "6:00 PM",
+  "category": "district",
+  "summary": "A special board meeting at the district offices. The district says no action will be taken at it.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Early dismissal before winter break",
+  "date": "2026-12-23",
+  "time": "12:05 PM",
+  "category": "district",
+  "summary": "All WW-P schools close early on Wednesday, Dec 23, the last school day before winter break. Classes follow the shortened schedule.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Winter recess",
+  "date": "2026-12-24",
+  "end": "2027-01-03",
+  "category": "district",
+  "summary": "No school from Thursday, Dec 24 through Friday, Jan 1. Classes resume Monday, Jan 4.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Board of Education meeting and reorganization",
+  "date": "2027-01-05",
+  "category": "district",
+  "summary": "Board meeting and reorganization for the new year. Starts with an open session at 6:30 PM; the meeting itself is listed at 7:30 PM.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/events",
+  "time": "6:30 PM"
+ },
+ {
+  "title": "HSN Junior Parent Night",
+  "date": "2027-01-07",
+  "category": "academics",
+  "summary": "Evening program for families of HSN juniors; the time isn't posted yet.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Choir Concert",
+  "date": "2027-01-14",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Winter concert by the HSN choirs.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Program of Studies night: incoming freshmen",
+  "date": "2027-01-20",
+  "category": "academics",
+  "summary": "Course-selection presentation for the Class of 2031 and their families.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Marking period 2 ends",
+  "date": "2027-01-25",
+  "category": "academics",
+  "summary": "Last day of MP2; MP3 starts the next day.",
+  "source": "WW-P 9-12 Report Card Calendar",
+  "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/965d2455-72fb-4974-b60b-430dba7881d2/2026-2027-9-12-Report-Card-Calendar-%281%29.pdf"
+ },
+ {
+  "title": "Board of Education meeting",
+  "date": "2027-01-26",
+  "category": "district",
+  "summary": "Regular January board meeting. Starts with an open session at 6:30 PM; the meeting itself is listed at 7:30 PM.",
+  "source": "WW-P District",
+  "url": "https://www.ww-p.org/o/hsn/events",
+  "time": "6:30 PM"
+ },
+ {
+  "title": "Program of Studies night: grades 9-11",
+  "date": "2027-01-27",
+  "category": "academics",
+  "summary": "Course-selection presentation for current HSN students (Classes of 2028-2030), including this year's freshmen.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN/CMS Band Festival",
+  "date": "2027-01-29",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Joint festival concert for HSN and Community Middle School bands; snow date Feb 1.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "MP2 report cards posted",
+  "date": "2027-02-02",
+  "category": "academics",
+  "summary": "Second marking period grades go live in the parent portal.",
+  "source": "WW-P 9-12 Report Card Calendar",
+  "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/965d2455-72fb-4974-b60b-430dba7881d2/2026-2027-9-12-Report-Card-Calendar-%281%29.pdf"
+ },
+ {
+  "title": "HSN/CMS Orchestra Festival",
+  "date": "2027-02-05",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Joint orchestra festival with Community Middle School; snow date Feb 8.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN/CMS Choral Festival",
+  "date": "2027-02-09",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Joint choral festival with Community Middle School, a Tuesday evening; snow date Feb 16.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN/CMS Jazz Band Festival",
+  "date": "2027-02-11",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Jazz bands from both schools perform at Community Middle School.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Winter Recital",
+  "date": "2027-02-17",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Winter recital by HSN music students.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "WW-P China Night",
+  "date": "2027-02-19",
+  "time": "6:00 PM",
+  "category": "community",
+  "summary": "District-wide cultural celebration at the High School South Playhouse.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN spring musical",
+  "date": "2027-02-25",
+  "end": "2027-02-28",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Four days of shows: evenings Feb 25-27 at 7 PM, plus 2 PM matinees Feb 27 and 28. No show title has been posted yet.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Grade 11 Washington Seminar",
+  "date": "2027-03-01",
+  "end": "2027-03-04",
+  "category": "events",
+  "summary": "HSN juniors' four-day Washington Seminar trip.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Marking period 3 ends",
+  "date": "2027-04-09",
+  "category": "academics",
+  "summary": "Last day of MP3; MP4 begins Monday Apr 12.",
+  "source": "WW-P 9-12 Report Card Calendar",
+  "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/965d2455-72fb-4974-b60b-430dba7881d2/2026-2027-9-12-Report-Card-Calendar-%281%29.pdf"
+ },
+ {
+  "title": "HSN/HSS Combined Choir Concert",
+  "date": "2027-04-14",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Both high schools' choirs perform together at High School South.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "MP3 report cards posted",
+  "date": "2027-04-19",
+  "category": "academics",
+  "summary": "Third marking period grades go live in the parent portal.",
+  "source": "WW-P 9-12 Report Card Calendar",
+  "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/965d2455-72fb-4974-b60b-430dba7881d2/2026-2027-9-12-Report-Card-Calendar-%281%29.pdf"
+ },
+ {
+  "title": "HSS/HSN Orchestra Spring Concert",
+  "date": "2027-04-29",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Joint spring orchestra concert at High School South.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "Boys volleyball at Burlington Township",
+  "date": "2027-05-03",
+  "time": "5:15 PM",
+  "category": "athletics",
+  "summary": "A spring broadcast is listed for varsity boys volleyball at Burlington Township, with JV playing first.",
+  "source": "NFHS Network",
+  "url": "https://www.nfhsnetwork.com/schools/west-windsorplainsboro-north-high-school-plainsboro-nj"
+ },
+ {
+  "title": "HSN Choir Major Work Concert",
+  "date": "2027-05-18",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "HSN choirs perform a large choral work, a Tuesday evening at HSN.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Knight Of... Concert",
+  "date": "2027-05-22",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Saturday evening concert at HSN.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Band Concert",
+  "date": "2027-05-27",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Spring concert by the HSN bands.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Senior Disney Trip",
+  "date": "2027-06-02",
+  "end": "2027-06-07",
+  "category": "events",
+  "summary": "Class of 2027 senior trip.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN A Cappella Concert",
+  "date": "2027-06-07",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Spring showcase from HSN's a cappella groups.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Steel Band Concert",
+  "date": "2027-06-10",
+  "time": "7:00 PM",
+  "category": "arts",
+  "summary": "Spring concert by the HSN steel band.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "HSN Class of 2027 Graduation",
+  "date": "2027-06-17",
+  "time": "2:30 PM",
+  "category": "events",
+  "summary": "Commencement for HSN seniors at The CURE Arena. Same day as the last day of school.",
+  "source": "HSN Events",
+  "url": "https://www.ww-p.org/o/hsn/events"
+ },
+ {
+  "title": "MP4 report cards posted",
+  "date": "2027-06-21",
+  "category": "academics",
+  "summary": "Final report cards go live in the parent portal.",
+  "source": "WW-P 9-12 Report Card Calendar",
+  "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/965d2455-72fb-4974-b60b-430dba7881d2/2026-2027-9-12-Report-Card-Calendar-%281%29.pdf"
+ }
+];
+const CATS = { events: "Events", academics: "Academics", arts: "Arts", athletics: "Athletics", district: "District", clubs: "Clubs", community: "Community" };
+// ---------- Helpers
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const NY_DATE = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+const todayNY = () => { const p = Object.fromEntries(NY_DATE.formatToParts(new Date()).map(x => [x.type, x.value])); return p.year + "-" + p.month + "-" + p.day; };
+const toUTC = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+const daysBetween = (a, b) => Math.round((toUTC(b) - toUTC(a)) / 86400000);
+const addDays = (s, n) => new Date(toUTC(s) + n * 86400000).toISOString().slice(0, 10);
+const off = new Set(OFF_DAYS);
+const isSchoolDay = s => { const wd = new Date(toUTC(s)).getUTCDay(); return wd !== 0 && wd !== 6 && !off.has(s) && s <= LAST_DAY; };
+function schoolDaysBetween(from, to) { let n = 0; for (let s = from; s < to; s = addDays(s, 1)) if (isSchoolDay(s)) n++; return n; }
+const fmt = (s, o) => new Date(toUTC(s)).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
+const NY_PARTS = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23",
+  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+function nyAt(s, mins) { // exact instant of New York wall-clock time s + mins (correct on DST-change days too)
+  const want = toUTC(s) + mins * 60000;
+  let t = want + 5 * 3600000;
+  for (let i = 0; i < 3; i++) {
+    const p = Object.fromEntries(NY_PARTS.formatToParts(new Date(t)).map(x => [x.type, x.value]));
+    t -= Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - want;
+  }
+  return t;
+}
+const nyMidnight = s => nyAt(s, 0);
+const atTime = (s, hhmm) => { const [h, m] = hhmm.split(":").map(Number); return nyAt(s, h * 60 + m); };
+const targetOf = e => e.at ? atTime(e.start, e.at) : nyMidnight(e.start);
+const BELL = "14:50";
+// School ends at the early-dismissal time on those days, otherwise at the 2:50 PM bell.
+const earlyOn = s => EVENTS.find(e => e.kind === "late" && e.start === s && e.at);
+const dismissal = s => { const e = earlyOn(s); return e ? e.at : BELL; };
+const firstCountedDay = today => Date.now() >= atTime(today, dismissal(today)) ? addDays(today, 1) : today;
+const pad = n => String(n).padStart(2, "0");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const safeUrl = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch (e) { return null; } };
+
+const pick = (v, ok, d) => ok.includes(v) ? v : d;
+let filter = pick(store.get("ndo.filter", "any"), ["any", "off", "long", "break", "late"], "any"),
+  unit = pick(store.get("ndo.unit", "school"), ["school", "cal"], "school"), cat = store.get("hsn.cat", "all");
+let target = null, schoolCount = 0;
+const setText = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; }; // unchanged text isn't re-announced
+
+// ---------- Landscape. The next day off picks the season.
+const sceneOf = e => { const m = +e.start.slice(5, 7); return /^Eid/.test(e.name) ? "evening" : m === 12 || m <= 2 ? "winter" : m <= 4 ? "spring" : m <= 8 ? "summer" : "autumn"; };
+const spruce = (x, y, s, snow) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0h10v-16h-10z" fill="#5b4636"/>` +
+  [[-14, 46, 44], [-44, 37, 40], [-72, 27, 36]].map(([b, w, h]) => `<path d="M${-w} ${b}Q0 ${b + 9} ${w} ${b}L0 ${b - h - 16}Z" fill="var(--leaf)"/><path d="M0 ${b + 4}Q${w / 2} ${b + 5} ${w} ${b}L0 ${b - h - 16}Z" fill="var(--leaf2)"/>` +
+    (snow ? `<path d="M0 ${b - h - 16}L${w * .55} ${b - h * .42}Q${w * .3} ${b - h * .28} ${w * .14} ${b - h * .46}Q${-w * .1} ${b - h * .22} ${-w * .26} ${b - h * .44}Q${-w * .4} ${b - h * .3} ${-w * .52} ${b - h * .44}Z" fill="var(--near)"/>` : "")).join("") + "</g>";
+const round = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0Q-3-34-5-62h10Q3-34 7 0z" fill="#5b4636"/><path d="M-5-46L-24-68M4-40L24-64" stroke="#5b4636" stroke-width="5"/>
+  <g fill="var(--leaf)"><circle cx="-26" cy="-74" r="26"/><circle cx="24" cy="-72" r="28"/><circle cx="0" cy="-100" r="32"/></g><g fill="var(--leaf2)"><circle cx="8" cy="-108" r="21"/><circle cx="32" cy="-80" r="16"/><circle cx="-20" cy="-82" r="14"/></g></g>`;
+const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+const hills = `<path d="M0 640Q200 560 420 610T860 590T1260 600T1600 570V900H0Z" fill="var(--far)"/>`;
+const fields = `<path d="M0 700Q260 640 560 690T1120 680T1600 660V900H0Z" fill="var(--mid)"/>`;
+const verge = `<path d="M0 800Q400 752 820 790T1600 770V900H0Z" fill="var(--near)"/>`;
+const orb = `<circle class="orb" cx="1012" cy="196" r="50" fill="var(--orb)"/>`;
+const grove = (tree, far, near) => hills + far.map(([x, y, s]) => tree(x, y, s)).join("") + fields + near.map(([x, y, s]) => tree(x, y, s)).join("") + verge;
+const FAR = [[90, 640, .7], [150, 650, .9], [330, 640, .65], [590, 640, .75], [650, 650, .95], [715, 645, .7], [900, 640, .6], [1130, 650, .8], [1190, 645, .65], [1420, 640, .85], [1500, 635, .7]];
+const NEAR = [[60, 790, 1.5], [240, 780, 1.15], [470, 775, 1.3], [610, 785, 1.55], [860, 795, 1.1], [1240, 790, 1.35], [1380, 785, 1.7], [1550, 785, 1.3]];
+const LAND = {
+  winter: () => orb + grove((x, y, s) => spruce(x, y, s, true), FAR, NEAR),
+  autumn: () => orb + grove(round, FAR, NEAR) + `<g fill="var(--leaf2)">` + seq(46, i => `<ellipse cx="${(i * 311) % 1600}" cy="${806 + i * 17 % 60}" rx="8" ry="4" transform="rotate(${i * 40 % 90 - 45} ${(i * 311) % 1600} ${806 + i * 17 % 60})"/>`) + "</g>",
+  evening: () => `<path class="orb" d="M1010 130a58 58 0 1 0 38 92a48 48 0 1 1-38-92z" fill="var(--orb)"/><g class="stars" fill="var(--orb)">` + seq(40, i => `<circle cx="${(i * 433) % 1600}" cy="${(i * 149) % 480}" r="${1.5 + i % 3}"/>`) + "</g>" + grove(round, FAR, NEAR),
+  spring: () => orb + grove(round, FAR, NEAR) + `<g fill="var(--leaf2)">` + seq(60, i => `<circle cx="${(i * 271) % 1600}" cy="${808 + i * 19 % 58}" r="${3 + i % 3}"/>`) + "</g>",
+  // The Shore: sea, dunes, a red and white lighthouse and an umbrella.
+  summer: () => orb + `<path d="M0 640H1600V900H0Z" fill="var(--far)"/><path d="M0 690Q100 676 200 690T400 690T600 690T800 690T1000 690T1200 690T1400 690T1600 690V900H0Z" fill="var(--mid)"/>` +
+    `<path d="M0 760Q260 700 560 752T1100 748T1600 720V900H0Z" fill="var(--near)"/>` +
+    `<g transform="translate(965 750)"><path d="M-27 0L-17-190h34L27 0z" fill="#fff"/><path d="M-20.300-126L-17-190h34l3.300 64z" fill="#cf2e2e"/><path d="M6-190h11L27 0H9z" fill="#0003"/><path d="M-24-198h48v9h-48zM-13-226h26v28h-26z" fill="#2b2f36"/><path d="M-8-222H8v20H-8z" fill="#ffe28a"/><path d="M-17-226L0-244 17-226z" fill="#cf2e2e"/></g>` +
+    `<g transform="translate(715 806) rotate(-9)"><path d="M-3 0h6v-96h-6z" fill="#8a6a4a"/><path d="M-66-84Q0-156 66-84Z" fill="#fff"/><path d="M-66-84Q-50-112-24-116L-22-84ZM22-84L24-116Q50-112 66-84Z" fill="#e8553f"/></g>` +
+    `<g stroke="var(--leaf)" stroke-width="5" stroke-linecap="round">` + [120, 300, 450, 1010, 1180, 1330, 1500].map(x => seq(6, i => `<path d="M${x + i * 7} 800q${i * 5 - 12}-22 ${i * 9 - 22}-${40 - i % 3 * 7}" fill="none"/>`)).join("") + "</g>",
+};
+// Snow: three repeating tiles of flakes, near to far. CSS moves them, and leaves them still for reduced motion.
+document.querySelectorAll("#snow b").forEach((b, k) => {
+  const w = [620, 540, 460][k], n = [13, 20, 26][k], size = [4.6, 3.2, 2][k];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="900"><g fill="#fff" stroke="#5b93bd" stroke-opacity=".5" stroke-width=".8">` +
+    seq(n, i => `<circle cx="${8 + (i * 0.618034 + k * .3) % 1 * (w - 16)}" cy="${8 + (i + .5) / n * 884}" r="${size + i % 3 * .6}"/>`) + "</g></svg>";
+  b.style.background = `url("data:image/svg+xml,${encodeURIComponent(svg)}") 0 0 / ${w}px 900px`;
+});
+// The rolling top edge of each hill, with the season's trees along it (dunes, grass and sailboats in summer).
+const ROWS = [[[40, .8], [120, .55], [330, .95], [420, .6], [600, .9], [672, .62], [955, .8], [1130, .58], [1210, .95], [1400, .7], [1530, .9]],
+  [[90, .6], [210, .95], [390, .7], [560, .55], [845, .95], [925, .66], [1000, .5], [1180, .8], [1330, .55], [1420, .95], [1560, .62]],
+  [[30, .95], [160, .62], [300, .8], [480, .95], [620, .6], [735, .85], [1010, .92], [1090, .6], [1290, .85], [1470, .6], [1570, .8]]];
+const boat = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2-14h4v-78h-4z" fill="#8a6a4a"/><path d="M6-90L50-22H6z" fill="#fff"/><path d="M-6-78L-36-22H-6z" fill="#e8553f"/><path d="M-46-14H52L36 6H-32z" fill="#7a4a2c"/></g>`;
+const tuft = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round" fill="none">` + seq(6, i => `<path d="M${i * 7 - 18} 4q${i * 5 - 12}-26 ${i * 9 - 22}-${48 - i % 3 * 8}"/>`) + "</g>";
+function crest(k, low) {
+  const y = x => 122 - 15 * Math.sin(x / 1600 * Math.PI * 3 + k * 1.9), sea = scene === "summer" && k % 3;
+  const thing = scene === "winter" ? (x, y, s) => spruce(x, y, s, true) : scene === "summer" ? tuft : round;
+  return `<svg viewBox="0 0 1600 150" preserveAspectRatio="xMidYMax slice">` +
+    (low ? [] : sea ? [[300, .7], [700, .9], [1240, .75]].map(([x, s]) => boat(x + k * 23 % 90, y(x) + 4, s)) : ROWS[k % 3].map(([x, s]) => thing(x, y(x) + 6, s))).join("") +
+    `<path d="M0 151V${y(0)}` + seq(64, i => `L${(i + 1) * 25} ${y((i + 1) * 25).toFixed(1)}`) + `V151Z" fill="var(--g, var(--near))"/></svg>`;
+}
+const drawCrests = () => document.querySelectorAll(".crest").forEach(c => { c.innerHTML = crest(+c.dataset.k || 0, c.classList.contains("low")); });
+let scene = "";
+function paint(name) {
+  if (name === scene) return;
+  scene = name; document.documentElement.dataset.scene = name; $("land").innerHTML = LAND[name](); drawCrests();
+}
+
+// ---------- Countdown
+function tick() {
+  if (target === null) { $("clock").textContent = ""; return; }
+  const ms = target - Date.now();
+  if (ms <= 0) { render(); return; }
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  const u = (n, l) => "<span>" + n + "<small>" + l + "</small></span>";
+  const hms = u(pad(h), "h") + u(pad(m), "m") + u(pad(sec), "s");
+  if (unit === "cal") { setBig(d, "day"); $("clock").innerHTML = hms; }
+  else { setBig(schoolCount, "school day"); $("clock").innerHTML = '<span class="lbl">Exact time left</span>' + u(d, "d") + hms; }
+}
+let bigKey = "";
+function setBig(n, w) {
+  const key = n + w; if (key === bigKey) return; bigKey = key;
+  $("big").className = w ? "big" : "big words";
+  $("big").innerHTML = ""; $("big").append(w ? el("span", null, String(n)) : n);
+  if (w) $("big").append(" ", el("small", null, n === 1 ? w : w + "s"));
+}
+const SHORT = { "Martin Luther King Jr. Day": "MLK Day", "Presidents' Day weekend": "Presidents' Day", "Passover long weekend": "Passover", "Memorial Day weekend": "Memorial Day" };
+const shortName = e => SHORT[e.name] || e.name;
+const range = (a, b) => fmt(a, { month: "short", day: "numeric" }) + " – " + fmt(b, { month: "short", day: "numeric" });
+
+function renderCountdown(today, from) {
+  document.querySelectorAll(".chips button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.u === unit)));
+  const upcoming = EVENTS.filter(e => e.at ? targetOf(e) > Date.now() : e.end >= today);
+  const matches = e => filter === "any" || e.kind === filter || (filter === "off" && e.kind !== "late") || (filter === "long" && e.kind === "break");
+  const next = upcoming.find(matches);
+  target = null;
+  let did = 0, total = 0, trip = "";
+  if (!next) { setBig("All done", ""); setText("headline", "Nothing left on the list this year"); setText("sub", ""); }
+  else if (Date.now() >= targetOf(next)) { setBig(shortName(next), ""); setText("headline", "is on now"); setText("sub", next.note); did = total = 1; }
+  else {
+    target = targetOf(next); schoolCount = schoolDaysBetween(from, next.start);
+    setText("headline", "until " + next.name);
+    setText("sub", fmt(next.start, { weekday: "long", month: "long", day: "numeric" }) + ". " + next.note);
+    // The stretch: school days from the end of the last day off to the target.
+    const last = EVENTS.filter(e => e.kind !== "late" && e.end < today).pop();
+    if (last) {
+      total = schoolDaysBetween(addDays(last.end, 1), next.start); did = total - schoolCount;
+      trip = did + " of " + total + " school days done since " + shortName(last);
+    } else total = schoolCount;
+  }
+  paint(sceneOf(next || EVENTS[EVENTS.length - 1]));
+  $("bus").style.setProperty("--at", total ? (did / total).toFixed(4) : 1);
+  $("lane").innerHTML = seq(total, i => i < did ? '<i class="did"></i>' : "<i></i>"); setText("trip", trip);
+  tick();
+  // Mileage sign: the next three days off, in the unit that is picked
+  const ahead = upcoming.filter(e => e.kind !== "late" && e.start > today).slice(0, 3);
+  $("sign").hidden = !ahead.length;
+  $("sign-list").replaceChildren(...ahead.map(e => { const li = el("li"); li.append(el("span", null, shortName(e)),
+    el("span", null, String(unit === "cal" ? Math.floor((targetOf(e) - Date.now()) / 86400000) : schoolDaysBetween(from, e.start)))); return li; }), el("li", null, unit === "cal" ? "days" : "school days"));
+  // Days off list
+  $("offs").replaceChildren(...upcoming.filter(e => e.kind !== "late").map(e => {
+    const li = el("li"), w = el("div"), n = el("div", "n");
+    w.append(el("b", null, e.name), el("span", null, e.start === e.end ? fmt(e.start, { weekday: "short", month: "short", day: "numeric" }) : range(e.start, e.end)));
+    const sd = e.start <= today ? 0 : schoolDaysBetween(from, e.start);
+    n.append(el("b", null, String(sd)), el("span", null, sd === 1 ? "school day" : "school days"));
+    li.append(w, n); return li;
+  }));
+}
+
+// ---------- Today / next school day
+function renderToday(today) {
+  let day = today, label = "Today";
+  if (!isSchoolDay(day) || Date.now() >= atTime(day, dismissal(day))) {
+    day = addDays(day, 1); while (day <= LAST_DAY && !isSchoolDay(day)) day = addDays(day, 1);
+    const away = daysBetween(today, day); // a bare weekday only means the coming week
+    label = away === 1 ? "Tomorrow" : away < 7 ? fmt(day, { weekday: "long" }) : "The next school day";
+  }
+  const done = day > LAST_DAY, L = done ? null : LETTERS[day];
+  $("t-letter").hidden = !L; setText("t-letter", L || "");
+  setText("t-title", done ? "School's out" : label + (L ? " is " + (L === "A" ? "an" : "a") + " " + L + " day" : ""));
+  setText("t-when", done ? "" : fmt(day, { weekday: "long", month: "long", day: "numeric" }) + (L ? "" : ". Letter not known yet"));
+  const ol = $("t-blocks"), early = !!earlyOn(day), now = Date.now();
+  $("t-early").hidden = !(L && early);
+  if (early) setText("t-early", "Early dismissal at 12:05 PM. The shortened schedule applies, so the usual period times are left out.");
+  ol.className = early ? "blocks plain" : "blocks"; ol.replaceChildren();
+  if (!L) return;
+  const row = (a, b, time, name, cls) => {
+    const on = !early && day === today && now >= atTime(day, a) && now < atTime(day, b);
+    const li = el("li", [cls, on && "now"].filter(Boolean).join(" ")); if (on) li.setAttribute("aria-current", "time");
+    if (!early) li.append(el("span", "t", time)); li.append(el("span", "p", name)); ol.append(li);
+  };
+  const h24 = t => { let [h, m] = t.split(":").map(Number); if (h < 7) h += 12; return pad(h) + ":" + pad(m); };
+  BLOCKS.forEach(([a, b], i) => {
+    if (i === 3 && !early) row("10:54", "11:35", "10:54–11:35", "Lunch", "lunch");
+    row(h24(a), h24(b), a + "–" + b, "Period " + PERIODS[L][i]);
+  });
+}
+
+// ---------- Year progress + dateline
+function renderYear(today, from) {
+  const left = schoolDaysBetween(from, addDays(LAST_DAY, 1));
+  const done = Math.min(TOTAL_DAYS, Math.max(0, TOTAL_DAYS - left));
+  setText("y-done", done + " of " + TOTAL_DAYS + " school days done");
+  $("y-bar").style.width = (done / TOTAL_DAYS * 100).toFixed(1) + "%";
+  setText("y-left", left + (left === 1 ? " school day left" : " school days left"));
+  setText("y-pct", Math.round(done / TOTAL_DAYS * 100) + "% through the year");
+  setText("dl-date", fmt(today, { weekday: "long", month: "long", day: "numeric", year: "numeric" }));
+  setText("dl-day", LETTERS[today] && isSchoolDay(today) ? LETTERS[today] + " day" : "no school today");
+}
+
+// ---------- News
+function newsItem(n, today) {
+  const item = el("article", "item"), cal = el("div", "cal"), body = el("div"), h = el("h4"), meta = el("div", "meta");
+  if (n.date) cal.append(el("span", null, fmt(n.date, { month: "short" })), el("span", "d", fmt(n.date, { day: "numeric" })), el("span", null, fmt(n.date, { weekday: "short" })));
+  else cal.append(el("span", null, "News"));
+  const u = n.url && safeUrl(n.url);
+  if (u) { const a = el("a", null, n.title); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; h.append(a); } else h.textContent = n.title;
+  if (n.date) { const dd = daysBetween(today, n.date); if (dd >= 0 && dd <= 7) meta.append(el("span", "soon", dd === 0 ? "Today" : dd === 1 ? "Tomorrow" : "In " + dd + " days")); }
+  meta.append(el("span", "tag", CATS[n.category] || "News"));
+  if (n.date) {
+    let when = n.end && n.end !== n.date ? range(n.date, n.end) : "";
+    if (n.time) when += (when ? ", " : "") + n.time;
+    if (when) meta.append(el("span", null, when));
+  }
+  if (n.source) meta.append(el("span", null, n.source));
+  body.append(h, meta); if (n.summary) body.append(el("p", null, n.summary));
+  item.append(cal, body); return item;
+}
+const USED = [...new Set(NEWS.map(n => n.category).filter(c => CATS[c]))];
+if (cat !== "all" && !USED.includes(cat)) cat = "all";
+let newsKey = "";
+function renderNews(today) {
+  const key = today + "|" + cat;
+  if (key === newsKey) return;
+  newsKey = key;
+  const cats = $("cats");
+  if (!cats.children.length) [["all", "All"], ...USED.map(c => [c, CATS[c]])].forEach(([k, v]) => {
+    const b = el("button", null, v); b.type = "button"; b.dataset.c = k;
+    b.onclick = () => { cat = k; store.set("hsn.cat", k); renderNews(todayNY()); }; cats.append(b);
+  });
+  [...cats.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === cat)));
+  const shown = NEWS.filter(n => cat === "all" || n.category === cat);
+  const isPast = n => n.date && (n.end || n.date) < today;
+  const upcoming = shown.filter(n => !isPast(n)).sort((a, b) => (a.date || today).localeCompare(b.date || today));
+  const past = shown.filter(isPast).sort((a, b) => b.date.localeCompare(a.date));
+  const feed = $("feed"); feed.replaceChildren();
+  let month = "", box, k = 2;
+  const hill = () => { // a new hill for each month
+    k++; const h = el("div", "hill band k" + k % 3), c = el("div", "crest"), w = el("div", "wrap");
+    c.dataset.k = k; c.setAttribute("aria-hidden", "true"); h.append(c, w); feed.append(h); return w;
+  };
+  upcoming.forEach(n => {
+    const m = n.date && n.date > today ? fmt(n.date, { month: "long", year: "numeric" }) : "Now";
+    if (m !== month) { month = m; box = el("div", "items"); hill().append(el("h3", "month", m), box); }
+    box.append(newsItem(n, today));
+  });
+  if (!upcoming.length) hill().append(el("p", "empty", "Nothing coming up in this category."));
+  $("past").replaceChildren(...past.map(n => newsItem(n, today)));
+  const seat = (id, cls) => { k++; $(id).className = cls + " hill band k" + k % 3; $(id).querySelector(".crest").dataset.k = k; };
+  $("past-hill").hidden = !past.length;
+  if (past.length) seat("past-hill", "past-hill");
+  seat("foot", "foot"); $("past-sum").textContent = "Earlier news (" + past.length + ")";
+  drawCrests();
+}
+
+// ---------- Wire up
+function render() {
+  const today = todayNY(), from = firstCountedDay(today);
+  renderCountdown(today, from); renderToday(today); renderYear(today, from); renderNews(today);
+}
+document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; store.set("ndo.filter", filter); render(); }));
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { unit = b.dataset.u; store.set("ndo.unit", unit); render(); }));
+render();
+setInterval(render, 30 * 1000); // keeps the current period, the bell and the date fresh
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") render(); });
+window.addEventListener("pageshow", e => { if (e.persisted) render(); });
+</script>
+
+</body>
+</html>
