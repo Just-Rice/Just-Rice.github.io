@@ -2,17 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("fx")</script>
+<script>
+document.documentElement.classList.add("fx");
+// A screenshot that doesn't load becomes the same coloured letter tile a project without one gets.
+addEventListener("error", e => {
+  const img = e.target; if (!img.matches || !img.matches(".shot img")) return;
+  const tile = document.createElement("span");
+  tile.className = "ph"; tile.ariaHidden = "true";
+  tile.textContent = img.alt.replace("Screenshot of ", "").charAt(0).toUpperCase();
+  img.replaceWith(tile);
+}, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
 <title>Just Rice</title>
-<meta name="description" content="Browser games, study tools and data projects by Just Rice. Everything runs in your browser, nothing to install, all open source.">
+<meta name="description" content="Browser games, study tools and data projects by Just Rice. Almost everything runs in your browser with nothing to install, and all of it is open source.">
 <link rel="canonical" href="https://just-rice.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://just-rice.github.io/">
 <meta property="og:title" content="Just Rice">
-<meta property="og:description" content="Browser games, study tools and data projects. Everything runs in your browser, nothing to install.">
+<meta property="og:description" content="Browser games, study tools and data projects. Almost everything runs in your browser with nothing to install.">
 <meta property="og:image" content="https://just-rice.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314171C'/%3E%3Cpath d='M20 44c0-8 5-13 12-13s12 5 12 13z' fill='%23F2B01E'/%3E%3Ccircle cx='32' cy='24' r='5' fill='%23F2B01E'/%3E%3C/svg%3E">
@@ -102,14 +112,46 @@ h2.section{margin:60px 0 18px;font:700 13px/1 var(--body);letter-spacing:.12em;
 /* Filters */
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:60px 0 18px}
 .bar h2.section{margin:0}
-.filters{display:flex;flex-wrap:wrap;gap:6px}
-.filters button{font:600 13.5px/1 var(--body);color:var(--muted);background:transparent;
+.filters{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+.find{display:none;gap:6px;flex:0 1 420px}
+.fx .find{display:flex}
+.search{position:relative;flex:1;min-width:0}
+.search svg{position:absolute;left:13px;top:50%;width:15px;height:15px;margin-top:-7.5px;pointer-events:none;
+  fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.search input{width:100%;height:36px;margin:0;padding:0 34px 0 36px;font:400 16px/1 var(--body);color:var(--ink);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);border:1px solid var(--rule);border-radius:999px;
+  -webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted);opacity:1}
+.search input:hover{border-color:var(--muted)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:3px 7px;border-radius:6px;
+  background:var(--chip);color:var(--muted);font:600 12px/1.2 var(--body);pointer-events:none}
+.search input:focus~kbd,.search input:not(:placeholder-shown)~kbd{display:none}
+@media (hover:none){.search kbd{display:none}}
+.find .sort select{height:36px;max-width:100%;padding-right:30px;-webkit-appearance:none;appearance:none;
+  background:color-mix(in srgb,var(--bg) 60%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%237B8591' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.status{margin:0 0 18px;color:var(--muted);font-size:15px}
+.status button{padding:0;border:0;background:none;font:600 15px/1.6 var(--body);color:var(--ink);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+::highlight(found){background-color:rgb(242 176 30/.38);color:inherit}
+.filters button,.pill,.sort select{font:600 13.5px/1 var(--body);color:var(--muted);background:transparent;
   border:1px solid var(--rule);border-radius:999px;padding:8px 13px;cursor:pointer}
 .filters button b{font-weight:700;opacity:.6;margin-left:2px}
-.filters button:hover{color:var(--ink);border-color:var(--muted)}
+.filters button:hover,.pill:hover,.sort select:hover{color:var(--ink);border-color:var(--muted)}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.grid .card[hidden]{display:none}
+.grid .card[hidden],.plain a[hidden],.status[hidden]{display:none}
+
+/* Every website */
+.bar#websites{scroll-margin-top:24px}
+.sites{display:grid;gap:26px 18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.sites div{padding-top:14px;border-top:2px solid var(--rule)}
+.sites h3{margin:0 0 6px;font:700 16px/1.3 var(--display)}
+.sites ul{margin:0;padding:0;list-style:none}
+.sites a{display:block;padding:6px 0;font-weight:600;font-size:15px;line-height:1.35;text-decoration:none}
+.sites a span{display:block;color:var(--muted);font-weight:400;font-size:13.5px;overflow-wrap:anywhere}
+.sites a:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pill{display:none}.fx .pill{display:block}
 
 /* Workshop */
 .plain{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
@@ -137,7 +179,7 @@ footer .right{margin-left:auto}
 .wrap{position:relative;z-index:1}
 .card,.plain a{background:color-mix(in srgb,var(--surface) 86%,transparent);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.filters button:not([aria-pressed="true"]){background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.filters button:not([aria-pressed="true"]),.pill{background:color-mix(in srgb,var(--bg) 60%,transparent)}
 
 /* Cards rise in, one after another; the gold dot hops */
 @keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
@@ -164,18 +206,18 @@ main{perspective:1000px}
   <header>
     <p class="eyebrow">just-rice.github.io</p>
     <h1>Just Rice<span class="grain" aria-hidden="true"></span></h1>
-    <p class="lede">Games, study tools and data you can poke at. <strong>Everything runs in your browser</strong>: nothing to install, no accounts, and the code for all of it is open.</p>
+    <p class="lede">Games, study tools and data you can poke at. <strong>Almost everything runs right in your browser</strong>, with nothing to install and no account needed, and the code for all of it is open.</p>
     <p class="meta">
       <a href="https://github.com/Just-Rice">github.com/Just-Rice</a>
-      <i class="dot" aria-hidden="true"></i><span><!-- build:count -->18 live projects<!-- /build:count --></span>
+      <i class="dot" aria-hidden="true"></i><a href="#websites"><!-- build:count -->19 live websites<!-- /build:count --></a>
       <i class="dot" aria-hidden="true"></i><span>Open source</span>
     </p>
   </header>
 
   <main>
     <!-- build:featured -->
-    <article class="card feature" data-cat="tools" style="--i:4;--c:#0F766E">
-      <div class="shot"><img src="img/perch.webp" alt="Screenshot of Perch" width="800" height="500" fetchpriority="high" decoding="async"></div>
+    <article class="card feature" style="--i:4;--c:#0F766E">
+      <div class="shot"><img src="img/perch.webp" alt="Screenshot of Perch" width="1200" height="750" fetchpriority="high" decoding="async"></div>
       <div class="body">
         <span class="kind">Latest update &middot; Tool</span>
         <h3 class="title"><a href="https://just-rice.github.io/perch/">Perch</a></h3>
@@ -188,16 +230,39 @@ main{perspective:1000px}
 
     <div class="bar">
       <h2 class="section" id="all">All projects</h2>
-      <div class="filters" role="group" aria-label="Filter projects"><!-- build:filters -->
-      <button type="button" data-filter="all" aria-pressed="true">All <b>18</b></button>
-      <button type="button" data-filter="games" aria-pressed="false">Games <b>7</b></button>
-      <button type="button" data-filter="learning" aria-pressed="false">Learning <b>2</b></button>
-      <button type="button" data-filter="tools" aria-pressed="false">Tools &amp; data <b>9</b></button>
+      <form class="find" id="find" role="search">
+        <label class="search"><span class="vh">Search projects</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+          <input id="q" type="search" placeholder="Search projects" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="said">
+          <kbd aria-hidden="true">/</kbd></label>
+        <label class="sort"><span class="vh">Sort projects</span>
+          <select id="sort"><option value="">Latest update</option><option value="new">Newest first</option><option value="az">A to Z</option></select></label>
+      </form>
+      <div class="filters" role="group" aria-label="Filter projects by category"><!-- build:filters -->
+      <button type="button" data-filter="all" aria-pressed="true">All <b>19</b></button>
+      <button type="button" data-filter="games" aria-pressed="false">Games <b>4</b></button>
+      <button type="button" data-filter="3d" aria-pressed="false">3D worlds <b>3</b></button>
+      <button type="button" data-filter="learning" aria-pressed="false">Learning <b>3</b></button>
+      <button type="button" data-filter="food" aria-pressed="false">Food &amp; health <b>2</b></button>
+      <button type="button" data-filter="money" aria-pressed="false">Money <b>2</b></button>
+      <button type="button" data-filter="media" aria-pressed="false">News &amp; video <b>2</b></button>
+      <button type="button" data-filter="apps" aria-pressed="false">Apps &amp; tools <b>3</b></button>
       <!-- /build:filters --></div>
     </div>
+    <p class="status" id="status" hidden><span id="said" role="status"></span> <button type="button" id="act"></button></p>
     <div class="grid" id="grid"><!-- build:grid -->
-      <article class="card" data-cat="tools" style="--i:5;--c:#4F5BD5">
-        <div class="shot"><img src="img/trading-lab.webp" alt="Screenshot of Trading Lab" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="apps" data-words="remote desktop screen sharing mac macos apple control vnc macos passkeys remote-desktop screen-sharing swift tools webrtc" data-updated="2026-12-23T15:22:14" data-added="2026-10-17" data-again hidden style="--i:5;--c:#0F766E">
+        <div class="shot"><img src="img/perch.webp" alt="Screenshot of Perch" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <span class="kind">Tool</span>
+          <h3 class="title"><a href="https://just-rice.github.io/perch/">Perch</a></h3>
+          <p>See and use your Mac from any browser, with its sound: phone, tablet or another computer. Passkey plus code sign-in, checked by the Mac itself, and no servers in between. Free for any Mac user.</p>
+          <ul class="stack"><li>WebRTC</li><li>Swift</li></ul>
+          <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-23">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/perch">Code</a></p>
+        </div>
+      </article>
+      <article class="card" data-cat="money" data-words="stocks investing finance shares backtest bot portfolio money market algorithm s&amp;p 500 backtesting javascript paper-trading stock-market trading" data-updated="2026-12-23T02:42:34" data-added="2026-09-26" style="--i:5;--c:#4F5BD5">
+        <div class="shot"><img src="img/trading-lab.webp" alt="Screenshot of Trading Lab" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Tool</span>
           <h3 class="title"><a href="https://just-rice.github.io/trading-lab/">Trading Lab</a></h3>
@@ -206,8 +271,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-23">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/trading-lab">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="tools" style="--i:6;--c:#E5384F">
-        <div class="shot"><img src="img/video-player.webp" alt="Screenshot of Reelbox" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="media" data-words="movies watch film streaming tv clips tapes google-drive tool vanilla-js video-player" data-updated="2026-12-22T11:16:01" data-added="2026-10-10" style="--i:6;--c:#E5384F">
+        <div class="shot"><img src="img/video-player.webp" alt="Screenshot of Reelbox" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Tool</span>
           <h3 class="title"><a href="https://just-rice.github.io/video-player/">Reelbox</a></h3>
@@ -216,8 +281,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-22">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/video-player">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="learning" style="--i:7;--c:#1C94A3">
-        <div class="shot"><img src="img/about-blank-lab.webp" alt="Screenshot of About:Blank Lab" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="learning" data-words="browser tab iframe embed web how it works privacy unblock address bar browser explainer learning" data-updated="2026-12-22T06:20:42" data-added="2026-09-25" style="--i:7;--c:#1C94A3">
+        <div class="shot"><img src="img/about-blank-lab.webp" alt="Screenshot of About:Blank Lab" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Explainer</span>
           <h3 class="title"><a href="https://just-rice.github.io/about-blank-lab/">About:Blank Lab</a></h3>
@@ -226,28 +291,28 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-22">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/about-blank-lab">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="games" style="--i:8;--c:#9C3A2C">
-        <div class="shot"><img src="img/hsn-3d.webp" alt="Screenshot of HSN 3D" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="3d" data-words="school map tour building plainsboro high school north wwphsn wwp first person explore" data-updated="2026-12-18T11:33:13" data-added="2026-09-29" style="--i:8;--c:#9C3A2C">
+        <div class="shot"><img src="img/hsn-3d.webp" alt="Screenshot of HSN 3D" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
-          <span class="kind">Game</span>
+          <span class="kind">3D walk</span>
           <h3 class="title"><a href="https://just-rice.github.io/hsn-3d/">HSN 3D</a></h3>
           <p>Walk the halls of West Windsor-Plainsboro High School North in 3D. Both floors are rebuilt from the real floor plans and sized from photos of the school, from the gyms, pool and theatre to the dining halls, with Blender-baked lighting and a campus traced from satellite. Works on phones too.</p>
           <ul class="stack"><li>three.js</li><li>Blender</li><li>3D</li></ul>
           <p class="foot"><span class="open">Play <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/hsn-3d">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="games" style="--i:9;--c:#B3202A">
-        <div class="shot"><img src="img/cms-3d.webp" alt="Screenshot of CMS 3D" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="3d" data-words="school map tour building plainsboro community middle school wwp first person explore" data-updated="2026-12-18T11:16:58" data-added="2026-10-08" style="--i:9;--c:#B3202A">
+        <div class="shot"><img src="img/cms-3d.webp" alt="Screenshot of CMS 3D" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
-          <span class="kind">Game</span>
+          <span class="kind">3D walk</span>
           <h3 class="title"><a href="https://just-rice.github.io/cms-3d/">CMS 3D</a></h3>
           <p>Walk the halls of Community Middle School in Plainsboro in 3D. Every room from the floor plan handout, from the 100s to the 1000s, the concourses and the 6th Grade Annex, sized to the real building with LiDAR and photos of the school, with Blender-baked lighting and a campus traced from satellite. Works on phones too.</p>
           <ul class="stack"><li>three.js</li><li>Blender</li><li>3D</li></ul>
           <p class="foot"><span class="open">Play <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/cms-3d">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="games" style="--i:10;--c:#D94F8A">
-        <div class="shot"><img src="img/gamehub.webp" alt="Screenshot of GameHub" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="games" data-words="arcade puzzle 2048 pong flappy bird breakout space invaders simon tic tac toe memory match whack-a-mole classics retro word arcade browser-game game vanilla-js" data-updated="2026-12-18T11:13:30" data-added="2026-08-11" style="--i:10;--c:#D94F8A">
+        <div class="shot"><img src="img/gamehub.webp" alt="Screenshot of GameHub" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Games</span>
           <h3 class="title"><a href="https://just-rice.github.io/gamehub/">GameHub</a></h3>
@@ -256,8 +321,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Play <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/gamehub">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="tools" style="--i:11;--c:#2E7FE8">
-        <div class="shot"><img src="img/subtrackr.webp" alt="Screenshot of Subtrackr" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="money" data-words="subscriptions track tracker budget spending bills netflix spotify credit cards finance streaming prices subscriptions tool vanilla-js" data-updated="2026-12-18T11:04:18" data-added="2026-08-23" style="--i:11;--c:#2E7FE8">
+        <div class="shot"><img src="img/subtrackr.webp" alt="Screenshot of Subtrackr" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Tool</span>
           <h3 class="title"><a href="https://just-rice.github.io/subtrackr/">Subtrackr</a></h3>
@@ -266,8 +331,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/subtrackr">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="games" style="--i:12;--c:#2F8A5B">
-        <div class="shot"><img src="img/monopolyish.webp" alt="Screenshot of Monopolyish" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="games" data-words="monopoly board game property dice multiplayer friends family ai board-game browser-game monopoly vanilla-js" data-updated="2026-12-18T10:12:39" data-added="2026-08-06" style="--i:12;--c:#2F8A5B">
+        <div class="shot"><img src="img/monopolyish.webp" alt="Screenshot of Monopolyish" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Game</span>
           <h3 class="title"><a href="https://just-rice.github.io/Monopolyish/">Monopolyish</a></h3>
@@ -276,8 +341,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Play <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/Monopolyish">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="games" style="--i:13;--c:#E2603A">
-        <div class="shot"><img src="img/megabonk.webp" alt="Screenshot of MEGABONK" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="games" data-words="shooter action survival vampire survivors arcade fighting rpg browser-game game roguelike threejs" data-updated="2026-12-18T05:35:50" data-added="2026-09-05" style="--i:13;--c:#E2603A">
+        <div class="shot"><img src="img/megabonk.webp" alt="Screenshot of MEGABONK" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Game</span>
           <h3 class="title"><a href="https://just-rice.github.io/megabonk/">MEGABONK</a></h3>
@@ -286,8 +351,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Play <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/megabonk">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="tools" style="--i:14;--c:#7C5CD6">
-        <div class="shot"><img src="img/groundish-news.webp" alt="Screenshot of Groundish News" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="media" data-words="politics bias left right headlines media newspaper current events articles media-bias news python vanilla-js" data-updated="2026-12-18T05:32:31" data-added="2026-08-22" style="--i:14;--c:#7C5CD6">
+        <div class="shot"><img src="img/groundish-news.webp" alt="Screenshot of Groundish News" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">News</span>
           <h3 class="title"><a href="https://just-rice.github.io/groundish-news/">Groundish News</a></h3>
@@ -296,18 +361,18 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Read <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/groundish-news">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="tools" style="--i:15;--c:#4E9B5B">
-        <div class="shot"><img src="img/food-is-medicine.webp" alt="Screenshot of Food is Medicine" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="food" data-words="diet calories vitamins minerals protein health recipes cooking herbs spices eating nutrients data nutrition usda vanilla-js" data-updated="2026-12-18T05:29:54" data-added="2026-08-22" style="--i:15;--c:#4E9B5B">
+        <div class="shot"><img src="img/food-is-medicine.webp" alt="Screenshot of Food is Medicine" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Data</span>
           <h3 class="title"><a href="https://just-rice.github.io/food-is-medicine/">Food is Medicine</a></h3>
-          <p>Nutrition for 1,067 foods from USDA FoodData Central, measured against your own needs, with recipes, a weight-change planner and an honestly graded guide to medicinal herbs, in four languages.</p>
+          <p>Nutrition for 1,080 foods from USDA FoodData Central, measured against your own needs, with recipes, a weight-change planner and an honestly graded guide to medicinal herbs, in four languages.</p>
           <ul class="stack"><li>USDA data</li><li>Vanilla JS</li><li>4 languages</li></ul>
           <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/food-is-medicine">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="games" style="--i:16;--c:#B4682A">
-        <div class="shot"><img src="img/chowka-bhara.webp" alt="Screenshot of Chowka-Bhara" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="games" data-words="chowkabara chowka bara board game ludo pachisi dice cowries india kannada multiplayer friends family board-game browser-game vanilla-js" data-updated="2026-12-18T05:28:00" data-added="2026-08-12" style="--i:16;--c:#B4682A">
+        <div class="shot"><img src="img/chowka-bhara.webp" alt="Screenshot of Chowka-Bhara" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Game</span>
           <h3 class="title"><a href="https://just-rice.github.io/Chowka-Bhara/">Chowka-Bhara</a></h3>
@@ -316,8 +381,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Play <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-12-18">Updated Dec 2026</time><a class="code" href="https://github.com/Just-Rice/Chowka-Bhara">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="tools" style="--i:17;--c:#9D4EDD">
-        <div class="shot"><img src="img/roost.webp" alt="Screenshot of Roost" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="apps" data-words="remote desktop screen sharing windows pc control rdp" data-updated="2026-11-24T23:38:15" data-added="2026-11-23" style="--i:17;--c:#9D4EDD">
+        <div class="shot"><img src="img/roost.webp" alt="Screenshot of Roost" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Tool</span>
           <h3 class="title"><a href="https://just-rice.github.io/roost/">Roost</a></h3>
@@ -326,18 +391,28 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-11-24">Updated Nov 2026</time><a class="code" href="https://github.com/Just-Rice/roost">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="games" style="--i:18;--c:#C2410C">
-        <div class="shot"><img src="img/physics-sim.webp" alt="Screenshot of Physics Sim" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="3d" data-words="science simulation simulator gravity ragdoll dominoes jenga water building explode 3d" data-updated="2026-11-23T02:49:43" data-added="2026-10-31" style="--i:18;--c:#C2410C">
+        <div class="shot"><img src="img/physics-sim.webp" alt="Screenshot of Physics Sim" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
-          <span class="kind">Game</span>
+          <span class="kind">3D sandbox</span>
           <h3 class="title"><a href="https://just-rice.github.io/physics-sim/">Physics Sim</a></h3>
           <p>An interactive physics sandbox: throw, stack and explode things, with rigid bodies, joints, cloth, soft bodies, water and orbital gravity. Switch on ray tracing for glass, reflections and soft shadows. 60+ models, 16 scenes and a model builder. Works on phones too.</p>
           <ul class="stack"><li>three.js</li><li>Ray tracing</li><li>TypeScript</li></ul>
           <p class="foot"><span class="open">Play <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-11-23">Updated Nov 2026</time><a class="code" href="https://github.com/Just-Rice/physics-sim">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="tools" style="--i:19;--c:#3E9E6E">
-        <div class="shot"><img src="img/food-log.webp" alt="Screenshot of Food Log" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="learning" data-words="music singing voice carnatic indian classical raga raag tuner microphone notes practice shruti swarantara" data-updated="2026-11-12T00:00:00" data-added="2026-11-08" style="--i:19;--c:#9F1D20">
+        <div class="shot"><img src="img/swara-graph.webp" alt="Screenshot of Swara Pitch Graph" width="1200" height="750" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <span class="kind">Music tool</span>
+          <h3 class="title"><a href="https://just-rice.github.io/swara_graph.html">Swara Pitch Graph</a></h3>
+          <p>Sing into the microphone and see your pitch against the swaras of a Carnatic raga, with a traffic light for how close you are. There&#x27;s a demo voice if you&#x27;d rather not sing.</p>
+          <ul class="stack"><li>Web Audio</li><li>Single file</li></ul>
+          <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-11-12">Updated Nov 2026</time><a class="code" href="https://github.com/Just-Rice/Just-Rice.github.io/blob/main/swara_graph.html">Code</a></p>
+        </div>
+      </article>
+      <article class="card" data-cat="food" data-words="calories diet track tracker meals nutrition macros protein vitamins health photo barcode eating" data-updated="2026-11-10T07:33:25" data-added="2026-11-08" style="--i:20;--c:#3E9E6E">
+        <div class="shot"><img src="img/food-log.webp" alt="Screenshot of Food Log" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Data</span>
           <h3 class="title"><a href="https://just-rice.github.io/food-log/">Food Log</a></h3>
@@ -346,8 +421,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Open <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-11-10">Updated Nov 2026</time><a class="code" href="https://github.com/Just-Rice/food-log">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="tools" style="--i:20;--c:#7A9E1F">
-        <div class="shot"><img src="img/blender-studio.webp" alt="Screenshot of Blender Studio" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="apps" data-words="render art ai modelling modeling images claude gemini mcp graphics 3d ai blender claude generative-art mcp mcp-server python tool" data-updated="2026-11-09T22:40:07" data-added="2026-10-10" style="--i:21;--c:#7A9E1F">
+        <div class="shot"><img src="img/blender-studio.webp" alt="Screenshot of Blender Studio" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Tool</span>
           <h3 class="title"><a href="https://just-rice.github.io/blender-studio/">Blender Studio</a></h3>
@@ -356,8 +431,8 @@ main{perspective:1000px}
           <p class="foot"><span class="open">Read <span class="arrow" aria-hidden="true">&rarr;</span></span><time datetime="2026-11-09">Updated Nov 2026</time><a class="code" href="https://github.com/Just-Rice/blender-studio">Code</a></p>
         </div>
       </article>
-      <article class="card" data-cat="learning" style="--i:21;--c:#F2B01E">
-        <div class="shot"><img src="img/test-prep.webp" alt="Screenshot of Test Prep" width="800" height="500" loading="lazy" decoding="async"></div>
+      <article class="card" data-cat="learning" data-words="exam college studying school math reading writing science practice questions medical education flash cards act education mcat sat study-tool vanilla-js" data-updated="2026-10-30T02:14:04" data-added="2026-09-13" style="--i:22;--c:#F2B01E">
+        <div class="shot"><img src="img/test-prep.webp" alt="Screenshot of Test Prep" width="1200" height="750" loading="lazy" decoding="async"></div>
         <div class="body">
           <span class="kind">Study tool</span>
           <h3 class="title"><a href="https://just-rice.github.io/test-prep/">Test Prep</a></h3>
@@ -368,16 +443,56 @@ main{perspective:1000px}
       </article>
     <!-- /build:grid --></div>
 
-    <h2 class="section">Also in the workshop</h2>
-    <div class="plain"><!-- build:workshop -->
-      <a style="--i:22" href="https://github.com/Just-Rice/traceline"><strong>traceline</strong><span>A synthetic-data study of the people-search genre. No scraping, no backend, nobody real. Code only.</span></a>
-      <a style="--i:23" href="https://github.com/Just-Rice/media-downloader"><strong>Media Downloader</strong><span>A local Flask wrapper around yt-dlp for personal video and audio downloads. Runs on your own computer, so there is no web version.</span></a>
+    <div class="bar" id="websites">
+      <h2 class="section">Every website</h2>
+      <button type="button" class="pill" id="copy">Copy all links</button>
+    </div>
+    <div class="sites"><!-- build:websites -->
+      <div><h3>Games</h3><ul>
+          <li><a href="https://just-rice.github.io/Chowka-Bhara/">Chowka-Bhara<span>just-rice.github.io/Chowka-Bhara/</span></a></li>
+          <li><a href="https://just-rice.github.io/gamehub/">GameHub<span>just-rice.github.io/gamehub/</span></a></li>
+          <li><a href="https://just-rice.github.io/megabonk/">MEGABONK<span>just-rice.github.io/megabonk/</span></a></li>
+          <li><a href="https://just-rice.github.io/Monopolyish/">Monopolyish<span>just-rice.github.io/Monopolyish/</span></a></li>
+      </ul></div>
+      <div><h3>3D worlds</h3><ul>
+          <li><a href="https://just-rice.github.io/cms-3d/">CMS 3D<span>just-rice.github.io/cms-3d/</span></a></li>
+          <li><a href="https://just-rice.github.io/hsn-3d/">HSN 3D<span>just-rice.github.io/hsn-3d/</span></a></li>
+          <li><a href="https://just-rice.github.io/physics-sim/">Physics Sim<span>just-rice.github.io/physics-sim/</span></a></li>
+      </ul></div>
+      <div><h3>Learning</h3><ul>
+          <li><a href="https://just-rice.github.io/about-blank-lab/">About:Blank Lab<span>just-rice.github.io/about-blank-lab/</span></a></li>
+          <li><a href="https://just-rice.github.io/swara_graph.html">Swara Pitch Graph<span>just-rice.github.io/swara_graph.html</span></a></li>
+          <li><a href="https://just-rice.github.io/test-prep/">Test Prep<span>just-rice.github.io/test-prep/</span></a></li>
+      </ul></div>
+      <div><h3>Food &amp; health</h3><ul>
+          <li><a href="https://just-rice.github.io/food-is-medicine/">Food is Medicine<span>just-rice.github.io/food-is-medicine/</span></a></li>
+          <li><a href="https://just-rice.github.io/food-log/">Food Log<span>just-rice.github.io/food-log/</span></a></li>
+      </ul></div>
+      <div><h3>Money</h3><ul>
+          <li><a href="https://just-rice.github.io/subtrackr/">Subtrackr<span>just-rice.github.io/subtrackr/</span></a></li>
+          <li><a href="https://just-rice.github.io/trading-lab/">Trading Lab<span>just-rice.github.io/trading-lab/</span></a></li>
+      </ul></div>
+      <div><h3>News &amp; video</h3><ul>
+          <li><a href="https://just-rice.github.io/groundish-news/">Groundish News<span>just-rice.github.io/groundish-news/</span></a></li>
+          <li><a href="https://just-rice.github.io/video-player/">Reelbox<span>just-rice.github.io/video-player/</span></a></li>
+      </ul></div>
+      <div><h3>Apps &amp; tools</h3><ul>
+          <li><a href="https://just-rice.github.io/blender-studio/">Blender Studio<span>just-rice.github.io/blender-studio/</span></a></li>
+          <li><a href="https://just-rice.github.io/perch/">Perch<span>just-rice.github.io/perch/</span></a></li>
+          <li><a href="https://just-rice.github.io/roost/">Roost<span>just-rice.github.io/roost/</span></a></li>
+      </ul></div>
+    <!-- /build:websites --></div>
+
+    <h2 class="section" id="shophead">Also in the workshop</h2>
+    <div class="plain" id="shop"><!-- build:workshop -->
+      <a data-cat="apps" data-words="people search background report privacy fake data synthetic-data vanilla-js" data-updated="2026-12-22T06:21:21" data-added="2026-09-04" style="--i:23" href="https://github.com/Just-Rice/traceline"><strong>traceline</strong><span>A synthetic-data study of the people-search genre. No scraping, no backend, nobody real. Code only.</span></a>
+      <a data-cat="apps" data-words="youtube yt-dlp save mp3 mp4 video audio music download" data-updated="2026-12-22T11:15:02" data-added="2026-11-17" style="--i:24" href="https://github.com/Just-Rice/media-downloader"><strong>Media Downloader</strong><span>A local Flask wrapper around yt-dlp for personal video and audio downloads. Runs on your own computer, so there is no web version.</span></a>
     <!-- /build:workshop --></div>
 
     <h2 class="section">How these are made</h2>
     <div class="about">
-      <div><h3>Nothing to install</h3><p>Every project is a web page. Open the link and it works, on a laptop or a phone.</p></div>
-      <div><h3>Your data stays with you</h3><p>Progress and settings are saved in your own browser, not on a server.</p></div>
+      <div><h3>Open the link and go</h3><p>Nearly every project is just a web page, on a laptop or a phone. Only Perch, Roost and Blender Studio need something installed on a computer.</p></div>
+      <div><h3>Your data stays with you</h3><p>Progress and settings are saved in your own browser. They only go online if you turn on sync in a project that offers it.</p></div>
       <div><h3>Plain code, no build step</h3><p>Mostly HTML, CSS and JavaScript without frameworks, so the code is easy to read.</p></div>
     </div>
   </main>
@@ -389,13 +504,217 @@ main{perspective:1000px}
   </footer>
 </div>
 <script>
-// Filter chips: show only the cards in the chosen category. Without JS every card shows.
-document.querySelector(".filters").addEventListener("click", e => {
-  const btn = e.target.closest("button"); if (!btn) return;
-  const f = btn.dataset.filter;
-  for (const b of e.currentTarget.children) b.setAttribute("aria-pressed", b === btn);
-  for (const c of document.querySelectorAll("#grid .card")) c.hidden = f !== "all" && c.dataset.cat !== f;
+// Search, category filters and sorting. The cards themselves are the data: their text, plus the
+// extra search words build.py puts in data-words. Without JS every project simply shows.
+(() => {
+const $ = id => document.getElementById(id);
+const grid = $("grid"), shop = $("shop"), q = $("q"), sort = $("sort"), said = $("said"), act = $("act");
+const pills = [...document.querySelectorAll(".filters button")];
+const LABEL = Object.fromEntries(pills.map(b => [b.dataset.filter, b.firstChild.data.trim()]));
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---- What can be found ----
+const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const stem = w => w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
+const split = s => (plain(s).match(/[a-z0-9]+/g) || []).map(stem);
+const SMALL = new Set("a an and app for i in is it me my of on or project site that the thing to website want find show what with".split(" "));
+
+function read(el, order){
+  const words = new Map();          // word -> how much a match on it is worth
+  const add = (text, worth) => { for (const w of split(text)) if (!(words.get(w) >= worth)) words.set(w, worth); };
+  const text = sel => [...el.querySelectorAll(sel)].map(n => n.textContent).join(" ");
+  const name = text(".title, strong");
+  add(name, 10); add(name.replace(/[^\p{L}\p{N}]/gu, ""), 10);
+  add(text(".kind") + " " + (LABEL[el.dataset.cat] || ""), 6);
+  add(el.dataset.words, 5); add(text(".stack"), 4); add(text("p:not(.foot), a > span"), 2);
+  return {el, name, order, words, cat: el.dataset.cat, again: "again" in el.dataset, updated: el.dataset.updated, added: el.dataset.added};
+}
+const cards = [...grid.children].map(read), extras = [...shop.children].map(read);
+const everything = [...cards, ...extras], vocabulary = new Set(everything.flatMap(p => [...p.words.keys()]));
+
+// How many slips (a wrong, missing, extra or swapped letter) turn a into b, giving up past max.
+function slips(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let back2, back = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++){
+    const row = [i];
+    for (let j = 1; j <= b.length; j++){
+      row[j] = Math.min(back[j] + 1, row[j - 1] + 1, back[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], back2[j - 2] + 1);
+    }
+    if (Math.min(...row) > max) return max + 1;
+    back2 = back; back = row;
+  }
+  return back[b.length];
+}
+// The words on the page that a typed word stands for, each with how good a match it is.
+// Typos are only considered when nothing on the page starts with or contains what was typed.
+function meanings(typed){
+  const hit = new Map();
+  for (const w of vocabulary){
+    if (w === typed) hit.set(w, 1);
+    else if (w.startsWith(typed)) hit.set(w, .75);
+    else if (typed.length > 3 && w.includes(typed)) hit.set(w, .4);
+  }
+  if (hit.size || typed.length < 4) return hit;
+  const max = typed.length < 7 ? 1 : 2;
+  for (const w of vocabulary){
+    const n = Math.min(slips(typed, w, max), w.length > typed.length ? slips(typed, w.slice(0, typed.length), max) + .5 : 9);
+    if (n <= max) hit.set(w, .5 - n * .1);
+  }
+  return hit;
+}
+function search(text){
+  let typed = split(text);
+  const big = typed.filter(w => !SMALL.has(w));
+  if (big.length) typed = big;
+  if (!typed.length) return null;
+  const wanted = typed.map(meanings), scores = new Map();
+  for (const p of everything){
+    let score = 0, found = 0;
+    for (const m of wanted){
+      let best = 0;
+      for (const [w, fit] of m) best = Math.max(best, fit * (p.words.get(w) || 0));
+      if (best) found++;
+      score += best;
+    }
+    if (found) scores.set(p, {score, found});
+  }
+  // Every word has to match. If no project manages that, offer the ones that match the most words.
+  const most = Math.max(0, ...[...scores.values()].map(s => s.found));
+  for (const [p, s] of scores) if (s.found < most) scores.delete(p);
+  return {scores, loose: most > 0 && most < typed.length, marks: wanted.flatMap(m => [...m.keys()])};
+}
+
+// ---- Showing it ----
+const count = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const ORDER = {
+  az: (a, b) => a.name.localeCompare(b.name),
+  new: (a, b) => b.added.localeCompare(a.added),
+  latest: (a, b) => b.updated.localeCompare(a.updated),
+};
+let cat = "all";
+
+function show({animate = true, note} = {}){
+  const text = q.value.trim(), hits = search(text), busy = !!hits || cat !== "all" || !!sort.value;
+  const matches = p => !hits || hits.scores.has(p);
+  const before = new Map(cards.map(p => [p, p.el.hidden ? null : p.el.getBoundingClientRect()]));
+  for (const el of document.querySelectorAll(".card, .plain a, header>*")) el.classList.add("risen");
+
+  const by = sort.value ? ORDER[sort.value] : hits ? (a, b) => hits.scores.get(b).score - hits.scores.get(a).score || ORDER.latest(a, b) : ORDER.latest;
+  const on = cards.filter(p => matches(p) && (cat === "all" || p.cat === cat) && (busy || !p.again)).sort(by);
+  const off = cards.filter(p => !on.includes(p));
+  for (const p of on) p.el.hidden = false;
+  for (const p of off) p.el.hidden = true;
+  const next = [...on, ...off].map(p => p.el);
+  if (next.some((el, i) => grid.children[i] !== el)) grid.append(...next);
+
+  for (const p of extras) p.el.hidden = !matches(p);
+  const more = extras.filter(matches).length;
+  $("shophead").hidden = !more;
+
+  for (const b of pills){
+    const f = b.dataset.filter;
+    b.setAttribute("aria-pressed", f === cat);
+    b.querySelector("b").textContent = cards.filter(p => matches(p) && (f === "all" || p.cat === f)).length;
+  }
+  sort.options[0].text = hits ? "Best match" : "Latest update";
+  mark(hits ? hits.marks : []);
+  tell(text, hits, on.length, more, note);
+  if (animate && !still.matches) glide(on, before);
+
+  const url = new URL(location);
+  for (const [k, v] of [["q", hits ? text : ""], ["show", cat === "all" ? "" : cat], ["sort", sort.value]])
+    v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+  if (url.href !== location.href) history.replaceState(null, "", url);
+}
+// One line that always says what is on screen and offers the way back.
+function tell(text, hits, n, more, note){
+  let words = "", button = "", run = null;
+  const place = cat === "all" ? "" : ` in ${LABEL[cat]}`, shopToo = more ? `, plus ${more} in the workshop below` : "";
+  if (hits && n + more === 0){
+    const all = cards.filter(p => hits.scores.has(p)).length;
+    words = `Nothing${place} matches \u201c${text}\u201d.`;
+    if (all){ words += ` ${count(all, "project")} elsewhere ${all === 1 ? "does" : "do"}.`; button = "Search every category"; run = () => pick("all"); }
+    else { button = `Show all ${cards.length}`; run = clear; }
+  } else if (hits && !n){
+    words = `${more === 1 ? "One match" : `${more} matches`} for \u201c${text}\u201d, in the workshop below.`;
+    button = `Show all ${cards.length}`; run = clear;
+  } else if (hits){
+    words = hits.loose
+      ? `Nothing${place} matches all of \u201c${text}\u201d. Closest: ${count(n, "project")}${shopToo}.`
+      : `${count(n, "project")}${place} ${n === 1 ? "matches" : "match"} \u201c${text}\u201d${shopToo}.`;
+    button = `Show all ${cards.length}`; run = clear;
+  } else if (cat !== "all"){
+    words = `${count(n, "project")}${place}.`; button = `Show all ${cards.length}`; run = clear;
+  } else if (note){ words = note.words; button = note.button; run = note.run; }
+  said.textContent = words; act.textContent = button; act.hidden = !button; act.onclick = run;
+  $("status").hidden = !words;
+}
+function clear(){
+  const was = {text: q.value, cat};
+  q.value = ""; cat = "all";
+  show({note: {words: `Showing all ${cards.length} projects again.`, button: was.text.trim() ? `Back to \u201c${was.text.trim()}\u201d` : `Back to ${LABEL[was.cat]}`,
+    run(){ q.value = was.text; cat = was.cat; show(); }}});
+}
+function pick(f){ cat = f; show(); }
+
+// Colour the matching words without touching the text (browsers without this just skip it).
+function mark(words){
+  if (!window.Highlight || !CSS.highlights) return;
+  CSS.highlights.delete("found");
+  if (!words.length) return;
+  const want = new Set(words), ranges = [];
+  for (const el of document.querySelectorAll("#grid .card:not([hidden]) :is(.title a, .kind, .body > p:not(.foot), .stack li), #shop a:not([hidden]) > *")){
+    const node = el.firstChild; if (!node || node.nodeType !== 3) continue;
+    for (const m of node.data.matchAll(/[\p{L}\p{N}]+/gu)) if (split(m[0]).some(w => want.has(w))){
+      const r = new Range(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length); ranges.push(r);
+    }
+  }
+  CSS.highlights.set("found", new Highlight(...ranges));
+}
+// Cards glide to their new places; ones that weren't on screen fade in.
+function glide(on, before){
+  let n = 0;
+  for (const p of on){
+    const el = p.el, a = before.get(p), b = el.getBoundingClientRect();
+    if (a){
+      if (a.left !== b.left || a.top !== b.top)
+        el.animate([{transform: `translate(${a.left - b.left}px,${a.top - b.top}px)`}, {transform: "none"}], {duration: 450, easing: "cubic-bezier(.2,.7,.3,1)"});
+    } else el.animate([{opacity: 0, transform: "scale(.92)"}, {opacity: 1, transform: "none"}], {duration: 380, delay: Math.min(40 * n++, 320), easing: "ease-out", fill: "backwards"});
+  }
+}
+
+// ---- Controls ----
+document.querySelector(".filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.filter); });
+q.addEventListener("input", () => show());
+sort.addEventListener("change", () => show());
+$("find").addEventListener("submit", e => {   // Enter goes to the best match, or puts a phone's keyboard away
+  e.preventDefault();
+  if (matchMedia("(hover: none)").matches) return q.blur();
+  if (q.value.trim()) grid.querySelector(".card:not([hidden]) .title a")?.focus();
 });
+addEventListener("keydown", e => {
+  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){ e.preventDefault(); q.focus(); q.select(); }
+  else if (e.key === "Escape" && document.activeElement === q && q.value){ e.preventDefault(); clear(); }
+});
+
+const copy = $("copy"), copyLabel = copy.textContent; let copied;
+copy.addEventListener("click", async () => {
+  const links = [...document.querySelectorAll(".sites a")];
+  let done = true;
+  try { await navigator.clipboard.writeText(links.map(a => `${a.firstChild.data}: ${a.href}`).join("\n")); } catch { done = false; }
+  copy.textContent = done ? `Copied ${links.length} links` : "Couldn\u2019t copy. Try again";
+  clearTimeout(copied); copied = setTimeout(() => { copy.textContent = copyLabel; }, 2500);
+});
+
+// A shared or reloaded address opens on the same search.
+const start = new URLSearchParams(location.search);
+if (start.get("q")) q.value = start.get("q");
+if (LABEL[start.get("show")]) cat = start.get("show");
+if (start.get("sort") in ORDER && start.get("sort") !== "latest") sort.value = start.get("sort");
+if (q.value || cat !== "all" || sort.value) show({animate: false});
+})();
 </script>
 <script>
 (() => {
@@ -450,12 +769,9 @@ document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf);
 resize(); if (!reduce) loop();
 
 // ---- Cards rise in ----
-// Each element plays its entrance once. Once it has finished (or a filter is used), mark it
+// Each element plays its entrance once. Once it has finished (or a search or filter is used), mark it
 // done, so a card that a filter hides and brings back doesn't replay the entrance.
 document.addEventListener("animationend", e => { if (e.animationName === "rise") e.target.classList.add("risen"); });
-document.querySelector(".filters").addEventListener("click", () => {
-  for (const el of document.querySelectorAll(".card, .plain a, header>*")) el.classList.add("risen");
-}, true);
 // The .fx class is set in <head> and each card carries its own --i, so the animation starts on the very first paint.
 
 // ---- Tilt on hover (mouse only; phones don't hover) ----
@@ -472,22 +788,6 @@ for (const c of document.querySelectorAll(".card")){
   });
   c.addEventListener("pointerleave", () => c.classList.remove("tilting"));
 }
-
-// ---- Filter shuffle: cards glide to their new places ----
-document.querySelector(".filters").addEventListener("click", e => {
-  if (reduce || !e.target.closest("button")) return;
-  const cards = [...document.querySelectorAll("#grid .card")];
-  const before = new Map(cards.map(c => [c, c.hidden ? null : c.getBoundingClientRect()]));
-  requestAnimationFrame(() => {
-    let n = 0;
-    for (const c of cards){
-      if (c.hidden) continue;
-      const a = before.get(c), b = c.getBoundingClientRect();
-      if (a) c.animate([{transform: `translate(${a.left - b.left}px,${a.top - b.top}px)`}, {transform: "none"}], {duration: 450, easing: "cubic-bezier(.2,.7,.3,1)"});
-      else c.animate([{opacity: 0, transform: "scale(.92)"}, {opacity: 1, transform: "none"}], {duration: 380, delay: 40 * n++, easing: "ease-out", fill: "backwards"});
-    }
-  });
-}, true);
 })();
 </script>
 </body>
