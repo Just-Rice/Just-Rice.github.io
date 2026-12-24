@@ -42,7 +42,7 @@
       "image": "img/hsn-3d.webp",
       "live": true,
       "added": "2026-09-29",
-      "updated": "2026-12-18T11:33:13Z",
+      "updated": "2026-12-24T09:18:13Z",
       "keywords": "school map tour building plainsboro high school north wwphsn wwp first person explore"
     },
     {
@@ -254,7 +254,7 @@
       "image": "img/subtrackr.webp",
       "live": true,
       "added": "2026-08-23",
-      "updated": "2026-12-18T11:04:18Z",
+      "updated": "2026-12-24T09:18:15Z",
       "keywords": "subscriptions track tracker budget spending bills netflix spotify credit cards finance streaming prices",
       "topics": [
         "subscriptions",
@@ -277,7 +277,7 @@
       "image": "img/trading-lab.webp",
       "live": true,
       "added": "2026-09-26",
-      "updated": "2026-12-23T02:42:34Z",
+      "updated": "2026-12-24T09:18:24Z",
       "keywords": "stocks investing finance shares backtest bot portfolio money market algorithm s&p 500",
       "topics": [
         "backtesting",
@@ -302,7 +302,7 @@
       "image": "img/about-blank-lab.webp",
       "live": true,
       "added": "2026-09-25",
-      "updated": "2026-12-22T06:20:42Z",
+      "updated": "2026-12-24T01:07:03Z",
       "keywords": "browser tab iframe embed web how it works privacy unblock address bar",
       "topics": [
         "browser",
@@ -325,7 +325,7 @@
       "image": "img/video-player.webp",
       "live": true,
       "added": "2026-10-10",
-      "updated": "2026-12-22T11:16:01Z",
+      "updated": "2026-12-24T01:06:56Z",
       "keywords": "movies watch film streaming tv clips tapes",
       "topics": [
         "google-drive",
@@ -349,7 +349,7 @@
       "image": "img/blender-studio.webp",
       "live": true,
       "added": "2026-10-10",
-      "updated": "2026-11-09T22:40:07Z",
+      "updated": "2026-12-24T09:18:24Z",
       "keywords": "render art ai modelling modeling images claude gemini mcp graphics",
       "topics": [
         "3d",
@@ -378,7 +378,7 @@
       "image": "img/perch.webp",
       "live": true,
       "added": "2026-10-17",
-      "updated": "2026-12-23T15:22:14Z",
+      "updated": "2026-12-24T09:17:07Z",
       "keywords": "remote desktop screen sharing mac macos apple control vnc",
       "topics": [
         "macos",
@@ -402,7 +402,7 @@
       ],
       "live": false,
       "added": "2026-09-04",
-      "updated": "2026-12-22T06:21:21Z",
+      "updated": "2026-12-24T01:07:00Z",
       "keywords": "people search background report privacy fake data",
       "topics": [
         "synthetic-data",
@@ -425,7 +425,7 @@
       "image": "img/physics-sim.webp",
       "live": true,
       "added": "2026-10-31",
-      "updated": "2026-11-23T02:49:43Z",
+      "updated": "2026-12-24T09:18:23Z",
       "keywords": "science simulation simulator gravity ragdoll dominoes jenga water building explode 3d"
     },
     {
@@ -442,7 +442,7 @@
       "action": "Read",
       "live": false,
       "added": "2026-11-17",
-      "updated": "2026-12-22T11:15:02Z",
+      "updated": "2026-12-24T01:06:54Z",
       "keywords": "youtube yt-dlp save mp3 mp4 video audio music download"
     },
     {
@@ -479,7 +479,7 @@
       "image": "img/swara-graph.webp",
       "live": true,
       "added": "2026-11-08",
-      "updated": "2026-11-12T00:00:00Z",
+      "updated": "2026-12-18T11:05:15Z",
       "keywords": "music singing voice carnatic indian classical raga raag tuner microphone notes practice shruti swarantara"
     }
   ]
