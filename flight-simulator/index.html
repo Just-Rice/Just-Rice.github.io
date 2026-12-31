@@ -38,7 +38,7 @@ button.on{background:rgba(70,170,255,.88)}
 #coachKeys span{display:inline-flex;align-items:center;gap:5px}
 kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:29px;padding:0 8px;border-radius:7px;background:#fff;color:#0c1b30;font:800 15px -apple-system,"Segoe UI",sans-serif;box-shadow:0 3px 0 #93a7c2}
 #toast{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--st));padding:8px 18px;border-radius:22px;background:#fff;color:#0c1b30;font-size:16px;font-weight:800;line-height:1.3;width:max-content;max-width:94vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-#warn{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);text-align:center;padding:10px 26px 12px;border-radius:14px;background:#d92d20;border:2px solid #fff;font-size:34px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:pulse .6s ease-in-out infinite alternate}
+#warn{position:absolute;left:50%;top:max(31%,235px);transform:translate(-50%,-50%);text-align:center;padding:10px 26px 12px;border-radius:14px;background:#d92d20;border:2px solid #fff;font-size:34px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:pulse .6s ease-in-out infinite alternate}
 #warn small{display:block;font-size:15px;font-weight:700;letter-spacing:0}
 @keyframes pulse{from{opacity:1}to{opacity:.72}}
 #mapWrap{position:absolute;right:calc(16px + var(--sr));top:calc(14px + var(--st));width:150px;text-align:center}
@@ -63,7 +63,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px
 .bar{display:flex;align-items:center;gap:11px;margin-top:7px}
 .track{flex:1;height:16px;border-radius:8px;background:rgba(255,255,255,.17);overflow:hidden}
 #powFill{height:100%;width:0;background:var(--blue)}
-#ui.cockpit .gauge{bottom:auto;top:36%;width:190px}
+#ui.cockpit .gauge{bottom:auto;top:max(38%,200px);width:190px}
 #ui.cockpit .big{font-size:42px}
 #ui.cockpit .zone,#ui.cockpit #trend{display:none}
 #ui.cockpit #pow{display:none}
@@ -75,8 +75,16 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px
   #pow{min-width:0;width:calc(100% - 470px)}#pow kbd{display:none}
 }
 @media (max-width:760px){
-  #coach{top:calc(64px + var(--st));width:calc(100% - 170px);min-width:0;left:10px;transform:none}
+  #coach{top:calc(64px + var(--st));width:calc(100% - 186px);min-width:0;left:10px;transform:none}
+  body:not(.touching) .gauge .lbl{font-size:11px;letter-spacing:.03em}body:not(.touching) .gauge .pill{font-size:12px;padding:2px 6px}
   .gauge{width:160px}#pow{display:none}#toast{top:calc(190px + var(--st))}
+}
+
+@media (max-width:440px){    /* a very narrow window: keep the pop-ups clear of the taller instruction card */
+  #top{gap:6px}#top button{padding:0 9px}
+  body:not(.touching) #toast{top:250px}
+  body:not(.touching) #warn{top:325px}
+  body:not(.touching) #ui.cockpit .gauge{width:160px;top:370px}
 }
 
 /* ---------- touch controls ---------- */
@@ -130,12 +138,24 @@ body.touching #coachKeys{display:none}
   body.touching #toast{top:calc(88px + var(--st));font-size:14px}
   body.touching #warn{font-size:26px;top:43%}
 }
+@media (orientation:landscape) and (min-height:561px){
+  /* tablets: the readouts sit beside the stick and the power slider, not on top of them */
+  body.touching #spd{left:calc(196px + var(--sl))}
+  body.touching #hgt{right:calc(192px + var(--sr))}
+}
 @media (orientation:landscape) and (max-width:760px){
   body.touching .gauge{width:116px}
   body.touching .big{font-size:30px}
 }
 @media (orientation:portrait) and (max-width:600px), (orientation:landscape) and (max-height:560px){
   body.touching .gauge .unit{flex-basis:100%;line-height:1.15}
+}
+@media (max-width:359px){
+  #stick{width:136px;height:136px}#stick .l,#stick .r{top:56px}
+  .rud{width:66px;bottom:calc(158px + var(--sb))}#rudR{left:calc(86px + var(--sl))}
+  .act,#flapNow{width:68px;right:calc(92px + var(--sr))}
+  body.touching #warn{left:calc(50% - 56px);top:45%;font-size:21px;padding:8px 12px}
+  body.touching #warn small{font-size:12px}
 }
 /* cockpit view on touch screens: small readouts that leave the window, panel and controls clear */
 body.touching #ui.cockpit .gauge{display:flex;align-items:center;gap:8px;width:auto;bottom:auto;right:auto;padding:4px 11px 5px;border-radius:12px}
@@ -1639,7 +1659,7 @@ function reset(mode){
   S.airTime = S.onGround?0:10;
   S.flown = !S.onGround;
   ctl.pitch=ctl.roll=ctl.yaw=0;
-  cam.dir=attitude(S.q).f; cam.up=[0,1,0];
+  cam.dir=attitude(S.q).f; cam.up=[0,1,0]; cam.lift=null;
 }
 
 // Taxiing into something is a knock, not a fireball: below this speed, on the ground, the plane stops and rolls back.
@@ -1818,9 +1838,18 @@ function touchdown(vs,rw){
 function collide(){
   const [x,y,z]=S.pos;
   const fwd=attitude(S.q).f, right=qRot(S.q,[1,0,0]);
-  for(const p of [S.pos, add(S.pos,mul(fwd,3)), add(S.pos,mul(right,4.8)), add(S.pos,mul(right,-4.8))]){
+  // the body, the nose, and points along the whole wing, close enough together that a thin post cannot slip between
+  for(const p of [S.pos, add(S.pos,mul(fwd,3)), ...[-4.8,-3.6,-2.4,-1.2,1.2,2.4,3.6,4.8].map(k=>add(S.pos,mul(right,k)))]){
     const s=insideSolid(p[0],p[1]-.8,p[2],.4);
     if(s){ const what=s.what||'building'; return slowOnGround() ? bump(what) : crash('You hit '+HIT[what]+'.','building'); }
+  }
+  // a banked wing can reach the ground while the wheels are still clear of it
+  if(!S.onGround && S.airTime>.4){
+    const up=qRot(S.q,[0,1,0]);
+    for(const side of [5.4,-5.4]){
+      const t=add(add(S.pos,mul(right,side)),mul(up,1.1));
+      if(t[1]<surfaceHeight(t[0],t[2])-.15){ const wet=terrainHeight(t[0],t[2])<0; return crash(wet?'A wingtip caught the water.':'A wingtip hit the ground.', wet?'water':'ground'); }
+    }
   }
   if(y-surfaceHeight(x,z)<26 && treesNear(x,z,9,(ch,i,o,d)=>d<ch.data[o+3]*.2+1.4 && y-1.2<ch.data[o+1]+ch.data[o+3]*.93))
     return slowOnGround() && y-surfaceHeight(x,z)<P.gearH+1.5 ? bump('tree') : crash('You clipped a tree.','tree');
@@ -1862,7 +1891,11 @@ addEventListener('keyup',e=>{
   else keys[e.code]=false;
 });
 addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
-document.addEventListener('visibilitychange',()=>{ if(document.hidden && started && !paused) openMenu(); });
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) return sound.wake();
+  if(started && !paused) openMenu();
+  sound.sleep();             // frames stop in the background, so nothing else would turn the engine down
+});
 
 function setFlaps(d){
   if(paused||S.crashed) return;
@@ -1875,6 +1908,20 @@ function drag(el,fn,end){
   el.addEventListener('pointermove',e=>{ if(e.pointerId===id) fn(e); });
   const up=e=>{ if(e.pointerId!==id) return; id=null; end&&end(); };
   el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  el.addEventListener('lostpointercapture',up);      // the control can be hidden while a finger is still on it
+}
+// A browser only sends a click for the first finger down. With one on the stick, a second finger
+// tapping a button gets none, so act on its release instead.
+function tap(id,fn){
+  const el=$(id); let finger=null, done=-1e9;
+  el.addEventListener('pointerdown',e=>{ if(!e.isPrimary){ e.preventDefault(); finger=e.pointerId; } });
+  el.addEventListener('pointerup',e=>{
+    if(e.pointerId!==finger) return; finger=null;
+    const r=el.getBoundingClientRect();
+    if(e.clientX>=r.left-8 && e.clientX<=r.right+8 && e.clientY>=r.top-8 && e.clientY<=r.bottom+8){ done=performance.now(); fn(); }
+  });
+  el.addEventListener('pointercancel',e=>{ if(e.pointerId===finger) finger=null; });
+  el.addEventListener('click',()=>{ el.blur(); if(performance.now()-done>400) fn(); });
 }
 drag($('stick'), e=>{
   const r=$('stick').getBoundingClientRect();
@@ -1888,12 +1935,13 @@ function hold(id,on,off){ const el=$(id); drag(el,()=>{ el.classList.add('on'); 
 hold('rudL',()=>touch.rud=-1,()=>touch.rud=0);
 hold('rudR',()=>touch.rud=1,()=>touch.rud=0);
 hold('bBrake',()=>touch.brake=true,()=>touch.brake=false);
-$('bFlapD').onclick=()=>setFlaps(1);
-$('bFlapU').onclick=()=>setFlaps(-1);
+tap('bFlapD',()=>setFlaps(1));
+tap('bFlapU',()=>setFlaps(-1));
 if(matchMedia('(pointer: coarse)').matches) document.body.classList.add('touching');
 addEventListener('touchstart',()=>document.body.classList.add('touching'),{passive:true});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
+const padsSeen=new Set();
 function readControls(dt){
   const k=c=>keys[c]?1:0;
   let tp=k('ArrowDown')-k('ArrowUp'), tr=k('ArrowRight')-k('ArrowLeft'), ty=k('KeyD')-k('KeyA');
@@ -1903,13 +1951,17 @@ function readControls(dt){
   let direct=false;
   if(touch.active){ tp=expo(touch.y); tr=expo(touch.x); direct=true; }
   if(touch.rud) ty=touch.rud;
-  const pad=navigator.getGamepads && [...navigator.getGamepads()].find(p=>p);
-  if(pad){
+  const pads=navigator.getGamepads ? [...navigator.getGamepads()].filter(p=>p) : [];
+  const pad=pads.find(p=>p.mapping==='standard')||pads[0];
+  // some devices report themselves as controllers with an axis stuck off centre: wait until the stick has read centred
+  if(pad && Math.abs(pad.axes[0]||0)<.12 && Math.abs(pad.axes[1]||0)<.12) padsSeen.add(pad.id);
+  if(pad && padsSeen.has(pad.id)){
+    const std=pad.mapping==='standard';   // otherwise the other axes and buttons could be anything
     const dz=v=>Math.abs(v||0)<.12?0:v;
     if(dz(pad.axes[0])||dz(pad.axes[1])){ tr=expo(dz(pad.axes[0])); tp=expo(dz(pad.axes[1])); direct=true; }
-    if(dz(pad.axes[3])) thr=-dz(pad.axes[3]);
-    if(pad.buttons[4]&&pad.buttons[4].pressed) ty=-1;
-    if(pad.buttons[5]&&pad.buttons[5].pressed) ty=1;
+    if(std && dz(pad.axes[3])) thr=-dz(pad.axes[3]);
+    if(std && pad.buttons[4]&&pad.buttons[4].pressed) ty=-1;
+    if(std && pad.buttons[5]&&pad.buttons[5].pressed) ty=1;
     if(pad.buttons[0]&&pad.buttons[0].pressed) brake=true;
   }
   const move=(c,t)=>{ const rate=direct?12:(t===0||t*c<0?6:2.6); return c+clamp(t-c,-rate*dt,rate*dt); };
@@ -1960,6 +2012,14 @@ const sound={
   dist(p){ return view.eye?len(sub(p,view.eye)):30; },
   live:new Set(),
   track(s){ this.live.add(s); s.onended=()=>this.live.delete(s); },
+  // going to the background: drop the continuous sounds at once and stop the audio clock
+  sleep(){
+    if(!this.ac) return;
+    const t=this.ac.currentTime;
+    for(const g of [this.eg,this.wg,this.hg,this.fg]){ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0,t); }
+    this.ac.suspend();
+  },
+  wake(){ if(this.ac) this.ac.resume(); },
   // cut off crash and bump sounds that are still ringing or still on their way
   hush(){
     if(!this.ac) return;
@@ -2234,9 +2294,9 @@ function bindMenus(){
   $('rAgain').onclick=e=>{ e.target.blur(); start(S.mode); };
   $('rCont').onclick=e=>{ e.target.blur(); resume(); };
   $('rMenu').onclick=e=>{ e.target.blur(); openMenu(); };
-  $('bMenu').onclick=e=>{ e.currentTarget.blur(); openMenu(); };
-  $('bCam').onclick=e=>{ e.currentTarget.blur(); nextCam(); };
-  $('bMute').onclick=e=>{ e.currentTarget.blur(); toggleMute(); };
+  tap('bMenu',openMenu);
+  tap('bCam',nextCam);
+  tap('bMute',toggleMute);
 }
 
 /* ================= lighting presets ================= */
@@ -2246,10 +2306,31 @@ let TIME=DAY;
 function setTime(t){ TIME=t; }
 
 /* ================= camera ================= */
-const cam={mode:0, names:['Chase view','Cockpit view','Tower view'], dir:[0,0,-1], up:[0,1,0], orbit:0, from:null, a:0, target:[0,0,0]};
+const cam={mode:0, names:['Chase view','Cockpit view','Tower view'], dir:[0,0,-1], up:[0,1,0], lift:0, orbit:0, from:null, a:0, target:[0,0,0]};
 function nextCam(){
   cam.mode=(cam.mode+1)%3; cam.from=null; toast(cam.names[cam.mode]);
-  if(cam.mode===0){ cam.dir=attitude(S.q).f; cam.up=[0,1,0]; }      // start behind the plane, not where we last were
+  if(cam.mode===0){ cam.dir=attitude(S.q).f; cam.up=[0,1,0]; cam.lift=null; }      // start behind the plane, not where we last were
+}
+// With a building or a tree at its back, the chase camera would sit inside it and lose the plane.
+// Swing up and over, keeping the same distance, until there is a clear line to the aircraft.
+function clearView(from,off,dt){
+  const trees=[];
+  if(S.onGround) treesNear(S.pos[0],S.pos[2],len(off)+6,(ch,i,o)=>{ trees.push(ch.data.subarray(o,o+4)); });
+  const flat=[off[0],0,off[2]], run=len(flat), back=run>.1?mul(flat,1/run):[0,0,1], R=len(off), e0=Math.atan2(off[1],run);
+  const swing=lift=>{ const e=Math.min(e0+lift,1.45); return add(mul(back,Math.cos(e)*R),[0,Math.sin(e)*R,0]); };
+  const blocked=v=>{
+    for(let k=1;k<=12;k++){
+      const p=add(from,mul(v,k/12));
+      if(insideSolid(p[0],p[1],p[2],.6)) return true;
+      if(trees.some(t=>p[1]<t[1]+t[3]*.9 && Math.hypot(p[0]-t[0],p[2]-t[2])<t[3]*.22)) return true;
+    }
+    return false;
+  };
+  let need=0;
+  while(need<1.4 && blocked(need?swing(need):off)) need+=.08;
+  if(cam.lift==null) cam.lift=need;                                       // a fresh view starts where it should
+  else cam.lift+=clamp((need-cam.lift)*(1-Math.exp(-(need>cam.lift?8:2)*dt)),-1.5*dt,3*dt);    // never a jump
+  return cam.lift>.005 ? swing(cam.lift) : off;
 }
 // The chase view keeps the horizon level. Looking nearly straight up or down, "level" has no
 // answer and used to flip the picture in one frame, so carry the last up across and roll back gently.
@@ -2309,9 +2390,10 @@ function camera(dt){
     const k=1-Math.exp(-5*dt);
     cam.dir=norm(add(cam.dir,mul(sub(at.f,cam.dir),k)));
     const dist=W<Hh?18:14.5;
-    eye=add(S.pos,add(mul(cam.dir,-dist),[0,3.4,0]));
+    const over=add(S.pos,[0,1.2,0]);
+    eye=add(over,clearView(over,add(mul(cam.dir,-dist),[0,2.2,0]),dt));
     eye[1]=Math.max(eye[1],surfaceHeight(eye[0],eye[2])+1.5);
-    fwd=norm(sub(add(S.pos,[0,1.2,0]),eye));
+    fwd=norm(sub(over,eye));
     up=cam.up=chaseUp(cam.up,fwd,at.u,dt);
   }
   if(S.crashed && FX.shake>.01){

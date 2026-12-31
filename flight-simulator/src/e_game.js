@@ -22,7 +22,7 @@ function reset(mode){
   S.airTime = S.onGround?0:10;
   S.flown = !S.onGround;
   ctl.pitch=ctl.roll=ctl.yaw=0;
-  cam.dir=attitude(S.q).f; cam.up=[0,1,0];
+  cam.dir=attitude(S.q).f; cam.up=[0,1,0]; cam.lift=null;
 }
 
 // Taxiing into something is a knock, not a fireball: below this speed, on the ground, the plane stops and rolls back.
@@ -201,9 +201,18 @@ function touchdown(vs,rw){
 function collide(){
   const [x,y,z]=S.pos;
   const fwd=attitude(S.q).f, right=qRot(S.q,[1,0,0]);
-  for(const p of [S.pos, add(S.pos,mul(fwd,3)), add(S.pos,mul(right,4.8)), add(S.pos,mul(right,-4.8))]){
+  // the body, the nose, and points along the whole wing, close enough together that a thin post cannot slip between
+  for(const p of [S.pos, add(S.pos,mul(fwd,3)), ...[-4.8,-3.6,-2.4,-1.2,1.2,2.4,3.6,4.8].map(k=>add(S.pos,mul(right,k)))]){
     const s=insideSolid(p[0],p[1]-.8,p[2],.4);
     if(s){ const what=s.what||'building'; return slowOnGround() ? bump(what) : crash('You hit '+HIT[what]+'.','building'); }
+  }
+  // a banked wing can reach the ground while the wheels are still clear of it
+  if(!S.onGround && S.airTime>.4){
+    const up=qRot(S.q,[0,1,0]);
+    for(const side of [5.4,-5.4]){
+      const t=add(add(S.pos,mul(right,side)),mul(up,1.1));
+      if(t[1]<surfaceHeight(t[0],t[2])-.15){ const wet=terrainHeight(t[0],t[2])<0; return crash(wet?'A wingtip caught the water.':'A wingtip hit the ground.', wet?'water':'ground'); }
+    }
   }
   if(y-surfaceHeight(x,z)<26 && treesNear(x,z,9,(ch,i,o,d)=>d<ch.data[o+3]*.2+1.4 && y-1.2<ch.data[o+1]+ch.data[o+3]*.93))
     return slowOnGround() && y-surfaceHeight(x,z)<P.gearH+1.5 ? bump('tree') : crash('You clipped a tree.','tree');
@@ -245,7 +254,11 @@ addEventListener('keyup',e=>{
   else keys[e.code]=false;
 });
 addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
-document.addEventListener('visibilitychange',()=>{ if(document.hidden && started && !paused) openMenu(); });
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) return sound.wake();
+  if(started && !paused) openMenu();
+  sound.sleep();             // frames stop in the background, so nothing else would turn the engine down
+});
 
 function setFlaps(d){
   if(paused||S.crashed) return;
@@ -258,6 +271,20 @@ function drag(el,fn,end){
   el.addEventListener('pointermove',e=>{ if(e.pointerId===id) fn(e); });
   const up=e=>{ if(e.pointerId!==id) return; id=null; end&&end(); };
   el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  el.addEventListener('lostpointercapture',up);      // the control can be hidden while a finger is still on it
+}
+// A browser only sends a click for the first finger down. With one on the stick, a second finger
+// tapping a button gets none, so act on its release instead.
+function tap(id,fn){
+  const el=$(id); let finger=null, done=-1e9;
+  el.addEventListener('pointerdown',e=>{ if(!e.isPrimary){ e.preventDefault(); finger=e.pointerId; } });
+  el.addEventListener('pointerup',e=>{
+    if(e.pointerId!==finger) return; finger=null;
+    const r=el.getBoundingClientRect();
+    if(e.clientX>=r.left-8 && e.clientX<=r.right+8 && e.clientY>=r.top-8 && e.clientY<=r.bottom+8){ done=performance.now(); fn(); }
+  });
+  el.addEventListener('pointercancel',e=>{ if(e.pointerId===finger) finger=null; });
+  el.addEventListener('click',()=>{ el.blur(); if(performance.now()-done>400) fn(); });
 }
 drag($('stick'), e=>{
   const r=$('stick').getBoundingClientRect();
@@ -271,12 +298,13 @@ function hold(id,on,off){ const el=$(id); drag(el,()=>{ el.classList.add('on'); 
 hold('rudL',()=>touch.rud=-1,()=>touch.rud=0);
 hold('rudR',()=>touch.rud=1,()=>touch.rud=0);
 hold('bBrake',()=>touch.brake=true,()=>touch.brake=false);
-$('bFlapD').onclick=()=>setFlaps(1);
-$('bFlapU').onclick=()=>setFlaps(-1);
+tap('bFlapD',()=>setFlaps(1));
+tap('bFlapU',()=>setFlaps(-1));
 if(matchMedia('(pointer: coarse)').matches) document.body.classList.add('touching');
 addEventListener('touchstart',()=>document.body.classList.add('touching'),{passive:true});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
+const padsSeen=new Set();
 function readControls(dt){
   const k=c=>keys[c]?1:0;
   let tp=k('ArrowDown')-k('ArrowUp'), tr=k('ArrowRight')-k('ArrowLeft'), ty=k('KeyD')-k('KeyA');
@@ -286,13 +314,17 @@ function readControls(dt){
   let direct=false;
   if(touch.active){ tp=expo(touch.y); tr=expo(touch.x); direct=true; }
   if(touch.rud) ty=touch.rud;
-  const pad=navigator.getGamepads && [...navigator.getGamepads()].find(p=>p);
-  if(pad){
+  const pads=navigator.getGamepads ? [...navigator.getGamepads()].filter(p=>p) : [];
+  const pad=pads.find(p=>p.mapping==='standard')||pads[0];
+  // some devices report themselves as controllers with an axis stuck off centre: wait until the stick has read centred
+  if(pad && Math.abs(pad.axes[0]||0)<.12 && Math.abs(pad.axes[1]||0)<.12) padsSeen.add(pad.id);
+  if(pad && padsSeen.has(pad.id)){
+    const std=pad.mapping==='standard';   // otherwise the other axes and buttons could be anything
     const dz=v=>Math.abs(v||0)<.12?0:v;
     if(dz(pad.axes[0])||dz(pad.axes[1])){ tr=expo(dz(pad.axes[0])); tp=expo(dz(pad.axes[1])); direct=true; }
-    if(dz(pad.axes[3])) thr=-dz(pad.axes[3]);
-    if(pad.buttons[4]&&pad.buttons[4].pressed) ty=-1;
-    if(pad.buttons[5]&&pad.buttons[5].pressed) ty=1;
+    if(std && dz(pad.axes[3])) thr=-dz(pad.axes[3]);
+    if(std && pad.buttons[4]&&pad.buttons[4].pressed) ty=-1;
+    if(std && pad.buttons[5]&&pad.buttons[5].pressed) ty=1;
     if(pad.buttons[0]&&pad.buttons[0].pressed) brake=true;
   }
   const move=(c,t)=>{ const rate=direct?12:(t===0||t*c<0?6:2.6); return c+clamp(t-c,-rate*dt,rate*dt); };
@@ -343,6 +375,14 @@ const sound={
   dist(p){ return view.eye?len(sub(p,view.eye)):30; },
   live:new Set(),
   track(s){ this.live.add(s); s.onended=()=>this.live.delete(s); },
+  // going to the background: drop the continuous sounds at once and stop the audio clock
+  sleep(){
+    if(!this.ac) return;
+    const t=this.ac.currentTime;
+    for(const g of [this.eg,this.wg,this.hg,this.fg]){ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0,t); }
+    this.ac.suspend();
+  },
+  wake(){ if(this.ac) this.ac.resume(); },
   // cut off crash and bump sounds that are still ringing or still on their way
   hush(){
     if(!this.ac) return;

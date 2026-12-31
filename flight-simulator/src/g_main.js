@@ -29,9 +29,9 @@ function bindMenus(){
   $('rAgain').onclick=e=>{ e.target.blur(); start(S.mode); };
   $('rCont').onclick=e=>{ e.target.blur(); resume(); };
   $('rMenu').onclick=e=>{ e.target.blur(); openMenu(); };
-  $('bMenu').onclick=e=>{ e.currentTarget.blur(); openMenu(); };
-  $('bCam').onclick=e=>{ e.currentTarget.blur(); nextCam(); };
-  $('bMute').onclick=e=>{ e.currentTarget.blur(); toggleMute(); };
+  tap('bMenu',openMenu);
+  tap('bCam',nextCam);
+  tap('bMute',toggleMute);
 }
 
 /* ================= lighting presets ================= */
@@ -41,10 +41,31 @@ let TIME=DAY;
 function setTime(t){ TIME=t; }
 
 /* ================= camera ================= */
-const cam={mode:0, names:['Chase view','Cockpit view','Tower view'], dir:[0,0,-1], up:[0,1,0], orbit:0, from:null, a:0, target:[0,0,0]};
+const cam={mode:0, names:['Chase view','Cockpit view','Tower view'], dir:[0,0,-1], up:[0,1,0], lift:0, orbit:0, from:null, a:0, target:[0,0,0]};
 function nextCam(){
   cam.mode=(cam.mode+1)%3; cam.from=null; toast(cam.names[cam.mode]);
-  if(cam.mode===0){ cam.dir=attitude(S.q).f; cam.up=[0,1,0]; }      // start behind the plane, not where we last were
+  if(cam.mode===0){ cam.dir=attitude(S.q).f; cam.up=[0,1,0]; cam.lift=null; }      // start behind the plane, not where we last were
+}
+// With a building or a tree at its back, the chase camera would sit inside it and lose the plane.
+// Swing up and over, keeping the same distance, until there is a clear line to the aircraft.
+function clearView(from,off,dt){
+  const trees=[];
+  if(S.onGround) treesNear(S.pos[0],S.pos[2],len(off)+6,(ch,i,o)=>{ trees.push(ch.data.subarray(o,o+4)); });
+  const flat=[off[0],0,off[2]], run=len(flat), back=run>.1?mul(flat,1/run):[0,0,1], R=len(off), e0=Math.atan2(off[1],run);
+  const swing=lift=>{ const e=Math.min(e0+lift,1.45); return add(mul(back,Math.cos(e)*R),[0,Math.sin(e)*R,0]); };
+  const blocked=v=>{
+    for(let k=1;k<=12;k++){
+      const p=add(from,mul(v,k/12));
+      if(insideSolid(p[0],p[1],p[2],.6)) return true;
+      if(trees.some(t=>p[1]<t[1]+t[3]*.9 && Math.hypot(p[0]-t[0],p[2]-t[2])<t[3]*.22)) return true;
+    }
+    return false;
+  };
+  let need=0;
+  while(need<1.4 && blocked(need?swing(need):off)) need+=.08;
+  if(cam.lift==null) cam.lift=need;                                       // a fresh view starts where it should
+  else cam.lift+=clamp((need-cam.lift)*(1-Math.exp(-(need>cam.lift?8:2)*dt)),-1.5*dt,3*dt);    // never a jump
+  return cam.lift>.005 ? swing(cam.lift) : off;
 }
 // The chase view keeps the horizon level. Looking nearly straight up or down, "level" has no
 // answer and used to flip the picture in one frame, so carry the last up across and roll back gently.
@@ -104,9 +125,10 @@ function camera(dt){
     const k=1-Math.exp(-5*dt);
     cam.dir=norm(add(cam.dir,mul(sub(at.f,cam.dir),k)));
     const dist=W<Hh?18:14.5;
-    eye=add(S.pos,add(mul(cam.dir,-dist),[0,3.4,0]));
+    const over=add(S.pos,[0,1.2,0]);
+    eye=add(over,clearView(over,add(mul(cam.dir,-dist),[0,2.2,0]),dt));
     eye[1]=Math.max(eye[1],surfaceHeight(eye[0],eye[2])+1.5);
-    fwd=norm(sub(add(S.pos,[0,1.2,0]),eye));
+    fwd=norm(sub(over,eye));
     up=cam.up=chaseUp(cam.up,fwd,at.u,dt);
   }
   if(S.crashed && FX.shake>.01){

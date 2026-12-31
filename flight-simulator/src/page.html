@@ -38,7 +38,7 @@ button.on{background:rgba(70,170,255,.88)}
 #coachKeys span{display:inline-flex;align-items:center;gap:5px}
 kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:29px;padding:0 8px;border-radius:7px;background:#fff;color:#0c1b30;font:800 15px -apple-system,"Segoe UI",sans-serif;box-shadow:0 3px 0 #93a7c2}
 #toast{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--st));padding:8px 18px;border-radius:22px;background:#fff;color:#0c1b30;font-size:16px;font-weight:800;line-height:1.3;width:max-content;max-width:94vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-#warn{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);text-align:center;padding:10px 26px 12px;border-radius:14px;background:#d92d20;border:2px solid #fff;font-size:34px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:pulse .6s ease-in-out infinite alternate}
+#warn{position:absolute;left:50%;top:max(31%,235px);transform:translate(-50%,-50%);text-align:center;padding:10px 26px 12px;border-radius:14px;background:#d92d20;border:2px solid #fff;font-size:34px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:pulse .6s ease-in-out infinite alternate}
 #warn small{display:block;font-size:15px;font-weight:700;letter-spacing:0}
 @keyframes pulse{from{opacity:1}to{opacity:.72}}
 #mapWrap{position:absolute;right:calc(16px + var(--sr));top:calc(14px + var(--st));width:150px;text-align:center}
@@ -63,7 +63,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px
 .bar{display:flex;align-items:center;gap:11px;margin-top:7px}
 .track{flex:1;height:16px;border-radius:8px;background:rgba(255,255,255,.17);overflow:hidden}
 #powFill{height:100%;width:0;background:var(--blue)}
-#ui.cockpit .gauge{bottom:auto;top:36%;width:190px}
+#ui.cockpit .gauge{bottom:auto;top:max(38%,200px);width:190px}
 #ui.cockpit .big{font-size:42px}
 #ui.cockpit .zone,#ui.cockpit #trend{display:none}
 #ui.cockpit #pow{display:none}
@@ -75,8 +75,16 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px
   #pow{min-width:0;width:calc(100% - 470px)}#pow kbd{display:none}
 }
 @media (max-width:760px){
-  #coach{top:calc(64px + var(--st));width:calc(100% - 170px);min-width:0;left:10px;transform:none}
+  #coach{top:calc(64px + var(--st));width:calc(100% - 186px);min-width:0;left:10px;transform:none}
+  body:not(.touching) .gauge .lbl{font-size:11px;letter-spacing:.03em}body:not(.touching) .gauge .pill{font-size:12px;padding:2px 6px}
   .gauge{width:160px}#pow{display:none}#toast{top:calc(190px + var(--st))}
+}
+
+@media (max-width:440px){    /* a very narrow window: keep the pop-ups clear of the taller instruction card */
+  #top{gap:6px}#top button{padding:0 9px}
+  body:not(.touching) #toast{top:250px}
+  body:not(.touching) #warn{top:325px}
+  body:not(.touching) #ui.cockpit .gauge{width:160px;top:370px}
 }
 
 /* ---------- touch controls ---------- */
@@ -130,12 +138,24 @@ body.touching #coachKeys{display:none}
   body.touching #toast{top:calc(88px + var(--st));font-size:14px}
   body.touching #warn{font-size:26px;top:43%}
 }
+@media (orientation:landscape) and (min-height:561px){
+  /* tablets: the readouts sit beside the stick and the power slider, not on top of them */
+  body.touching #spd{left:calc(196px + var(--sl))}
+  body.touching #hgt{right:calc(192px + var(--sr))}
+}
 @media (orientation:landscape) and (max-width:760px){
   body.touching .gauge{width:116px}
   body.touching .big{font-size:30px}
 }
 @media (orientation:portrait) and (max-width:600px), (orientation:landscape) and (max-height:560px){
   body.touching .gauge .unit{flex-basis:100%;line-height:1.15}
+}
+@media (max-width:359px){
+  #stick{width:136px;height:136px}#stick .l,#stick .r{top:56px}
+  .rud{width:66px;bottom:calc(158px + var(--sb))}#rudR{left:calc(86px + var(--sl))}
+  .act,#flapNow{width:68px;right:calc(92px + var(--sr))}
+  body.touching #warn{left:calc(50% - 56px);top:45%;font-size:21px;padding:8px 12px}
+  body.touching #warn small{font-size:12px}
 }
 /* cockpit view on touch screens: small readouts that leave the window, panel and controls clear */
 body.touching #ui.cockpit .gauge{display:flex;align-items:center;gap:8px;width:auto;bottom:auto;right:auto;padding:4px 11px 5px;border-radius:12px}
