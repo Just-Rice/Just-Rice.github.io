@@ -6,6 +6,12 @@ A small flight simulator that runs in the browser: takeoff, landing, a ring cour
 
 Needs a browser with WebGL2. The whole game is one file (`index.html`), so you can also download it and open it offline.
 
+## Playing offline
+
+**iPhone or iPad:** open the link in Safari, tap Share, then Add to Home Screen. Open it from the new icon while you still have internet and wait for "Saved for offline play" in the menu. After that it works in Airplane Mode.
+
+**Computer:** download `index.html` and open it in your browser.
+
 ## Keys
 
 | Key | Action |
