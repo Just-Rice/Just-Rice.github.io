@@ -15,6 +15,7 @@ function reset(mode){
   if(mode==='free'){ pos=[-1500,0,2900]; pos[1]=Math.max(380,surfaceHeight(pos[0],pos[2])+260); hdg=38*DEG; speed=52; pitch=.035; S.thr=.62; }
   if(mode==='crash'){ pos=[-95,e+125,1120]; speed=56; pitch=-.40; S.thr=1; }
   S.pos=pos; S.q=qEuler(hdg,pitch,0);
+  S.safe = mode==='takeoff'||mode==='rings' ? {pos:[...pos],q:[...S.q]} : null; S.lastBump=-9;
   const gamma = mode==='landing' ? -3*DEG : mode==='crash' ? pitch : 0;
   S.vel=[Math.sin(hdg)*Math.cos(gamma)*speed, Math.sin(gamma)*speed, -Math.cos(hdg)*Math.cos(gamma)*speed];
   S.onGround = mode==='takeoff'||mode==='rings';
@@ -22,6 +23,23 @@ function reset(mode){
   S.flown = !S.onGround;
   ctl.pitch=ctl.roll=ctl.yaw=0;
   cam.dir=attitude(S.q).f;
+}
+
+// Taxiing into something is a knock, not a fireball: below this speed, on the ground, the plane stops and rolls back.
+const BUMP_SPEED=15;                                   // m/s, about 30 knots
+const slowOnGround=()=>len(S.vel)<BUMP_SPEED && S.airTime<.6 && S.safe;
+const slopeAt=(x,z)=>{ const h=terrainHeight(x,z); return Math.hypot(terrainHeight(x+8,z)-h, terrainHeight(x,z+8)-h)/8; };
+const BUMPS={tree:'Bumped a tree', building:'Bumped a building', water:'That\u2019s water', slope:'Too steep here'};
+function bump(what){
+  const v=[S.vel[0],0,S.vel[2]], sp=len(v), f=attitude(S.q).f;
+  const back = sp>.3 ? mul(v,-1/sp) : norm([-f[0],0,-f[2]]);
+  if(S.time-S.lastBump>1){
+    if(what==='water'){ FX.splash(S.pos[0]-back[0]*2.5, S.pos[2]-back[2]*2.5); sound.splash(S.pos); } else sound.clank(S.pos,.7);
+    toast(BUMPS[what]+' \u00b7 add power and steer away');
+  }
+  S.lastBump=S.time;
+  S.pos=[...S.safe.pos]; S.q=[...S.safe.q]; S.vel=mul(back,clamp(sp*.35,2.5,4.5));
+  S.w=[0,0,0]; S.thr=0; S.onGround=true; S.airTime=0; S.accY=0;
 }
 
 function crash(why,kind){
@@ -93,7 +111,7 @@ function step(dt){
     if(e.p>.24){ e.p=.24; S.w[0]=Math.min(0,S.w[0]); }
     e.r*=Math.exp(-7*dt);
     const steer=clamp(ctl.yaw+ctl.roll,-1,1);
-    const turn=steer*(.75*clamp(V/5,0,1)/(1+V/14));
+    const turn=steer*(.75*clamp(Math.max(V/5, S.thr>.05?.45:0),0,1)/(1+V/14));   // with some power on, it can pivot from a standstill
     e.h+=turn*dt; S.w[1]=-turn; S.w[2]=0;
     S.q=qEuler(e.h,e.p,e.r);
   } else {
@@ -115,7 +133,7 @@ function step(dt){
     const fh=norm([na.f[0],0,na.f[2]]), rh=[-fh[2],0,fh[0]];
     let fwd=dot(S.vel,fh), side=dot(S.vel,rh);
     const normal=Math.max(0,P.mass*P.g-lift)/P.mass;
-    const mu=.02+(S.brake?.45:0)+(onRunway(S.pos[0],S.pos[2])?0:.06);
+    const mu=.02+(S.brake?.45:0)+(onRunway(S.pos[0],S.pos[2])?0:.06)+(fwd<-.1?.16:0);   // a roll backwards dies out quickly
     fwd=Math.sign(fwd)*Math.max(0,Math.abs(fwd)-mu*normal*dt);
     side*=Math.exp(-8*dt*clamp(normal/P.g*2,0,1));
     S.vel=[fh[0]*fwd+rh[0]*side, S.vel[1], fh[2]*fwd+rh[2]*side];
@@ -123,6 +141,8 @@ function step(dt){
   S.pos=add(S.pos,mul(S.vel,dt));
   contact(dt);
   if(!S.crashed) collide();
+  // the last clear spot on dry, gentle ground: where a bump puts the plane back
+  if(!S.crashed && S.onGround && terrainHeight(S.pos[0],S.pos[2])>=.1 && slopeAt(S.pos[0],S.pos[2])<=.45) S.safe={pos:[...S.pos],q:[...S.q]};
   S.stall = !S.onGround && alpha>.235 && V>5;
   if(S.mode==='rings') rings();
 }
@@ -131,9 +151,10 @@ function contact(dt){
   const x=S.pos[0], z=S.pos[2], terr=terrainHeight(x,z), ground=Math.max(0,terr);
   const floor=ground+P.gearH;
   const slope=Math.hypot(terrainHeight(x+8,z)-terr, terrainHeight(x,z+8)-terr)/8;
+  if(terr<.1 && S.pos[1]<floor+1 && slowOnGround()) return bump('water');   // at taxi speed, roll right to the water's edge and stop
   if(S.pos[1]<=floor){
     const at=attitude(S.q), vs=S.vel[1], rw=onRunway(x,z);
-    if(terr<.5) return crash('You hit the water.','water');
+    if(terr<.5 && !slowOnGround()) return crash('You hit the water.','water');
     if(!S.onGround && S.airTime>.4){
       if(vs<-9) return crash('You dived into the ground.');
       if(vs<-5.5) return crash('You touched down at '+Math.round(-vs*196.85)+' feet per minute, too hard for the gear.');
@@ -141,7 +162,10 @@ function contact(dt){
       if(at.pitch<-8*DEG) return crash('You hit nose first.');
       if(at.pitch>20*DEG) return crash('The tail hit the ground.');
     }
-    if(!rw && slope>.16) return crash('You flew into the hillside.');
+    if(!rw && slope>.16){
+      if(!slowOnGround()) return crash('You flew into the hillside.');
+      if(slope>.45) return bump('slope');
+    }
     if(!S.onGround && S.flown && S.airTime>1.5) touchdown(vs,rw);
     S.pos[1]=floor;
     if(vs<-2.2 && S.airTime>.4){ S.vel[1]=-vs*.22; S.airTime=0; }
@@ -178,10 +202,10 @@ function collide(){
   const fwd=attitude(S.q).f, right=qRot(S.q,[1,0,0]);
   for(const p of [S.pos, add(S.pos,mul(fwd,3)), add(S.pos,mul(right,4.8)), add(S.pos,mul(right,-4.8))]){
     const s=insideSolid(p[0],p[1]-.8,p[2],.4);
-    if(s) return crash('You hit a building.','building');
+    if(s) return slowOnGround() ? bump('building') : crash('You hit a building.','building');
   }
   if(y-surfaceHeight(x,z)<26 && treesNear(x,z,9,(ch,i,o,d)=>d<ch.data[o+3]*.2+1.4 && y-1.2<ch.data[o+1]+ch.data[o+3]*.93))
-    return crash('You clipped a tree.','tree');
+    return slowOnGround() && y-surfaceHeight(x,z)<P.gearH+1.5 ? bump('tree') : crash('You clipped a tree.','tree');
 }
 function rings(){
   if(S.ringStart==null && len(S.vel)>3) S.ringStart=S.time;
@@ -344,6 +368,7 @@ const sound={
     o.type=type||'sine'; o.frequency.value=freq; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
     o.connect(g); g.connect(this.out); o.start(t); o.stop(t+dur);
   },
+  splash(p){ if(this.ac){ const t=this.ac.currentTime, v=.9*clamp(18/(20+this.dist(p)),.05,.55); this.play(this.noise,t,.5,v,'bandpass',2400,500,this.rv); this.play(this.noise,t+.08,.7,v*.5,'highpass',1800,3200); } },
   chirp(){ if(this.ac) this.play(this.noise,this.ac.currentTime,.25,.7,'bandpass',2200,1800); },
   ding(){ this.tone(880,.3,.3); this.tone(1320,.5,.2); }
 };

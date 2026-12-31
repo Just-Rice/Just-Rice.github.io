@@ -232,7 +232,7 @@ const FX={
   },
 
   update(dt,realDt){
-    if(!this.on) return;
+    if(!this.on){ this.drift(realDt); return; }
     this.real+=realDt; this.t+=dt; const t=this.t;
     this.shake*=Math.exp(-realDt*2.1);
     if(this.ripple[2]>=0) this.ripple[2]+=dt;
@@ -267,16 +267,7 @@ const FX={
     this.light=light;
 
     // particles
-    const wind=[2.4,0,1.1];
-    for(const p of this.puffs){
-      p.age+=dt; const k=Math.exp(-p.drag*dt);
-      for(let i=0;i<3;i++) p.v[i]=wind[i]*p.wind+(p.v[i]-wind[i]*p.wind)*k;
-      p.v[1]+=p.rise*dt; if(p.rise>0) p.v[1]=Math.min(p.v[1],7);
-      for(let i=0;i<3;i++) p.p[i]+=p.v[i]*dt;
-      p.rot+=p.vr*dt;
-      const g=surfaceHeight(p.p[0],p.p[2]); if(p.p[1]<g+.2){ if(p.drop) p.age=p.life; else { p.p[1]=g+.2; p.v[1]=Math.abs(p.v[1])*.2; } }
-    }
-    this.puffs=this.puffs.filter(p=>p.age<p.life);
+    this.drift(dt);
     for(const s of this.sparks){
       s.age+=dt; s.v[1]-=9.8*dt; const k=Math.exp(-.45*dt); s.v[0]*=k; s.v[1]*=k; s.v[2]*=k;
       for(let i=0;i<3;i++) s.p[i]+=s.v[i]*dt;
@@ -297,6 +288,27 @@ const FX={
       if(wet&&s.p[1]<0){ s.v=mul(s.v,Math.exp(-6*dt)); s.v[1]=Math.max(s.v[1],-.35); s.w=mul(s.w,.9); if(s.p[1]<-3) s.asleep=true; continue; }
       if(!wet&&s.p[1]<g){ s.p[1]=g; if(Math.abs(s.v[1])<2){ s.asleep=true; s.q=qAxis(0,1,0,rnd(6.28)); } else { s.v[1]=-s.v[1]*.32; s.v[0]*=.62; s.v[2]*=.62; s.w=mul(s.w,.6); } }
     }
+  },
+
+  // smoke, dust and spray
+  drift(dt){
+    const wind=[2.4,0,1.1];
+    for(const p of this.puffs){
+      p.age+=dt; const k=Math.exp(-p.drag*dt);
+      for(let i=0;i<3;i++) p.v[i]=wind[i]*p.wind+(p.v[i]-wind[i]*p.wind)*k;
+      p.v[1]+=p.rise*dt; if(p.rise>0) p.v[1]=Math.min(p.v[1],7);
+      for(let i=0;i<3;i++) p.p[i]+=p.v[i]*dt;
+      p.rot+=p.vr*dt;
+      const g=surfaceHeight(p.p[0],p.p[2]); if(p.p[1]<g+.2){ if(p.drop) p.age=p.life; else { p.p[1]=g+.2; p.v[1]=Math.abs(p.v[1])*.2; } }
+    }
+    this.puffs=this.puffs.filter(p=>p.age<p.life);
+  },
+  // a small splash for wheels meeting water at taxi speed
+  splash(x,z){
+    for(let i=0;i<60;i++){ const a=rnd(6.28), r=rnd(2.5), sp=rnd(4,1);
+      this.puffs.push({drop:true,p:[x+Math.cos(a)*r,.3,z+Math.sin(a)*r],v:[Math.cos(a)*sp,rnd(6,2),Math.sin(a)*sp],age:0,life:rnd(1.4,.6),s0:rnd(.14,.06),s1:.1,a:rnd(.7,.35),col:[1,1,1],drag:.3,rise:-9.8,wind:0,rot:0,vr:0,variant:0,fadeIn:0}); }
+    for(let i=0;i<10;i++){ const a=rnd(6.28);
+      this.puff({mist:true,p:[x+Math.cos(a)*2,.4,z+Math.sin(a)*2],v:[Math.cos(a)*2,rnd(3,1),Math.sin(a)*2],life:rnd(1.8,.9),s0:.6,s1:rnd(3,1.6),a:rnd(.3,.15),col:[.84,.89,.94],drag:.8,rise:-3,wind:.3,fadeIn:.08}); }
   },
 
   // rigid box with contact at its eight corners

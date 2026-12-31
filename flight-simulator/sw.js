@@ -1,5 +1,5 @@
 // Keeps a copy of the game on the device so it starts without a connection.
-const CACHE='flight-sim-v1';
+const CACHE='flight-sim-v2';
 const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const BASE=new URL('./',self.location).pathname;
 self.addEventListener('install',e=>{
