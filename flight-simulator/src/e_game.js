@@ -22,14 +22,15 @@ function reset(mode){
   S.airTime = S.onGround?0:10;
   S.flown = !S.onGround;
   ctl.pitch=ctl.roll=ctl.yaw=0;
-  cam.dir=attitude(S.q).f;
+  cam.dir=attitude(S.q).f; cam.up=[0,1,0];
 }
 
 // Taxiing into something is a knock, not a fireball: below this speed, on the ground, the plane stops and rolls back.
 const BUMP_SPEED=15;                                   // m/s, about 30 knots
 const slowOnGround=()=>len(S.vel)<BUMP_SPEED && S.airTime<.6 && S.safe;
 const slopeAt=(x,z)=>{ const h=terrainHeight(x,z); return Math.hypot(terrainHeight(x+8,z)-h, terrainHeight(x,z+8)-h)/8; };
-const BUMPS={tree:'Bumped a tree', building:'Bumped a building', water:'That\u2019s water', slope:'Too steep here'};
+const BUMPS={tree:'Bumped a tree', building:'Bumped a building', plane:'Bumped a parked plane', truck:'Bumped the fuel truck', pole:'Bumped the windsock', water:'That\u2019s water', slope:'Too steep here'};
+const HIT={building:'a building', plane:'a parked plane', truck:'the fuel truck', pole:'the windsock'};
 function bump(what){
   const v=[S.vel[0],0,S.vel[2]], sp=len(v), f=attitude(S.q).f;
   const back = sp>.3 ? mul(v,-1/sp) : norm([-f[0],0,-f[2]]);
@@ -142,6 +143,7 @@ function step(dt){
   contact(dt);
   if(!S.crashed) collide();
   // the last clear spot on dry, gentle ground: where a bump puts the plane back
+  if(S.airTime>.6) S.safe=null;          // properly airborne, so that spot is old news
   if(!S.crashed && S.onGround && terrainHeight(S.pos[0],S.pos[2])>=.1 && slopeAt(S.pos[0],S.pos[2])<=.45) S.safe={pos:[...S.pos],q:[...S.q]};
   S.stall = !S.onGround && alpha>.235 && V>5;
   if(S.mode==='rings') rings();
@@ -152,6 +154,8 @@ function contact(dt){
   const floor=ground+P.gearH;
   const slope=Math.hypot(terrainHeight(x+8,z)-terr, terrainHeight(x,z+8)-terr)/8;
   if(terr<.1 && S.pos[1]<floor+1 && slowOnGround()) return bump('water');   // at taxi speed, roll right to the water's edge and stop
+  // creeping onto ground too steep to stand on, whether or not the wheels have quite reached it
+  if(slope>.45 && S.pos[1]<floor+1 && slowOnGround() && !onRunway(x,z)) return bump('slope');
   if(S.pos[1]<=floor){
     const at=attitude(S.q), vs=S.vel[1], rw=onRunway(x,z);
     if(terr<.5 && !slowOnGround()) return crash('You hit the water.','water');
@@ -162,10 +166,7 @@ function contact(dt){
       if(at.pitch<-8*DEG) return crash('You hit nose first.');
       if(at.pitch>20*DEG) return crash('The tail hit the ground.');
     }
-    if(!rw && slope>.16){
-      if(!slowOnGround()) return crash('You flew into the hillside.');
-      if(slope>.45) return bump('slope');
-    }
+    if(!rw && slope>.16 && !slowOnGround()) return crash('You flew into the hillside.');
     if(!S.onGround && S.flown && S.airTime>1.5) touchdown(vs,rw);
     S.pos[1]=floor;
     if(vs<-2.2 && S.airTime>.4){ S.vel[1]=-vs*.22; S.airTime=0; }
@@ -202,7 +203,7 @@ function collide(){
   const fwd=attitude(S.q).f, right=qRot(S.q,[1,0,0]);
   for(const p of [S.pos, add(S.pos,mul(fwd,3)), add(S.pos,mul(right,4.8)), add(S.pos,mul(right,-4.8))]){
     const s=insideSolid(p[0],p[1]-.8,p[2],.4);
-    if(s) return slowOnGround() ? bump('building') : crash('You hit a building.','building');
+    if(s){ const what=s.what||'building'; return slowOnGround() ? bump(what) : crash('You hit '+HIT[what]+'.','building'); }
   }
   if(y-surfaceHeight(x,z)<26 && treesNear(x,z,9,(ch,i,o,d)=>d<ch.data[o+3]*.2+1.4 && y-1.2<ch.data[o+1]+ch.data[o+3]*.93))
     return slowOnGround() && y-surfaceHeight(x,z)<P.gearH+1.5 ? bump('tree') : crash('You clipped a tree.','tree');
@@ -219,7 +220,7 @@ function rings(){
   }
   S.prevSide=side;
 }
-const fmt=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
+const fmt=t=>{ const d=Math.round(t*10); return Math.floor(d/600)+':'+(d%600/10).toFixed(1).padStart(4,'0'); };   // round first, so it never reads 0:60.0
 
 /* ================= input ================= */
 const keys={};
@@ -228,7 +229,8 @@ const $=id=>document.getElementById(id);
 let paused=true, started=false;
 
 addEventListener('keydown',e=>{
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
+  if(e.metaKey||e.ctrlKey||e.altKey) return;      // leave browser shortcuts such as Cmd+R alone
+  if(!paused && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
   keys[e.code]=true;
   if(e.repeat) return;
   if(e.code==='Escape'||e.code==='KeyP'){ paused&&started&&!S.crashed ? resume() : openMenu(); }
@@ -238,12 +240,15 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyF') setFlaps(1);
   if(e.code==='KeyV') setFlaps(-1);
 });
-addEventListener('keyup',e=>{ keys[e.code]=false; });
+addEventListener('keyup',e=>{
+  if(e.key==='Meta'){ for(const k in keys) keys[k]=false; }   // macOS drops other key releases while Cmd is held
+  else keys[e.code]=false;
+});
 addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && started && !paused) openMenu(); });
 
 function setFlaps(d){
-  if(paused) return;
+  if(paused||S.crashed) return;
   const n=clamp(S.flaps+d,0,2);
   if(n!==S.flaps){ S.flaps=n; toast('Flaps '+FLAPS[n].deg+'°'); }
 }
@@ -320,7 +325,7 @@ const sound={
     let pop=0;
     this.fg=loop(noise(5,()=>{ if(Math.random()<.0009) pop=.4+Math.random(); pop*=.985; return (Math.random()*2-1)*(pop+.06); }),'lowpass',3200,.5);
     this.rv=ac.createConvolver(); this.rv.buffer=noise(3,(i,n)=>(Math.random()*2-1)*Math.pow(1-i/n,3.2));
-    const rg=ac.createGain(); rg.gain.value=.35; this.rv.connect(rg); rg.connect(out);
+    const rg=this.rg=ac.createGain(); rg.gain.value=.35; this.rv.connect(rg); rg.connect(out);
     this.hg=ac.createGain(); this.hg.gain.value=0; this.hg.connect(out);
     const horn=ac.createOscillator(); horn.type='square'; horn.frequency.value=480; horn.connect(this.hg); horn.start();
   },
@@ -336,17 +341,27 @@ const sound={
     this.fg.gain.setTargetAtTime(burning?.5/(1+this.dist(FX.impact)/45):0,t,.3);
   },
   dist(p){ return view.eye?len(sub(p,view.eye)):30; },
+  live:new Set(),
+  track(s){ this.live.add(s); s.onended=()=>this.live.delete(s); },
+  // cut off crash and bump sounds that are still ringing or still on their way
+  hush(){
+    if(!this.ac) return;
+    for(const s of this.live){ try{ s.stop(); }catch(_){} }
+    this.live.clear();
+    // and mute the echo until its tail has died away (building a new reverb each time piles up memory)
+    const t=this.ac.currentTime, g=this.rg.gain; g.cancelScheduledValues(t); g.setValueAtTime(0,t); g.setValueAtTime(.35,t+3);
+  },
   play(buf,when,dur,vol,type,f0,f1,dest){
     const ac=this.ac, s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();
     s.buffer=buf; f.type=type; f.frequency.setValueAtTime(f0,when); f.frequency.exponentialRampToValueAtTime(f1,when+dur);
     g.gain.setValueAtTime(0.0001,when); g.gain.exponentialRampToValueAtTime(vol,when+.012); g.gain.exponentialRampToValueAtTime(.001,when+dur);
-    s.connect(f); f.connect(g); g.connect(this.out); if(dest) g.connect(dest); s.start(when,Math.random()); s.stop(when+dur+.05);
+    s.connect(f); f.connect(g); g.connect(this.out); if(dest) g.connect(dest); s.start(when,Math.random()); s.stop(when+dur+.05); this.track(s);
   },
   sweep(when,f0,f1,dur,vol){
     const ac=this.ac, o=ac.createOscillator(), g=ac.createGain();
     o.frequency.setValueAtTime(f0,when); o.frequency.exponentialRampToValueAtTime(f1,when+dur);
     g.gain.setValueAtTime(vol,when); g.gain.exponentialRampToValueAtTime(.001,when+dur);
-    o.connect(g); g.connect(this.out); o.start(when); o.stop(when+dur);
+    o.connect(g); g.connect(this.out); o.start(when); o.stop(when+dur); this.track(o);
   },
   // the sound arrives late when you are far away
   boom(p,power,water){
@@ -372,6 +387,8 @@ const sound={
   chirp(){ if(this.ac) this.play(this.noise,this.ac.currentTime,.25,.7,'bandpass',2200,1800); },
   ding(){ this.tone(880,.3,.3); this.tone(1320,.5,.2); }
 };
+// iOS can suspend audio after an interruption; the next tap or key wakes it
+for(const ev of ['touchend','click','keydown']) addEventListener(ev,()=>{ if(sound.ac && !paused && sound.ac.state!=='running') sound.ac.resume(); });
 function toggleMute(){
   sound.muted=!sound.muted;
   if(sound.out) sound.out.gain.value=sound.muted?0:.55;

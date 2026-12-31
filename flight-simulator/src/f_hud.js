@@ -94,9 +94,9 @@ function pointer(p,label){
 function coaching(ias,agl,ap){
   const t=document.body.classList.contains('touching');
   const c=(title,msg,keys='')=>({title,msg,keys});
-  if(S.landing && S.onGround) return c('Touched down','Slow to a stop',t?'':hint(['S'],'power off')+hint(['Space'],'brake'));
+  if(S.landing && !S.landing.shown && S.onGround && S.thr<.8) return c('Touched down','Slow to a stop',t?'':hint(['S'],'power off')+hint(['Space'],'brake'));
   if(S.onGround){
-    const name=S.mode==='rings'?'Ring course':'Takeoff';
+    const name=S.mode==='rings' && S.ring<RINGS.length?'Ring course':'Takeoff';
     if(S.thr<.8) return c(name+' · step 1 of 3',t?'Slide POWER to the top':'Full power',t?'':hint(['W'],'hold'));
     if(ias<60) return c(name+' · step 2 of 3','Stay on the runway',t?'':hint(['A','D'],'steer'));
     return c(name+' · step 3 of 3',t?'Pull the stick down to lift off':'Lift off now',t?'':hint(['↓'],'pull up'));

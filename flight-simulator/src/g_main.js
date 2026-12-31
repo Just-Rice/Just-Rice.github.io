@@ -2,10 +2,14 @@
 let toastMsg='', toastUntil=0, menuOpen=true, resultTimer=0;
 function toast(t){ toastMsg=t; toastUntil=performance.now()+2600; }
 const overlay=(menu,result)=>{ $('menu').classList.toggle('hidden',!menu); $('result').classList.toggle('hidden',!result); document.body.classList.toggle('menuopen',menu||result); };
-function openMenu(){ paused=true; menuOpen=true; overlay(true,false); $('bResume').classList.toggle('hidden',!started||S.crashed); }
+function openMenu(){
+  paused=true; menuOpen=true; overlay(true,false);
+  const canResume=started&&!S.crashed;
+  $('bResume').classList.toggle('hidden',!canResume); $('menu').classList.toggle('paused',canResume);
+}
 function resume(){ paused=false; menuOpen=false; overlay(false,false); sound.init(); }
 function start(mode){
-  clearTimeout(resultTimer); reset(mode); started=true; resume(); toastUntil=0; cam.from=null;
+  clearTimeout(resultTimer); sound.hush(); reset(mode); started=true; resume(); toastUntil=0; cam.from=null;
   if(mode==='crash') toast('Crash test · hold on');
   for(const k in keys) if(k!=='KeyR') keys[k]=false;
 }
@@ -37,11 +41,25 @@ let TIME=DAY;
 function setTime(t){ TIME=t; }
 
 /* ================= camera ================= */
-const cam={mode:0, names:['Chase view','Cockpit view','Tower view'], dir:[0,0,-1], orbit:0, from:null, a:0, target:[0,0,0]};
-function nextCam(){ cam.mode=(cam.mode+1)%3; cam.from=null; toast(cam.names[cam.mode]); }
+const cam={mode:0, names:['Chase view','Cockpit view','Tower view'], dir:[0,0,-1], up:[0,1,0], orbit:0, from:null, a:0, target:[0,0,0]};
+function nextCam(){
+  cam.mode=(cam.mode+1)%3; cam.from=null; toast(cam.names[cam.mode]);
+  if(cam.mode===0){ cam.dir=attitude(S.q).f; cam.up=[0,1,0]; }      // start behind the plane, not where we last were
+}
+// The chase view keeps the horizon level. Looking nearly straight up or down, "level" has no
+// answer and used to flip the picture in one frame, so carry the last up across and roll back gently.
+function chaseUp(prev,fwd,craftUp,dt){
+  const flat=v=>sub(v,mul(fwd,dot(v,fwd)));
+  let u=flat(prev); if(len(u)<.01) u=flat(craftUp); u=norm(u);
+  const w=flat([0,1,0]);
+  const weight=smooth(.2,.6,len(w))*smooth(0,.5,craftUp[1]);
+  const turn=clamp(Math.atan2(dot(cross(u,w),fwd),dot(u,w))*(1-Math.exp(-8*dt*weight)),-2.6*dt,2.6*dt);
+  return add(mul(u,Math.cos(turn)),mul(cross(fwd,u),Math.sin(turn)));
+}
 let W=0,Hh=0,DPR=1,view={vp:IDENT,eye:[0,0,0]}, scale=1;
 function resize(){
   W=innerWidth; Hh=innerHeight; DPR=Math.min(devicePixelRatio||1,2);
+  if(gl.isContextLost()) return;
   const g=Math.min(devicePixelRatio||1,SMALL?1.7:1.5)*scale;
   glc.width=Math.max(2,Math.round(W*g)); glc.height=Math.max(2,Math.round(Hh*g));
   hud.width=Math.round(W*DPR); hud.height=Math.round(Hh*DPR);
@@ -89,6 +107,7 @@ function camera(dt){
     eye=add(S.pos,add(mul(cam.dir,-dist),[0,3.4,0]));
     eye[1]=Math.max(eye[1],surfaceHeight(eye[0],eye[2])+1.5);
     fwd=norm(sub(add(S.pos,[0,1.2,0]),eye));
+    up=cam.up=chaseUp(cam.up,fwd,at.u,dt);
   }
   if(S.crashed && FX.shake>.01){
     const s=FX.shake*FX.shake*1.3*clamp(40/len(sub(FX.impact,eye)),0,1), t=FX.real*31;
@@ -351,6 +370,7 @@ let last=performance.now(), acc=0, slow=0, fast=0;
 function timeScale(t){ return t<.12?1:t<1.5?.32:t<2.6?lerp(.32,1,(t-1.5)/1.1):1; }
 function frame(now){
   const raw=(now-last)/1000, dt=clamp(raw,0,.1); last=now;
+  if(innerWidth!==W||innerHeight!==Hh) resize();      // phones can report the old size when they rotate
   if(!paused){
     readControls(dt);
     S.flapAng+=clamp(FLAPS[S.flaps].deg*DEG-S.flapAng,-dt*.5,dt*.5);
@@ -388,6 +408,11 @@ async function boot(){
   buildTerrainChunks();
   Scene.houses=buildHouses(new Int16Array(ob));
   Scene.fixtures=buildFixtures();
+  for(const k of parked){      // the aeroplanes on the apron are solid too: a box for the wing, one for the body
+    const top=AIRPORTS[0].elev+P.gearH+1.35;
+    addSolid(k.p[0],k.p[2],k.h,5.6,1,top,null,0).what='plane';
+    addSolid(k.p[0]-Math.sin(k.h)*1.2,k.p[2]+Math.cos(k.h)*1.2,k.h,.8,3.8,top,null,0).what='plane';
+  }
   buildAirfields();
   buildTrees(new Uint8Array(fb),new Int16Array(eb));
   buildTreeBuffers(); buildRingMesh();
@@ -409,5 +434,13 @@ async function boot(){
     setTime(g){ setTime(g?GOLD:DAY); }, gl};
   last=performance.now(); requestAnimationFrame(frame);
 }
-glc.addEventListener('webglcontextlost',e=>{ e.preventDefault(); $('load').classList.remove('hidden'); $('load').textContent='The graphics context was lost. Reload the page.'; });
+// phones can take the graphics away while the game is in the background; reload, from the saved copy if offline
+glc.addEventListener('webglcontextlost',e=>{
+  e.preventDefault(); paused=true;
+  const l=$('load');
+  l.innerHTML='<div class="card"><p>The graphics were interrupted.</p><button class="wide go">Reload</button></div>';
+  l.querySelector('button').onclick=()=>location.reload();
+  l.classList.remove('hidden');
+});
+glc.addEventListener('webglcontextrestored',()=>location.reload());
 boot().catch(e=>{ console.error(e); $('load').classList.remove('hidden'); $('load').textContent='Could not start: '+e.message; });

@@ -37,7 +37,7 @@ button.on{background:rgba(70,170,255,.88)}
 #coachKeys:empty{display:none}
 #coachKeys span{display:inline-flex;align-items:center;gap:5px}
 kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:29px;padding:0 8px;border-radius:7px;background:#fff;color:#0c1b30;font:800 15px -apple-system,"Segoe UI",sans-serif;box-shadow:0 3px 0 #93a7c2}
-#toast{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--st));padding:8px 18px;border-radius:99px;background:#fff;color:#0c1b30;font-size:16px;font-weight:800;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--st));padding:8px 18px;border-radius:22px;background:#fff;color:#0c1b30;font-size:16px;font-weight:800;line-height:1.3;width:max-content;max-width:94vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 #warn{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);text-align:center;padding:10px 26px 12px;border-radius:14px;background:#d92d20;border:2px solid #fff;font-size:34px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:pulse .6s ease-in-out infinite alternate}
 #warn small{display:block;font-size:15px;font-weight:700;letter-spacing:0}
 @keyframes pulse{from{opacity:1}to{opacity:.72}}
@@ -51,7 +51,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:31px
 .pill{display:inline-block;padding:4px 11px;border-radius:99px;font-size:15px;font-weight:800;color:#06210f;background:var(--good);white-space:nowrap}
 .pill.warn{background:var(--warn);color:#2b1d00}.pill.bad{background:var(--bad);color:#fff}.pill.off{display:none}
 .big{font-size:58px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
-.unit{font-size:17px;font-weight:700;color:#c4d7ee;margin-left:6px;white-space:nowrap}
+.val{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}    /* a long number pushes its unit to the next line */
+.unit{font-size:17px;font-weight:700;color:#c4d7ee;white-space:nowrap}
 .zone{position:relative;margin-top:9px;height:12px}
 .zone div{position:absolute;inset:0;border-radius:6px;overflow:hidden}
 .zone i{position:absolute;top:0;bottom:0}
@@ -108,9 +109,13 @@ body.touching #coachKeys{display:none}
   body.touching #spd{left:10px}body.touching #hgt{right:10px}
   body.touching .big{font-size:36px}body.touching .zone,body.touching #trend,body.touching .gauge .pill{display:none}
   body.touching #toast{top:calc(176px + var(--st));max-width:calc(100vw - 130px);left:10px;transform:none;font-size:14px}
+  body.touching #warn{top:42%;left:calc(50% - 75px);font-size:26px}    /* centred in the space left of the map */
 }
 @media (orientation:landscape) and (max-height:560px){
-  body.touching #coach{top:calc(8px + var(--st));width:min(360px,44vw);min-width:0;padding:7px 10px 9px}
+  body.touching #top{gap:6px}
+  body.touching #top button{padding:0 10px;font-size:14px}
+  /* between the buttons on the left and the map on the right */
+  body.touching #coach{top:calc(8px + var(--st));left:calc(244px + var(--sl));right:calc(120px + var(--sr));width:auto;min-width:0;max-width:360px;margin:0 auto;transform:none;padding:7px 10px 9px}
   body.touching #coachMsg{font-size:18px}body.touching .lbl{font-size:11px}
   body.touching #mapWrap{top:calc(10px + var(--st));width:96px}body.touching #map{width:96px;height:96px}
   body.touching #mapLbl{font-size:13px}
@@ -123,15 +128,34 @@ body.touching #coachKeys{display:none}
   body.touching .gauge .pill{width:12px;height:12px;padding:0;font-size:0}
   body.touching .gauge .pill.off{display:none}
   body.touching #toast{top:calc(88px + var(--st));font-size:14px}
-  body.touching #warn{font-size:26px}
+  body.touching #warn{font-size:26px;top:43%}
 }
 @media (orientation:landscape) and (max-width:760px){
   body.touching .gauge{width:116px}
   body.touching .big{font-size:30px}
 }
+@media (orientation:portrait) and (max-width:600px), (orientation:landscape) and (max-height:560px){
+  body.touching .gauge .unit{flex-basis:100%;line-height:1.15}
+}
+/* cockpit view on touch screens: small readouts that leave the window, panel and controls clear */
+body.touching #ui.cockpit .gauge{display:flex;align-items:center;gap:8px;width:auto;bottom:auto;right:auto;padding:4px 11px 5px;border-radius:12px}
+body.touching #ui.cockpit .gauge .hd{order:1;min-height:0}
+body.touching #ui.cockpit .gauge .lbl{display:none}
+body.touching #ui.cockpit .gauge .pill{display:block;width:12px;height:12px;padding:0;font-size:0}
+body.touching #ui.cockpit .gauge .pill.off{display:none}
+body.touching #ui.cockpit .gauge .val{flex-wrap:nowrap}
+body.touching #ui.cockpit .gauge .unit{flex-basis:auto}
+body.touching #ui.cockpit .big{font-size:26px}
+body.touching #ui.cockpit #spd{left:calc(14px + var(--sl));top:calc(62px + var(--st))}
+body.touching #ui.cockpit #hgt{left:calc(14px + var(--sl));top:calc(104px + var(--st))}
+@media (orientation:portrait){
+  body.touching #ui.cockpit #spd{left:10px;top:50%}
+  body.touching #ui.cockpit #hgt{left:auto;right:10px;top:50%}
+}
 
 /* ---------- menus ---------- */
-.overlay{position:fixed;inset:0;display:flex;align-items:safe center;justify-content:center;overflow:auto;padding:16px;z-index:10}
+.overlay{position:fixed;inset:0;display:flex;align-items:safe center;justify-content:center;overflow:auto;padding:calc(16px + var(--st)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl));z-index:10}
+.overlay button{touch-action:manipulation}    /* so a swipe that starts on a button still scrolls */
 .card{width:min(560px,100%);background:rgba(10,22,40,.91);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin:auto}
 h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
 h2{font-size:28px;font-weight:800;margin-bottom:6px}
@@ -151,13 +175,16 @@ body.touching .how.tc{display:block;line-height:1.55;font-weight:500}
 .opts button{flex:1;padding:10px 4px;font-size:14px;font-weight:700}
 .wide{width:100%;padding:13px;font-size:17px;font-weight:800;margin-bottom:10px}
 .wide.go{background:var(--good);border-color:var(--good);color:#06210f}
-#load{font-size:18px;font-weight:700;align-items:center}
+#load{font-size:18px;font-weight:700;align-items:center;z-index:20}
+#load .card{text-align:center}
 body.menuopen .touch,body.menuopen #top,body.menuopen #ui,body.crashed .touch{display:none}
 @media (min-width:1000px){ #menu{justify-content:flex-start;padding-left:36px} #menu .card{margin:auto 0} }
 @media (max-width:520px){ h1{font-size:27px} .card{padding:16px} .modes b{font-size:16px} .modes button{padding:9px 10px;gap:8px;font-size:12px} .modes svg{width:26px;height:26px} }
 @media (max-height:600px){
   h1{font-size:22px;margin-bottom:8px}.card{padding:12px 16px}.modes{gap:7px;margin-bottom:8px}.modes button{padding:6px 10px}.modes b{font-size:15px}.modes svg{width:24px;height:24px}
   #menu .how,#menu .lbl{font-size:12px}#menu .how{gap:6px 12px;margin-top:5px}#menu kbd{height:22px;min-width:24px;font-size:12px}.opts{margin-top:9px}.opts button{padding:7px 4px}
+  .overlay{padding-top:calc(8px + var(--st));padding-bottom:calc(8px + var(--sb))}
+  #menu.paused h1{display:none}#menu .wide{padding:8px;margin-bottom:8px}
 }
 #result .card{width:min(470px,100%)}
 #result.low{align-items:flex-end;pointer-events:none}
@@ -178,10 +205,10 @@ body.menuopen .touch,body.menuopen #top,body.menuopen #ui,body.crashed .touch{di
   <div id="warn" class="hidden"></div>
   <div id="mapWrap"><canvas id="map"></canvas><div id="mapLbl"></div></div>
   <div id="spd" class="card2 gauge"><div class="hd"><span class="lbl">Speed</span><span class="pill off" id="spdState"></span></div>
-    <div><span class="big" id="spdVal">0</span><span class="unit">knots</span></div>
+    <div class="val"><span class="big" id="spdVal">0</span><span class="unit">knots</span></div>
     <div class="zone"><div><i id="z0" style="background:var(--bad)"></i><i id="z1" style="background:var(--warn)"></i><i id="z2" style="background:var(--good)"></i><i id="z3" style="background:var(--warn)"></i></div><b id="spdMark"></b></div></div>
   <div id="hgt" class="card2 gauge"><div class="hd"><span class="lbl">Height</span><span class="pill off" id="hgtState"></span></div>
-    <div><span class="big" id="hgtVal">0</span><span class="unit">feet up</span></div>
+    <div class="val"><span class="big" id="hgtVal">0</span><span class="unit">feet up</span></div>
     <div id="trend"></div></div>
   <div id="pow" class="card2"><div class="hd"><span class="lbl" id="powLbl">Power</span><span id="flapLbl"></span></div>
     <div class="bar"><kbd>S</kbd><div class="track"><div id="powFill"></div></div><kbd>W</kbd></div></div>

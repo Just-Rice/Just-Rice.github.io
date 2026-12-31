@@ -262,7 +262,7 @@ function houseMesh(t){
   }
   return m;
 }
-function addSolid(x,z,yaw,hw,hd,top,house,idx){ solids.push({x,z,c:Math.cos(yaw),s:Math.sin(yaw),hw,hd,top,house,idx}); }
+function addSolid(x,z,yaw,hw,hd,top,house,idx){ const s={x,z,c:Math.cos(yaw),s:Math.sin(yaw),hw,hd,top,house,idx}; solids.push(s); return s; }
 
 function buildHouses(raw){
   const byType=[[],[],[],[],[]];
@@ -312,7 +312,8 @@ function buildFixtures(){
   // fuel tanks, truck, windsock, light poles
   for(const z of [250,262]){ m.cyl(190,e,z,3.2,3.2,4.5,[.93,.93,.95],14); addSolid(190,z,0,3.2,3.2,e+4.5,null,0); }
   m.box(112,e+1.3,190,2.6,1.6,6,[.85,.72,.15]); m.box(112,e+1.5,185.6,2.6,2,2,[.88,.88,.9]); for(const x of [110.7,113.3]) for(const z of [185.6,188,192]) m.box(x,e+.5,z,.5,1,1,[.05,.05,.05]);
-  m.cyl(-55,e,420,.14,.1,6.5,[.8,.8,.8],6);
+  addSolid(112,188.8,0,1.35,4.2,e+2.5,null,0).what='truck';
+  m.cyl(-55,e,420,.14,.1,6.5,[.8,.8,.8],6); addSolid(-55,420,0,.3,.3,e+6.5,null,0).what='pole';
   for(let i=0;i<5;i++) m.cyl(-55+i*.75,e+6.1-i*.09,420,.5-i*.06,.45-i*.06,.45,i%2?[.95,.95,.95]:[1,.35,.05],8);
   // east strip hut
   const E=AIRPORTS[1].elev; m.box(5080,E+2.5,-3718,22,5,14,[.82,.80,.74],wall); m.box(5080,E+5.4,-3718,24,.8,16,[.45,.25,.18]); addSolid(5080,-3718,0,11,7,E+6,null,0);
