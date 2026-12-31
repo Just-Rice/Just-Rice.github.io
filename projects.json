@@ -481,6 +481,27 @@
       "added": "2026-11-08",
       "updated": "2026-12-18T11:05:15Z",
       "keywords": "music singing voice carnatic indian classical raga raag tuner microphone notes practice shruti swarantara"
+    },
+    {
+      "repo": "Just-Rice.github.io",
+      "path": "flight-simulator",
+      "url": "https://just-rice.github.io/flight-simulator/",
+      "name": "Flight Simulator",
+      "kind": "Game",
+      "category": "games",
+      "color": "#0369A1",
+      "blurb": "Take off, land, fly a ring course or explore an island in a small plane, with a full explosion if you get it wrong. Works offline on phones.",
+      "stack": [
+        "WebGL2",
+        "Blender",
+        "Single file"
+      ],
+      "action": "Play",
+      "image": "img/flight-simulator.webp",
+      "live": true,
+      "added": "2026-12-31",
+      "updated": "2026-12-31T09:35:23Z",
+      "keywords": "flying plane airplane aeroplane pilot flight sim landing takeoff crash explosion 3d offline"
     }
   ]
 }
