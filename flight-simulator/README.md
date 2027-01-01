@@ -37,4 +37,8 @@ The code is in `src/`, packed art and terrain are in `assets/`. Rebuild `index.h
 
 `art/` holds the Blender and Python scripts that generated the art, kept for reference. They expect their original folder layout and intermediate files.
 
+## License
+
+Not open source. All rights reserved. You can play the game and read the code, but not reuse, modify or redistribute it without permission. See [LICENSE](LICENSE).
+
 Built with Claude.

@@ -48,3 +48,7 @@ New Pages repos also appear on their own within a day; editing the auto-added en
 
 GitHub repo topics steer the sync: `just-rice-home` lists a repo even without Pages,
 `hide-from-home` keeps one off, `redirect` marks a forwarding-only repo.
+
+## License
+
+Not open source. All rights reserved. You can use the site and read the code, but not reuse, modify or redistribute it without permission. See [LICENSE](LICENSE). Projects in other repos have their own licenses.
