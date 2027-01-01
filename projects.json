@@ -483,9 +483,7 @@
       "keywords": "music singing voice carnatic indian classical raga raag tuner microphone notes practice shruti swarantara"
     },
     {
-      "repo": "Just-Rice.github.io",
-      "path": "flight-simulator",
-      "url": "https://just-rice.github.io/flight-simulator/",
+      "repo": "flight-simulator",
       "name": "Flight Simulator",
       "kind": "Game",
       "category": "games",
